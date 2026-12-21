@@ -1,0 +1,201 @@
+---
+// The home page. Markup and classes follow the home page of the live site.
+//
+// Two texts await the client's replacement wording. The description and the hero text leave out the
+// words that named a specialisation, and the second item of the "why" list has no description, so no
+// paragraph is written for it.
+import { getImage } from 'astro:assets';
+import heroFile from '../assets/images/hero.jpg';
+import justiceFile from '../assets/images/justice.jpg';
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import type { IconName } from '../components/icons.ts';
+import { LANGS, site, type Lang } from '../config/site.ts';
+import { pagePath, type Route } from '../config/routes.ts';
+import { SITE_NAME } from '../lib/seo.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+// Keys of src/content/pages/<language>/home.json: the text dictionary of the live home page, plus the
+// texts that the live page writes in its markup (keywords, alt texts, name of the Liège office, labels).
+interface HomeTexts {
+  seoTitle: string;
+  seoDesc: string;
+  seoKeywords: string;
+  hero_alt: string;
+  /** Two lines, separated by a line break. */
+  hero_title: string;
+  hero_sub: string;
+  hero_cta: string;
+  hero_more: string;
+  services_title: string;
+  services_sub: string;
+  services: { title: string; desc: string }[];
+  all_domains: string;
+  why_title: string;
+  /** An empty description writes no paragraph. */
+  why: { title: string; desc: string }[];
+  why_alt: string;
+  office_title: string;
+  office_sub: string;
+  office_liege: string;
+  label_phone: string;
+  label_fax: string;
+  label_email: string;
+  cta_title: string;
+  cta_sub: string;
+  cta_rdv: string;
+  cta_call: string;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts<HomeTexts>('home', lang);
+
+const seo = {
+  title: t.seoTitle,
+  description: t.seoDesc,
+  keywords: t.seoKeywords,
+  // The site as a whole, as on the live site: its address is the home of the domain in every language.
+  jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: site.origin, inLanguage: LANGS[lang].schemaLang },
+};
+
+// The hero takes the full width of the screen (1440 px in the captures). The other image is widest, about
+// 720 px, on screens just under 768 px wide, where it takes the full width. Both files are smaller than
+// twice these widths; Astro does not enlarge, so each file is served at its full size.
+const hero = await getImage({ src: heroFile, width: 2880, format: 'webp', quality: 80 });
+const justice = await getImage({ src: justiceFile, width: 1440, format: 'webp', quality: 80 });
+
+// Icons of the four service cards, in the order of the texts.
+const SERVICE_ICONS: IconName[] = ['shield', 'scale', 'users', 'award'];
+const offices = [
+  {
+    name: t.office_liege,
+    street: 'Place Sainte-Véronique 10',
+    city: '4000 Liège, Belgique',
+    lines: [`${t.label_phone}: +32 4 268 46 69`, `${t.label_email}: info@desaeger.be`],
+  },
+  {
+    name: 'Paris',
+    street: '11, Boulevard de Sébastopol',
+    city: '75001 Paris, France',
+    lines: [`${t.label_phone}: +33 7 59 41 78 05`, `${t.label_fax}: +33 1 84 16 44 35`, `${t.label_email}: info@desaeger.fr`],
+  },
+];
+const NAVY = 'color:var(--primary-dark)';
+const GREEN = 'color:var(--accent-green)';
+const ICON_BOX = 'background-color:rgba(46, 83, 57, 0.08)';
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="relative py-24 sm:py-32 md:py-44 overflow-hidden">
+      <img src={hero.src} alt={t.hero_alt} class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-[#0d1f3d]/75"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h1 class="text-3xl sm:text-4xl md:text-6xl font-light mb-4 sm:mb-6 leading-tight text-white">{t.hero_title.split('\n').map((line, i) => <Fragment>{line}{i === 0 && <br />}</Fragment>)}</h1>
+          <p class="text-base sm:text-lg md:text-xl text-slate-200 font-light mb-6 sm:mb-8 leading-relaxed">{t.hero_sub}</p>
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a href={pagePath('contact', lang)} class="w-full sm:w-auto"><Button as="span" size="lg" style={NAVY} class="w-full sm:w-auto bg-white hover:bg-slate-100">{t.hero_cta}<Icon name="arrow-right" class="w-4 h-4 ml-2" /></Button></a>
+            <a href={pagePath('about', lang)} class="w-full sm:w-auto"><Button as="span" size="lg" class="w-full sm:w-auto bg-transparent border border-white text-white hover:bg-white/10">{t.hero_more}</Button></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-16">
+          <h2 style={NAVY} class="text-2xl sm:text-3xl md:text-4xl font-light mb-4">{t.services_title}</h2>
+          <p class="text-slate-600 font-light max-w-2xl mx-auto text-sm sm:text-base">{t.services_sub}</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {
+            t.services.map((service, i) => (
+              <Card class="p-6 border border-slate-200 hover:shadow-lg transition-shadow">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style={ICON_BOX}>
+                  <Icon name={SERVICE_ICONS[i]} style={GREEN} class="w-6 h-6" />
+                </div>
+                <h3 style={NAVY} class="text-lg font-normal mb-2">{service.title}</h3>
+                <p class="text-sm text-slate-600 font-light leading-relaxed">{service.desc}</p>
+              </Card>
+            ))
+          }
+        </div>
+        <div class="text-center mt-12">
+          <a href={pagePath('practice', lang)}><Button as="span" variant="outline" style="border-color:var(--primary-dark);color:var(--primary-dark)" class="hover:bg-slate-50">{t.all_domains}<Icon name="arrow-right" class="w-4 h-4 ml-2" /></Button></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div>
+            <h2 style={NAVY} class="text-2xl sm:text-3xl md:text-4xl font-light mb-6">{t.why_title}</h2>
+            <div class="space-y-6">
+              {
+                t.why.map((item) => (
+                  <div>
+                    <h3 style={NAVY} class="text-xl font-normal mb-2">{item.title}</h3>
+                    {item.desc && <p class="text-slate-600 font-light leading-relaxed">{item.desc}</p>}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="relative">
+            <img src={justice.src} alt={t.why_alt} class="rounded-lg shadow-2xl w-full" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-16">
+          <h2 style={NAVY} class="text-2xl sm:text-3xl md:text-4xl font-light mb-4">{t.office_title}</h2>
+          <p class="text-slate-600 font-light text-sm sm:text-base">{t.office_sub}</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {
+            offices.map((office) => (
+              <Card class="p-8 border border-slate-200">
+                <div class="flex items-start gap-4 mb-4">
+                  <div class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0" style={ICON_BOX}>
+                    <Icon name="map-pin" style={GREEN} class="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 style={NAVY} class="text-2xl font-light mb-2">{office.name}</h3>
+                    <p class="text-slate-600 font-light">{office.street}<br />{office.city}</p>
+                  </div>
+                </div>
+                <div class="space-y-2 text-sm text-slate-600 font-light">
+                  {office.lines.map((line) => <p>{line}</p>)}
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section style="background-color:var(--primary-dark)" class="py-14 sm:py-20 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-light mb-4 sm:mb-6">{t.cta_title}</h2>
+        <p class="text-base sm:text-lg text-slate-300 font-light mb-6 sm:mb-8">{t.cta_sub}</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+          <a href={pagePath('appointment', lang)} class="w-full sm:w-auto"><Button as="span" size="lg" style={NAVY} class="bg-white hover:bg-slate-100 w-full sm:w-auto">{t.cta_rdv}<Icon name="arrow-right" class="w-4 h-4 ml-2" /></Button></a>
+          {/* The live site puts a plain button in this link. A span with the same classes keeps the look and valid HTML. */}
+          <a href="tel:+3242684669" class="w-full sm:w-auto"><span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-8 rounded-md text-sm font-medium border border-white hover:bg-white/10 transition-colors" style="color:white;background-color:transparent"><Icon name="phone" class="w-4 h-4" />{t.cta_call}</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

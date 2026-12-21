@@ -1,0 +1,276 @@
+---
+// Frame of every page: head, top bar, menu, footer. Markup and classes follow the live site.
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import logoFile from '../assets/images/logo-nav.jpeg';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { LANGS, indexingOpen, type Lang } from '../config/site.ts';
+import { NAV, absolute, alternates, pagePath, routePath, type Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+import { OG_IMAGE_PATH, SITE_NAME, firmJsonLd, jsonLdString, shellBreadcrumb, shellJsonLd, type Seo } from '../lib/seo.ts';
+
+interface Props {
+  route: Route;
+  seo: Seo;
+}
+
+const { route, seo } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts('layout', lang);
+
+const canonical = absolute(routePath(route));
+const versions = alternates(route);
+// A build is closed to search engines unless it is the production build (see src/config/site.ts).
+const robots = indexingOpen ? (seo.robots ?? 'index, follow') : 'noindex, nofollow';
+const ogImage = absolute(OG_IMAGE_PATH);
+const activePage = route.kind === 'page' ? route.id : null;
+const breadcrumb = shellBreadcrumb(route);
+
+const menu = NAV.map(({ id, key }) => ({ id, name: t.nav[key] as string, href: pagePath(id, lang), active: id === activePage }));
+const appointmentHref = pagePath('appointment', lang);
+const homeHref = pagePath('home', lang);
+
+// The logo is shown 80 px high at most. 276 px wide covers screens with three device pixels per CSS pixel.
+const logo = await getImage({ src: logoFile, width: 276, format: 'webp', quality: 90 });
+const year = new Date().getFullYear();
+const NAVY = 'color:var(--primary-dark)';
+---
+
+<!doctype html>
+<html lang={LANGS[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="robots" content={robots} />
+    {seo.keywords && <meta name="keywords" content={seo.keywords} />}
+    <link rel="canonical" href={canonical} />
+    {versions.map((v) => <link rel="alternate" hreflang={LANGS[v.lang].hreflang} href={absolute(v.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(versions[0].path)} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={seo.ogType ?? 'website'} />
+    <meta property="og:locale" content={LANGS[lang].ogLocale} />
+    {versions.filter((v) => v.lang !== lang).map((v) => <meta property="og:locale:alternate" content={LANGS[v.lang].ogLocale} />)}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={SITE_NAME} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {shellJsonLd().map((data) => <script type="application/ld+json" is:inline set:html={jsonLdString(data)} />)}
+    {breadcrumb && <script type="application/ld+json" is:inline set:html={jsonLdString(breadcrumb)} />}
+    {seo.jsonLd && <script type="application/ld+json" id="page-jsonld" is:inline set:html={jsonLdString(seo.jsonLd)} />}
+    <script type="application/ld+json" id="firm-jsonld" is:inline set:html={jsonLdString(firmJsonLd())} />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="min-h-screen bg-white">
+      <div style="background-color:var(--primary-darker);position:relative;z-index:60" class="text-white py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-xs sm:text-sm">
+          <div class="flex items-center gap-3 sm:gap-6">
+            <a href="tel:+3242684669" class="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+              <Icon name="phone" class="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+              <span class="hidden sm:inline">{t.topbar_liege}</span>
+              <span>+32 4 268 46 69</span>
+            </a>
+            <a href="tel:+33759417805" class="hidden sm:flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+              <Icon name="phone" class="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+              <span class="hidden sm:inline">{t.topbar_paris}</span>
+              <span>+33 7 59 41 78 05</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="mailto:info@desaeger.be" class="hidden sm:flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+              <Icon name="mail" class="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+              <span class="hidden sm:inline">info@desaeger.be</span>
+            </a>
+            <a href="mailto:info@desaeger.fr" class="hidden lg:flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+              <Icon name="mail" class="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+              <span class="hidden sm:inline">info@desaeger.fr</span>
+            </a>
+            <div style="position:relative;z-index:70">
+              <div class="flex items-center gap-1 ml-2 border-l border-white/30 pl-3">
+                {
+                  versions.map((v) => (
+                    <a
+                      href={v.path}
+                      hreflang={LANGS[v.lang].hreflang}
+                      lang={LANGS[v.lang].htmlLang}
+                      aria-label={LANGS[v.lang].full}
+                      aria-current={v.lang === lang ? 'true' : undefined}
+                      title={LANGS[v.lang].full}
+                      style="touch-action:manipulation"
+                      class:list={[
+                        'min-w-[38px] px-2 py-1.5 rounded text-xs text-center cursor-pointer transition-colors',
+                        v.lang === lang ? 'bg-white text-[#0a1730] font-medium' : 'text-white hover:bg-white/20',
+                      ]}
+                    >
+                      {LANGS[v.lang].label}
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-16 sm:h-20">
+            <a href={homeHref} class="flex items-center h-full min-w-0">
+              <img src={logo.src} alt="de Saeger logo" class="h-full object-contain flex-shrink-0" />
+            </a>
+            <div class="hidden lg:flex items-center gap-3 xl:gap-5">
+              {
+                menu.map((item) => (
+                  <a
+                    href={item.href}
+                    class:list={[
+                      'text-sm font-light tracking-wide transition-colors whitespace-nowrap',
+                      item.active ? 'font-normal' : 'text-slate-600 hover:text-[color:var(--primary-dark)]',
+                    ]}
+                    style={item.active ? NAVY : undefined}
+                    aria-current={item.active ? 'page' : undefined}
+                  >
+                    {item.name}
+                  </a>
+                ))
+              }
+              <a href={appointmentHref}>
+                <Button as="span" style="background-color:var(--primary-dark)" class="hover:opacity-90 text-white text-sm whitespace-nowrap">
+                  {t.cta_appointment}
+                </Button>
+              </a>
+            </div>
+            <div class="lg:hidden flex items-center gap-2">
+              <a href={appointmentHref}>
+                <Button as="span" size="sm" style="background-color:var(--primary-dark)" class="text-white text-xs px-3 hover:opacity-90 hidden sm:inline-flex">
+                  {t.cta_appointment_short}
+                </Button>
+              </a>
+              <button
+                type="button"
+                id="menu-toggle"
+                class="p-2 rounded-md hover:bg-slate-100 transition-colors"
+                aria-label="Menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+              >
+                <Icon name="menu" class="w-6 h-6" style={NAVY} />
+                <Icon name="x" class="w-6 h-6" style={NAVY} hidden />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden border-t border-slate-100 bg-white shadow-lg" hidden>
+          <div class="px-4 py-2">
+            {
+              menu.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'flex items-center justify-between py-3.5 border-b border-slate-50 text-sm',
+                    item.active ? 'font-normal' : 'text-slate-600 font-light',
+                  ]}
+                  style={item.active ? NAVY : undefined}
+                  aria-current={item.active ? 'page' : undefined}
+                >
+                  <span>{item.name}</span>
+                  {item.active && <Icon name="chevron-right" class="w-4 h-4" style={NAVY} />}
+                </a>
+              ))
+            }
+            <div class="py-4 space-y-2">
+              <a href={appointmentHref}>
+                <Button as="span" style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white">
+                  {t.cta_appointment}
+                </Button>
+              </a>
+              <a
+                href="tel:+3242684669"
+                class="flex items-center justify-center gap-2 py-2.5 border border-slate-200 rounded-md text-sm font-light text-slate-600 hover:bg-slate-50"
+              >
+                <Icon name="phone" class="w-4 h-4" />+32 4 268 46 69
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="overflow-x-hidden">
+        <slot />
+      </main>
+
+      <footer style="background-color:var(--primary-darker)" class="text-white mt-12 sm:mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="sm:col-span-2 lg:col-span-1 lg:col-start-1">
+              <div class="mb-4">
+                <div class="text-xl font-light">de SAEGER</div>
+                <div class="text-xs text-slate-300 uppercase tracking-wide">{t.footer_role}</div>
+              </div>
+              <p class="text-sm text-slate-300 font-light leading-relaxed">{t.footer_desc}</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-normal mb-4 uppercase tracking-wide">{t.footer_liege}</h3>
+              <div class="text-sm text-slate-300 font-light space-y-0.5">
+                <div>Place Sainte-Véronique 10</div>
+                <div>4000 Liège, Belgique</div>
+                <a href="tel:+3242684669" class="mt-1 block hover:text-white transition-colors">+32 4 268 46 69</a>
+                <a href="mailto:info@desaeger.be" class="mt-1 block hover:text-white transition-colors">info@desaeger.be</a>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-normal mb-4 uppercase tracking-wide">{t.footer_paris}</h3>
+              <div class="text-sm text-slate-300 font-light space-y-0.5">
+                <div>11, Boulevard de Sébastopol</div>
+                <div>75001 Paris, France</div>
+                <a href="tel:+33759417805" class="mt-1 block hover:text-white transition-colors">+33 7 59 41 78 05</a>
+                <div>{t.footer_paris_second_number_label} +33 1 84 16 44 35</div>
+                <a href="mailto:info@desaeger.fr" class="mt-1 block hover:text-white transition-colors">info@desaeger.fr</a>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-normal mb-4 uppercase tracking-wide">{t.footer_links}</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-1 gap-1.5">
+                {menu.map((item) => <a href={item.href} class="block text-sm text-slate-300 hover:text-white transition-colors font-light py-0.5">{item.name}</a>)}
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-slate-700 mt-8 pt-8 text-center text-xs sm:text-sm text-slate-400 font-light space-y-1">
+            <p>© {year} Cabinet de Saeger. {t.footer_copy}</p>
+            <p>Numéro d'entreprise 0793.399.523 · TVA BE 0793 399 523</p>
+            <p>Compte de tiers : BE84 0019 8411 1859 · Compte honoraires : BE09 0019 8411 1657 · BIC GEBABEBB</p>
+            <div class="flex justify-center gap-4 mt-3">
+              <a href={pagePath('privacy', lang)} class="hover:text-white transition-colors">{t.privacy}</a>
+              <span>·</span>
+              <a href={pagePath('terms', lang)} class="hover:text-white transition-colors">{t.terms}</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script is:inline>
+      (function () {
+        var button = document.getElementById('menu-toggle');
+        var panel = document.getElementById('mobile-menu');
+        if (!button || !panel) return;
+        button.addEventListener('click', function () {
+          var open = panel.hidden;
+          panel.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          var icons = button.querySelectorAll('svg');
+          for (var i = 0; i < icons.length; i++) icons[i].toggleAttribute('hidden');
+        });
+      })();
+    </script>
+  </body>
+</html>

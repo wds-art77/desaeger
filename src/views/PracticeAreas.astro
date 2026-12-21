@@ -1,0 +1,161 @@
+---
+// The practice areas page. Markup and classes follow the page of the live site.
+//
+// One difference is wanted. The live site opens and closes the four main parts with a script, and its
+// button holds the heading, which HTML does not allow. Here every part is a details element: the
+// browser opens and closes it without a script, and a summary may hold a heading. The parts start
+// open, as on the live site.
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import BulletList from '../components/practice/BulletList.astro';
+import type { Lang } from '../config/site.ts';
+import { pagePath, type Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+interface PracticeTexts {
+  seoTitle: string;
+  seoDesc: string;
+  seoKeywords: string;
+  h1: string;
+  sub1: string;
+  sub2: string;
+  intro1: string;
+  quote: string;
+  intro2: string;
+  sections: { title: string; intro: string; intro2?: string; sub1?: string; list1?: string[]; sub2?: string; list2?: string[]; outro?: string }[];
+  complementary_title: string;
+  complementary_sub: string;
+  complementary: { title: string; text: string; items: string[] }[];
+  seo_title: string;
+  seo_sub: string;
+  seo_sections: { h: string | null; text: string; items?: string[] }[];
+  values_title: string;
+  values: string[];
+  values_desc: string;
+  cta_title: string;
+  cta_sub: string;
+  cta_rdv: string;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts<PracticeTexts>('practice', lang);
+
+const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
+const NAVY = 'color:var(--primary-dark)';
+// The running text of the page, the same paragraph style in every section.
+const TEXT = 'text-slate-600 font-light leading-relaxed text-sm md:text-base';
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="bg-slate-50 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h1 style={NAVY} class="text-4xl md:text-5xl font-light mb-6">{t.h1}</h1>
+          <p class="text-lg text-slate-600 font-light leading-relaxed mb-4">{t.sub1}</p>
+          <p class="text-slate-600 font-light leading-relaxed">{t.sub2}</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-12 bg-white border-b border-slate-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-4 text-slate-600 font-light leading-relaxed">
+          <p class={TEXT}>{t.intro1}</p>
+          <div class="border-l-4 pl-6 mt-6" style="border-color:var(--primary-dark)">
+            <p class="text-slate-700 font-normal text-base leading-relaxed italic">{t.quote}</p>
+          </div>
+          <p class={TEXT}>{t.intro2}</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-12 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {
+          t.sections.map((section) => (
+            <details open class="border-b border-slate-200 py-10 group">
+              <summary class="flex items-center justify-between w-full text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <h2 style={NAVY} class="text-2xl md:text-3xl font-light">{section.title}</h2>
+                {/* The live site shows an arrow up on an open part and an arrow down on a closed one. The arrow is turned while the part is closed. */}
+                <Icon name="chevron-up" class="w-5 h-5 text-slate-400 flex-shrink-0 ml-4 group-[:not([open])]:rotate-180" />
+              </summary>
+              <div class="mt-6">
+                <div class="space-y-4">
+                  <p class={TEXT}>{section.intro}</p>
+                  {section.intro2 && <p class={TEXT}>{section.intro2}</p>}
+                  {section.sub1 && <p class="text-sm font-normal" style={NAVY}>{section.sub1}</p>}
+                  {section.list1 && <BulletList items={section.list1} />}
+                  {section.sub2 && <p class="text-sm font-normal mt-6" style={NAVY}>{section.sub2}</p>}
+                  {section.list2 && <BulletList items={section.list2} />}
+                  {section.outro && <p class={TEXT}>{section.outro}</p>}
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+    <section class="py-12 bg-slate-50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 style={NAVY} class="text-3xl md:text-4xl font-light mb-2">{t.complementary_title}</h2>
+        <p class="text-slate-500 font-light mb-8 text-sm">{t.complementary_sub}</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          {
+            t.complementary.map((area) => (
+              <Card class="p-6 border border-slate-200 bg-white">
+                <h3 style={NAVY} class="text-lg font-normal mb-3">{area.title}</h3>
+                <p class="text-sm text-slate-600 font-light leading-relaxed mb-4">{area.text}</p>
+                <BulletList items={area.items} />
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 style={NAVY} class="text-3xl md:text-4xl font-light mb-2">{t.seo_title}</h2>
+        <p class="text-slate-500 font-light mb-10 text-sm uppercase tracking-wide">{t.seo_sub}</p>
+        <div class="space-y-10">
+          {
+            t.seo_sections.map((part) => (
+              <div>
+                {part.h && <h3 style={NAVY} class="text-xl font-normal mb-4">{part.h}</h3>}
+                <p class={TEXT}>{part.text}</p>
+                {part.items && <BulletList items={part.items} />}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 style={NAVY} class="text-2xl md:text-3xl font-light mb-8">{t.values_title}</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          {
+            t.values.map((value) => (
+              <div class="text-center p-4 bg-white border border-slate-200 rounded-lg">
+                <div style={NAVY} class="font-normal text-sm">{value}</div>
+              </div>
+            ))
+          }
+        </div>
+        <p class={TEXT}>{t.values_desc}</p>
+      </div>
+    </section>
+    <section style="background-color:var(--primary-dark)" class="py-20 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-light mb-4">{t.cta_title}</h2>
+        <p class="text-slate-300 font-light leading-relaxed mb-8 max-w-2xl mx-auto">{t.cta_sub}</p>
+        <a href={pagePath('contact', lang)}><Button as="span" size="lg" style={NAVY} class="bg-white hover:bg-slate-100">{t.cta_rdv}<Icon name="arrow-right" class="w-4 h-4 ml-2" /></Button></a>
+      </div>
+    </section>
+  </div>
+</Layout>

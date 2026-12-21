@@ -1,0 +1,42 @@
+---
+// The button of the live site (shadcn), with its variants and sizes.
+//
+// A button that leads to another page is a link. The live site puts a <button> inside the link,
+// which works there only through JavaScript. Here the link holds a <span> with the same classes:
+// same look, valid HTML, no script. Use as="span" inside a link and the default inside a form.
+import { cn } from '../lib/cn.ts';
+
+interface Props {
+  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
+  size?: 'default' | 'sm' | 'lg' | 'icon';
+  as?: 'button' | 'span';
+  class?: string;
+  style?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  [key: string]: unknown;
+}
+
+const BASE =
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0';
+const VARIANTS = {
+  default: 'bg-primary text-primary-foreground shadow hover:bg-primary/90',
+  destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
+  outline: 'border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground',
+  secondary: 'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
+  ghost: 'hover:bg-accent hover:text-accent-foreground',
+  link: 'text-primary underline-offset-4 hover:underline',
+};
+const SIZES = {
+  default: 'h-9 px-4 py-2',
+  sm: 'h-8 rounded-md px-3 text-xs',
+  lg: 'h-10 rounded-md px-8',
+  icon: 'h-9 w-9',
+};
+
+const { variant = 'default', size = 'default', as: Tag = 'button', class: className, ...rest } = Astro.props;
+// A <button> centres its text by itself. The <span> used inside a link needs the class for it.
+const classes = cn(BASE, VARIANTS[variant], SIZES[size], Tag === 'span' && 'text-center', className);
+---
+
+<Tag class={classes} {...rest}><slot /></Tag>

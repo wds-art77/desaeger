@@ -1,0 +1,15 @@
+---
+// One titled part of the About page, with a line above it. Follows the live site.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="border-t border-slate-200 pt-10 mt-10">
+  <h2 style="color:var(--primary-dark)" class="text-xl sm:text-2xl font-light mb-6 tracking-wide">{title}</h2>
+  <div class="text-slate-600 font-light leading-relaxed space-y-4">
+    <slot />
+  </div>
+</div>

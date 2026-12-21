@@ -1,0 +1,12 @@
+{
+  "title": "Thematische dossiers",
+  "intro": "Elk thema van het Belgische en Franse strafrecht, gebundeld in een dossier met de fiches van het kantoor.",
+  "seoTitle": "Thematische dossiers: Belgisch en Frans strafrecht | Kantoor de Saeger",
+  "seoDesc": "De dossiers van het kantoor de Saeger, strafpleiter in Luik en Parijs: misdrijven, strafprocedure, straffen, rechten van verdediging, ondernemingsstrafrecht.",
+  "count": {
+    "one": "{n} fiche",
+    "other": "{n} fiches"
+  },
+  "back": "Terug naar de fiches",
+  "empty": "De dossiers worden binnenkort gepubliceerd."
+}

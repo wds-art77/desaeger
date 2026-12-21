@@ -1,0 +1,52 @@
+---
+// Page shown for an address that does not exist. Markup and texts follow the live site, which
+// shows this page without the frame of the other pages and in French only.
+// The host serves this file with status 404 (the live site answered 200).
+import '../styles/global.css';
+import { LANGS, defaultLang, indexingOpen } from '../config/site.ts';
+import { pagePath } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+const lang = defaultLang;
+const t = texts('notfound', lang);
+---
+
+<!doctype html>
+<html lang={LANGS[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.seoTitle}</title>
+    <meta name="description" content={t.text} />
+    <meta name="robots" content={indexingOpen ? 'noindex, follow' : 'noindex, nofollow'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="min-h-screen flex items-center justify-center p-6 bg-slate-50">
+      <div class="max-w-md w-full">
+        <div class="text-center space-y-6">
+          <div class="space-y-2">
+            <h1 class="text-7xl font-light text-slate-300">{t.code}</h1>
+            <div class="h-0.5 w-16 bg-slate-200 mx-auto"></div>
+          </div>
+          <div class="space-y-3">
+            <h2 class="text-2xl font-medium text-slate-800">{t.title}</h2>
+            <p class="text-slate-600 leading-relaxed">{t.text}</p>
+          </div>
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={pagePath('home', lang)}
+              class="inline-flex items-center px-4 py-2 text-sm font-medium text-white rounded-lg hover:opacity-90 transition-opacity"
+              style="background-color:rgb(13, 31, 61)">{t.home}</a
+            >
+            <a
+              href={pagePath('resources', lang)}
+              class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              >{t.resources}</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

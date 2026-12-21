@@ -1,0 +1,25 @@
+{
+  "header": {
+    "title": "Ressources juridiques",
+    "intro": "Des fiches courtes sur le droit pénal belge et français : infractions, procédure, peines, droits de la défense et droit pénal des affaires. Chaque fiche indique le pays concerné et son état de mise à jour.",
+    "note": "Le nouveau Code pénal belge s'applique aux faits commis depuis le 1er septembre 2026. Les fiches belges sont revues une à une. Celles qui décrivent encore le droit antérieur le signalent en tête de page.",
+    "count": "{n} fiches publiées"
+  },
+  "seoTitle": "Ressources juridiques : droit pénal belge et français | Cabinet de Saeger",
+  "seoDesc": "Fiches du cabinet de Saeger, avocat pénaliste à Liège et à Paris : nouveau Code pénal belge, procédure pénale, peines, droits de la défense, droit pénal des affaires.",
+  "search": "Rechercher une fiche, un thème, un mot-clé",
+  "searchLabel": "Rechercher dans les fiches",
+  "all": "Tous les thèmes",
+  "topicLabel": "Filtrer par thème",
+  "allCountries": "Tous les pays",
+  "countryLabel": "Filtrer par pays",
+  "read": "Lire la fiche",
+  "readTime": "{n} min de lecture",
+  "empty": "Aucune fiche ne correspond à votre recherche. Essayez un autre mot-clé ou retirez un filtre.",
+  "prev": "Précédent",
+  "next": "Suivant",
+  "pagination": "Pagination des fiches",
+  "dossiersLink": "Voir les dossiers thématiques",
+  "indexTitle": "Index de toutes les fiches",
+  "indexHint": "Liste complète, classée par thème."
+}

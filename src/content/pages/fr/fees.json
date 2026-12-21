@@ -1,0 +1,90 @@
+{
+  "seoTitle": "Honoraires Avocat pénal Liège et Paris | Tarifs & Transparence, Cabinet de Saeger",
+  "seoDesc": "Honoraires transparents du cabinet de Saeger : forfait ou taux horaire de €295 à €495/h, frais de cabinet 7%, aide juridique, paiement échelonné.",
+  "seoKeywords": "honoraires avocat pénal Liège et Paris, honoraria advocaat Luik en Parijs, tarif avocat Belgique, aide juridique pro deo",
+  "h1": "Honoraires",
+  "subtitle": "Transparence et clarté dans nos honoraires. Votre défense mérite une tarification juste et adaptée à votre situation.",
+  "approach_title": "Notre approche tarifaire",
+  "approach1": "Nous croyons en une tarification transparente et personnalisée. Chaque dossier étant unique, nos honoraires sont adaptés à la complexité de votre affaire, au temps nécessaire et à votre situation.",
+  "approach2": "Lors de notre première consultation, nous établissons ensemble une estimation claire des honoraires prévisibles pour votre défense.",
+  "billing_title": "Modes de facturation",
+  "flat_title": "Honoraires au forfait",
+  "flat_desc": "Pour les procédures standards et prévisibles, nous proposons un forfait global couvrant l'ensemble de votre défense. Vous connaissez le coût total dès le départ.",
+  "flat_items": [
+    "Prix fixe convenu à l'avance",
+    "Idéal pour procédures simples",
+    "Tranquillité d'esprit"
+  ],
+  "hourly_title": "Honoraires au temps passé",
+  "hourly_desc": "Pour les dossiers complexes nécessitant un investissement important et variable, nous facturons sur la base du temps effectivement consacré à votre défense.",
+  "hourly_rate": "€295 – €495",
+  "per_hour": "par heure (hors TVA)",
+  "hourly_note": "Selon la complexité ou l'urgence du dossier",
+  "hourly_items": [
+    "Tarif horaire transparent",
+    "Adapté aux affaires complexes",
+    "Décompte détaillé régulier"
+  ],
+  "included_title": "Ce qui est inclus",
+  "included": [
+    {
+      "title": "Consultation initiale",
+      "desc": "Analyse de votre dossier"
+    },
+    {
+      "title": "Étude du dossier",
+      "desc": "Analyse approfondie"
+    },
+    {
+      "title": "Recherches juridiques",
+      "desc": "Documentation complète"
+    },
+    {
+      "title": "Rédaction d'actes",
+      "desc": "Conclusions et requêtes"
+    },
+    {
+      "title": "Assistance aux audiences",
+      "desc": "Présence et plaidoiries"
+    },
+    {
+      "title": "Communication régulière",
+      "desc": "Suivi de votre dossier"
+    }
+  ],
+  "extra_title": "Frais annexes",
+  "extra_desc": "En plus de nos honoraires, certains frais s'appliquent à chaque dossier :",
+  "cabinet_fees_rate": "7%",
+  "cabinet_fees": "Frais de cabinet",
+  "cabinet_fees_desc": "Frais d'administration et d'infrastructure appliqués à chaque dossier pour couvrir les coûts de gestion du cabinet.",
+  "other_fees_title": "Autres frais possibles",
+  "other_fees": [
+    "Frais de déplacement (audiences hors Liège)",
+    "Frais d'expertise (experts judiciaires, traductions)",
+    "Frais de justice (droits de greffe, huissier)",
+    "Frais de copies et documents officiels"
+  ],
+  "other_fees_note": "Ces frais vous sont communiqués et validés préalablement.",
+  "payment_title": "Modalités de paiement",
+  "payment": [
+    {
+      "title": "Provision",
+      "desc": "Versement initial pour débuter votre défense"
+    },
+    {
+      "title": "Échéancier",
+      "desc": "Paiements échelonnés selon la durée du dossier"
+    },
+    {
+      "title": "Aide juridique",
+      "desc": "Assistance pour les démarches d'aide légale"
+    }
+  ],
+  "legal_aid_title": "Aide juridique et pro bono",
+  "legal_aid1": "Nous croyons que l'accès à une défense de qualité est un droit fondamental. Si vos ressources sont limitées, nous vous assistons dans vos démarches d'aide juridique.",
+  "legal_aid2": "Dans certains cas exceptionnels, nous acceptons également des mandats pro bono pour défendre des causes qui nous tiennent à cœur.",
+  "cta_title": "Besoin d'un devis personnalisé ?",
+  "cta_sub": "Contactez-nous pour un premier rendez-vous. Nous établirons ensemble une estimation claire et adaptée à votre situation.",
+  "cta_rdv": "Prendre rendez-vous",
+  "cta_call": "Appeler maintenant"
+}

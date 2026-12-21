@@ -1,0 +1,11 @@
+{
+  "back": "Tous les dossiers",
+  "read": "{n} min de lecture",
+  "intro": {
+    "one": "{n} fiche du cabinet sur {theme}.",
+    "other": "{n} fiches du cabinet sur {theme}."
+  },
+  "seoTitle": "{theme} : fiches et analyses | Cabinet de Saeger",
+  "seoDesc": "{theme} : {n} fiches du cabinet de Saeger, avocat pénaliste à Liège et à Paris.",
+  "notFound": "Ce dossier n'existe pas."
+}

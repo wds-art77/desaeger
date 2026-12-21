@@ -1,0 +1,61 @@
+{
+  "seoTitle": "de Saeger Law Firm | Criminal defence lawyer in Liège and Paris",
+  "seoDesc": "Law firm in Liège and Paris. Werner-Édouard de Saeger handles your criminal defence, police custody, criminal proceedings and the protection of fundamental rights. Available 24/7.",
+  "seoKeywords": "avocat pénaliste Liège et Paris, cabinet de Saeger, droit pénal Belgique et France, défense pénale, garde à vue, procès pénal, strafrechtadvocaat Luik en Parijs",
+  "hero_alt": "Cabinet de Saeger - Liège et Paris",
+  "hero_title": "Your defence,\nour absolute priority",
+  "hero_sub": "Law firm in Liège and Paris. Expertise, confidentiality and a determined defence of your rights.",
+  "hero_cta": "Book an appointment",
+  "hero_more": "Learn more",
+  "services_title": "Our areas of practice",
+  "services_sub": "Recognised expertise in criminal law to defend you at every stage of the proceedings.",
+  "services": [
+    {
+      "title": "Police custody",
+      "desc": "Immediate assistance during police custody, protecting your rights from the very first moments."
+    },
+    {
+      "title": "Criminal trial",
+      "desc": "Representation before all criminal courts with a tailored defence strategy."
+    },
+    {
+      "title": "Victims",
+      "desc": "Support for victims of criminal offences in obtaining compensation and justice."
+    },
+    {
+      "title": "Appeals",
+      "desc": "Appeal and cassation proceedings to challenge unfavourable decisions."
+    }
+  ],
+  "all_domains": "View all our practice areas",
+  "why_title": "Why choose us?",
+  "why": [
+    {
+      "title": "Availability 24/7",
+      "desc": "In an emergency, we are reachable at any time to assist you immediately."
+    },
+    {
+      "title": "Recognised expertise",
+      "desc": ""
+    },
+    {
+      "title": "Absolute confidentiality",
+      "desc": "Professional secrecy is at the heart of our practice. Your information remains strictly confidential."
+    },
+    {
+      "title": "Personalised approach",
+      "desc": "Every case is unique. We build a defence strategy adapted to your situation."
+    }
+  ],
+  "why_alt": "Justice",
+  "office_title": "Our offices",
+  "office_sub": "Based in Liège and Paris to welcome you in the best conditions.",
+  "office_liege": "Liège",
+  "label_phone": "Phone",
+  "label_fax": "Fax",
+  "label_email": "Email",
+  "cta_title": "Need immediate legal assistance?",
+  "cta_sub": "Contact us now for a confidential consultation.",
+  "cta_rdv": "Book an appointment",
+  "cta_call": "Call now"
+}

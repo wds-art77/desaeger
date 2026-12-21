@@ -1,0 +1,66 @@
+{
+  "seoTitle": "Politique de confidentialité | Cabinet de Saeger",
+  "seoDesc": "Politique de confidentialité du cabinet de Saeger, avocat à Liège et à Paris. Traitement des données personnelles, droits RGPD et cookies.",
+  "h1": "Politique de confidentialité",
+  "updated": "Dernière mise à jour : mars 2026",
+  "sections": [
+    {
+      "title": "1. Responsable du traitement",
+      "body": "Le cabinet de Saeger, dont le siège social est établi Place Sainte-Véronique 10, 4000 Liège, Belgique (numéro d'entreprise 0793.399.523), est responsable du traitement des données personnelles collectées via le présent site internet.\nContact : info@desaeger.be"
+    },
+    {
+      "title": "2. Données collectées",
+      "body": "Dans le cadre de l'utilisation de ce site, nous pouvons collecter les données suivantes :",
+      "list": [
+        "Nom et prénom",
+        "Adresse e-mail",
+        "Numéro de téléphone",
+        "Informations relatives à votre demande juridique",
+        "Données de navigation (cookies, adresse IP)"
+      ]
+    },
+    {
+      "title": "3. Finalités du traitement",
+      "body": "Vos données sont collectées aux fins suivantes :",
+      "list": [
+        "Répondre à vos demandes de contact ou de rendez-vous",
+        "Assurer la gestion de la relation client",
+        "Respecter nos obligations légales et déontologiques",
+        "Améliorer le fonctionnement du site"
+      ]
+    },
+    {
+      "title": "4. Base légale",
+      "body": "Le traitement de vos données repose sur votre consentement, sur l'exécution d'une mission d'intérêt public ou sur notre intérêt légitime à vous fournir des services juridiques de qualité."
+    },
+    {
+      "title": "5. Durée de conservation",
+      "body": "Vos données sont conservées pour la durée strictement nécessaire à l'accomplissement des finalités pour lesquelles elles ont été collectées, ou conformément aux obligations légales applicables."
+    },
+    {
+      "title": "6. Destinataires des données",
+      "body": "Vos données ne sont pas transmises à des tiers à des fins commerciales. Elles peuvent être communiquées à des sous-traitants techniques agissant pour notre compte et soumis à des obligations strictes de confidentialité."
+    },
+    {
+      "title": "7. Vos droits",
+      "body": "Conformément au RGPD, vous disposez des droits suivants :",
+      "list": [
+        "Droit d'accès à vos données",
+        "Droit de rectification",
+        "Droit à l'effacement",
+        "Droit à la limitation du traitement",
+        "Droit à la portabilité",
+        "Droit d'opposition"
+      ],
+      "footer": "Pour exercer ces droits, contactez-nous à : info@desaeger.be\n\nVous avez également le droit d'introduire une réclamation auprès de l'Autorité de protection des données (APD)."
+    },
+    {
+      "title": "8. Cookies",
+      "body": "Ce site peut utiliser des cookies techniques nécessaires à son bon fonctionnement. Aucun cookie publicitaire ou de profilage n'est utilisé sans votre consentement préalable."
+    },
+    {
+      "title": "9. Modifications",
+      "body": "Nous nous réservons le droit de modifier la présente politique à tout moment. La version en vigueur est celle publiée sur ce site avec la date de mise à jour indiquée en haut de page."
+    }
+  ]
+}

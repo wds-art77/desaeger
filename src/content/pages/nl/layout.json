@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "Over ons",
+    "practice": "Expertisedomeinen",
+    "fees": "Honoraria",
+    "resources": "Artikelen",
+    "press": "Pers",
+    "faq": "FAQ",
+    "appointment": "Afspraak",
+    "contact": "Contact"
+  },
+  "topbar_liege": "Luik: ",
+  "topbar_paris": "Parijs: ",
+  "cta_appointment": "Afspraak maken",
+  "cta_appointment_short": "Afspraak",
+  "footer_role": "Strafrechtadvocaat",
+  "footer_desc": "Deskundige strafrechtelijke verdediging in Luik en Parijs. Bescherming van uw rechten met nauwgezetheid en vertrouwelijkheid.",
+  "footer_liege": "LUIK",
+  "footer_paris": "PARIJS",
+  "footer_paris_second_number_label": "Tél.",
+  "footer_links": "Snelle links",
+  "footer_copy": "Alle rechten voorbehouden.",
+  "privacy": "Privacybeleid",
+  "terms": "Gebruiksvoorwaarden",
+  "default_title": "Advocatenkantoor de Saeger"
+}

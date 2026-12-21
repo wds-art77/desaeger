@@ -1,0 +1,12 @@
+{
+  "title": "Thematic dossiers",
+  "intro": "Each area of Belgian and French criminal law, gathered in one dossier with the firm's notes on it.",
+  "seoTitle": "Thematic dossiers: Belgian and French criminal law | de Saeger Law Firm",
+  "seoDesc": "Dossiers from the de Saeger law firm, criminal defence in Liège and Paris: offences, criminal procedure, sentences, rights of the defence, corporate crime.",
+  "count": {
+    "one": "{n} note",
+    "other": "{n} notes"
+  },
+  "back": "Back to resources",
+  "empty": "The dossiers will be published shortly."
+}

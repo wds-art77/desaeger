@@ -1,0 +1,61 @@
+{
+  "seoTitle": "Cabinet d'avocats de Saeger | Avocat pénaliste à Liège et Paris",
+  "seoDesc": "Cabinet d'avocats à Liège et à Paris. Maître Werner-Édouard de Saeger assure votre défense pénale, garde à vue, procès pénal et protection des droits fondamentaux. Disponible 24h/24.",
+  "seoKeywords": "avocat pénaliste Liège et Paris, cabinet de Saeger, droit pénal Belgique et France, défense pénale, garde à vue, procès pénal, strafrechtadvocaat Luik en Parijs",
+  "hero_alt": "Cabinet de Saeger - Liège et Paris",
+  "hero_title": "Votre défense,\nnotre priorité absolue",
+  "hero_sub": "Cabinet d'avocats à Liège et à Paris. Expertise, confidentialité et défense acharnée de vos droits.",
+  "hero_cta": "Prendre rendez-vous",
+  "hero_more": "En savoir plus",
+  "services_title": "Nos domaines d'intervention",
+  "services_sub": "Une expertise reconnue en droit pénal pour vous défendre à chaque étape de la procédure.",
+  "services": [
+    {
+      "title": "Garde à vue",
+      "desc": "Assistance immédiate lors de votre garde à vue, protection de vos droits dès les premiers instants."
+    },
+    {
+      "title": "Procès pénal",
+      "desc": "Représentation devant toutes les juridictions pénales avec une stratégie de défense sur mesure."
+    },
+    {
+      "title": "Victimes",
+      "desc": "Accompagnement des victimes d'infractions pénales pour obtenir réparation et justice."
+    },
+    {
+      "title": "Appels",
+      "desc": "Procédures d'appel et de cassation pour contester les décisions défavorables."
+    }
+  ],
+  "all_domains": "Voir tous nos domaines d'expertise",
+  "why_title": "Pourquoi nous choisir ?",
+  "why": [
+    {
+      "title": "Disponibilité 24/7",
+      "desc": "En cas d'urgence, nous sommes joignables à tout moment pour vous assister immédiatement."
+    },
+    {
+      "title": "Expertise reconnue",
+      "desc": ""
+    },
+    {
+      "title": "Confidentialité absolue",
+      "desc": "Le secret professionnel est au cœur de notre pratique. Vos informations restent strictement confidentielles."
+    },
+    {
+      "title": "Approche personnalisée",
+      "desc": "Chaque dossier est unique. Nous élaborons une stratégie de défense adaptée à votre situation."
+    }
+  ],
+  "why_alt": "Justice",
+  "office_title": "Nos bureaux",
+  "office_sub": "Implantés à Liège et à Paris pour vous recevoir dans les meilleures conditions.",
+  "office_liege": "Liège",
+  "label_phone": "Téléphone",
+  "label_fax": "Télécopie",
+  "label_email": "Email",
+  "cta_title": "Besoin d'une assistance juridique immédiate ?",
+  "cta_sub": "Contactez-nous dès maintenant pour une consultation confidentielle.",
+  "cta_rdv": "Prendre rendez-vous",
+  "cta_call": "Appeler maintenant"
+}

@@ -1,0 +1,4403 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/Home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/About",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/PracticeAreas",
+      "destination": "/practice-areas",
+      "permanent": true
+    },
+    {
+      "source": "/practiceareas",
+      "destination": "/practice-areas",
+      "permanent": true
+    },
+    {
+      "source": "/Honoraires",
+      "destination": "/honoraires",
+      "permanent": true
+    },
+    {
+      "source": "/ressources",
+      "destination": "/Ressources",
+      "permanent": true
+    },
+    {
+      "source": "/Presse",
+      "destination": "/presse",
+      "permanent": true
+    },
+    {
+      "source": "/FAQ",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/RendezVous",
+      "destination": "/rendez-vous",
+      "permanent": true
+    },
+    {
+      "source": "/rendezvous",
+      "destination": "/rendez-vous",
+      "permanent": true
+    },
+    {
+      "source": "/Contact",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/ViePrivee",
+      "destination": "/vie-privee",
+      "permanent": true
+    },
+    {
+      "source": "/vieprivee",
+      "destination": "/vie-privee",
+      "permanent": true
+    },
+    {
+      "source": "/ConditionsUtilisation",
+      "destination": "/conditions-utilisation",
+      "permanent": true
+    },
+    {
+      "source": "/conditionsutilisation",
+      "destination": "/conditions-utilisation",
+      "permanent": true
+    },
+    {
+      "source": "/Dossiers",
+      "destination": "/dossiers",
+      "permanent": true
+    },
+    {
+      "source": "/Ressources/:slug",
+      "destination": "/ressources/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/Dossiers/:theme",
+      "destination": "/dossiers/:theme",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/aide-juridique-et-avocat-commis-d-office-comment-y-acceder",
+      "destination": "/ressources/avocat-commis-d-office-et-aide-juridictionnelle-comment-y-acceder",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/nouveau-code-penal-belge-ce-qui-change-depuis-le-1er-septembre-2026",
+      "destination": "/ressources/reforme-du-code-penal-belge-ce-qui-change-au-1er-septembre-2026",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "1"
+          }
+        }
+      ],
+      "destination": "/ressources/la-tripartition-des-infractions-en-droit-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "2"
+          }
+        }
+      ],
+      "destination": "/ressources/le-vol-simple-et-le-vol-qualifie",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "3"
+          }
+        }
+      ],
+      "destination": "/ressources/l-escroquerie-man-uvres-frauduleuses-et-consentement-vicie",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "4"
+          }
+        }
+      ],
+      "destination": "/ressources/les-coups-et-blessures-volontaires",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "5"
+          }
+        }
+      ],
+      "destination": "/ressources/l-homicide-involontaire-par-defaut-de-prevoyance-art-418-c-pen",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "6"
+          }
+        }
+      ],
+      "destination": "/ressources/le-faux-en-ecriture-et-l-usage-de-faux",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "7"
+          }
+        }
+      ],
+      "destination": "/ressources/l-abus-de-confiance",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "8"
+          }
+        }
+      ],
+      "destination": "/ressources/le-harcelement-stalking-loi-du-30-octobre-1998",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "9"
+          }
+        }
+      ],
+      "destination": "/ressources/les-infractions-sexuelles-la-reforme-fondamentale-de-2022",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "10"
+          }
+        }
+      ],
+      "destination": "/ressources/la-corruption-publique-et-privee",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "11"
+          }
+        }
+      ],
+      "destination": "/ressources/le-blanchiment-de-capitaux",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "12"
+          }
+        }
+      ],
+      "destination": "/ressources/les-infractions-informatiques-loi-du-28-novembre-2000",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "13"
+          }
+        }
+      ],
+      "destination": "/ressources/le-trafic-de-stupefiants",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "14"
+          }
+        }
+      ],
+      "destination": "/ressources/la-traite-des-etres-humains",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "15"
+          }
+        }
+      ],
+      "destination": "/ressources/l-incendie-volontaire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "16"
+          }
+        }
+      ],
+      "destination": "/ressources/la-rebellion-et-l-outrage-a-agent",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "17"
+          }
+        }
+      ],
+      "destination": "/ressources/l-organisation-criminelle-article-324bis",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "18"
+          }
+        }
+      ],
+      "destination": "/ressources/la-fraude-fiscale-grave-et-organisee",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "19"
+          }
+        }
+      ],
+      "destination": "/ressources/le-proxenetisme-et-l-exploitation-sexuelle",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "20"
+          }
+        }
+      ],
+      "destination": "/ressources/les-infractions-environnementales-en-droit-penal-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "21"
+          }
+        }
+      ],
+      "destination": "/ressources/l-arrestation-en-flagrant-delit",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "22"
+          }
+        }
+      ],
+      "destination": "/ressources/la-loi-salduz-assistance-d-un-avocat-des-la-privation-de-liberte",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "23"
+          }
+        }
+      ],
+      "destination": "/ressources/privation-de-liberte-administrative-et-judiciaire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "24"
+          }
+        }
+      ],
+      "destination": "/ressources/le-mandat-d-arret-belge-conditions-et-voies-de-recours",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "25"
+          }
+        }
+      ],
+      "destination": "/ressources/la-chambre-du-conseil-controle-mensuel-de-la-detention",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "26"
+          }
+        }
+      ],
+      "destination": "/ressources/l-instruction-judiciaire-pouvoirs-du-juge-et-droits-des-parties",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "27"
+          }
+        }
+      ],
+      "destination": "/ressources/la-perquisition-domiciliaire-conditions-legales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "28"
+          }
+        }
+      ],
+      "destination": "/ressources/les-methodes-particulieres-de-recherche-mpr",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "29"
+          }
+        }
+      ],
+      "destination": "/ressources/l-audition-policiere-strategie-declaratoire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "30"
+          }
+        }
+      ],
+      "destination": "/ressources/la-constitution-de-partie-civile-devant-le-juge-d-instruction",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "31"
+          }
+        }
+      ],
+      "destination": "/ressources/le-reglement-de-la-procedure-a-la-cloture-de-l-instruction",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "32"
+          }
+        }
+      ],
+      "destination": "/ressources/l-appel-correctionnel-delais-et-effets-suspensifs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "33"
+          }
+        }
+      ],
+      "destination": "/ressources/le-pourvoi-en-cassation-en-matiere-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "34"
+          }
+        }
+      ],
+      "destination": "/ressources/la-recusation-et-le-dessaisissement-d-un-juge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "35"
+          }
+        }
+      ],
+      "destination": "/ressources/la-procedure-par-defaut-et-l-opposition",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "36"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-a-la-preuve-et-la-jurisprudence-antigoon",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "37"
+          }
+        }
+      ],
+      "destination": "/ressources/la-procedure-penale-acceleree-ppa-depuis-2016",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "38"
+          }
+        }
+      ],
+      "destination": "/ressources/la-mediation-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "39"
+          }
+        }
+      ],
+      "destination": "/ressources/l-extradition-et-le-mandat-d-arret-europeen",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "40"
+          }
+        }
+      ],
+      "destination": "/ressources/les-nullites-de-procedure-du-test-antigoon-a-la-loi-de-2013",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "41"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-au-silence-portee-et-strategie",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "42"
+          }
+        }
+      ],
+      "destination": "/ressources/l-aide-juridique-de-deuxieme-ligne",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "43"
+          }
+        }
+      ],
+      "destination": "/ressources/le-secret-professionnel-de-l-avocat-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "44"
+          }
+        }
+      ],
+      "destination": "/ressources/contester-la-legalite-d-une-arrestation",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "45"
+          }
+        }
+      ],
+      "destination": "/ressources/l-acces-au-dossier-repressif-droits-progressifs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "46"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-a-l-interprete-en-procedure-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "47"
+          }
+        }
+      ],
+      "destination": "/ressources/la-mise-en-liberte-sous-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "48"
+          }
+        }
+      ],
+      "destination": "/ressources/la-surveillance-electronique-comme-alternative-a-l-incarceration",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "49"
+          }
+        }
+      ],
+      "destination": "/ressources/changer-d-avocat-en-cours-de-procedure-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "50"
+          }
+        }
+      ],
+      "destination": "/ressources/la-presomption-d-innocence-face-aux-medias-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "51"
+          }
+        }
+      ],
+      "destination": "/ressources/la-demande-de-mise-en-liberte-provisoire-strategie",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "52"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-de-plainte-et-de-constitution-de-partie-civile",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "53"
+          }
+        }
+      ],
+      "destination": "/ressources/la-procedure-devant-la-cedh-apres-epuisement-des-recours-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "54"
+          }
+        }
+      ],
+      "destination": "/ressources/le-recours-en-revision-remede-aux-erreurs-judiciaires",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "55"
+          }
+        }
+      ],
+      "destination": "/ressources/la-question-prejudicielle-a-la-cour-constitutionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "56"
+          }
+        }
+      ],
+      "destination": "/ressources/organisation-des-juridictions-penales-en-belgique-du-tribunal-de-police-a-la-cou",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "57"
+          }
+        }
+      ],
+      "destination": "/ressources/le-tribunal-de-police-belge-competences-penales-et-civiles",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "58"
+          }
+        }
+      ],
+      "destination": "/ressources/le-tribunal-correctionnel-belge-competence-et-fonctionnement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "59"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cour-d-assises-belge-jury-populaire-et-procedure-specifique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "60"
+          }
+        }
+      ],
+      "destination": "/ressources/la-chambre-des-mises-en-accusation-controle-des-actes-d-instruction",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "61"
+          }
+        }
+      ],
+      "destination": "/ressources/le-parquet-federal-belge-competences-et-infractions-specifiques",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "62"
+          }
+        }
+      ],
+      "destination": "/ressources/la-competence-territoriale-des-tribunaux-penaux-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "63"
+          }
+        }
+      ],
+      "destination": "/ressources/le-juge-d-instruction-belge-independance-et-pouvoirs-d-enquete",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "64"
+          }
+        }
+      ],
+      "destination": "/ressources/le-tribunal-de-la-jeunesse-belge-traitement-penal-des-mineurs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "65"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cour-d-appel-de-bruxelles-liege-et-gand-specificites-regionales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "66"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cour-de-cassation-belge-en-matiere-penale-role-et-saisine",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "67"
+          }
+        }
+      ],
+      "destination": "/ressources/le-tribunal-d-application-des-peines-tap-execution-des-sanctions-penales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "68"
+          }
+        }
+      ],
+      "destination": "/ressources/la-procedure-devant-le-juge-des-referes-en-matiere-penale-urgente",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "69"
+          }
+        }
+      ],
+      "destination": "/ressources/le-tribunal-de-premiere-instance-belge-et-la-chambre-correctionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "70"
+          }
+        }
+      ],
+      "destination": "/ressources/la-competence-du-juge-belge-pour-les-infractions-commises-a-l-etranger",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "71"
+          }
+        }
+      ],
+      "destination": "/ressources/les-peines-principales-en-droit-penal-belge-emprisonnement-amende-travail",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "72"
+          }
+        }
+      ],
+      "destination": "/ressources/la-peine-de-travail-en-belgique-une-alternative-a-l-emprisonnement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "73"
+          }
+        }
+      ],
+      "destination": "/ressources/la-probation-autonome-belge-conditions-et-suivi-par-la-maison-de-justice",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "74"
+          }
+        }
+      ],
+      "destination": "/ressources/le-sursis-simple-et-le-sursis-probatoire-en-droit-belge-fonctionnement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "75"
+          }
+        }
+      ],
+      "destination": "/ressources/la-recidive-en-droit-penal-belge-doublement-des-peines-et-effets-sur-le-sursis",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "76"
+          }
+        }
+      ],
+      "destination": "/ressources/la-liberation-conditionnelle-en-belgique-conditions-et-procedure-devant-le-tap",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "77"
+          }
+        }
+      ],
+      "destination": "/ressources/la-detention-sous-surveillance-electronique-procedure-et-conditions-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "78"
+          }
+        }
+      ],
+      "destination": "/ressources/les-peines-accessoires-en-droit-belge-decheances-interdictions-et-confiscations",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "79"
+          }
+        }
+      ],
+      "destination": "/ressources/la-confiscation-penale-en-belgique-avantages-patrimoniaux-et-instruments-du-crim",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "80"
+          }
+        }
+      ],
+      "destination": "/ressources/la-mise-a-disposition-du-tribunal-d-application-des-peines-mdtap",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "81"
+          }
+        }
+      ],
+      "destination": "/ressources/le-casier-judiciaire-belge-contenu-acces-et-rehabilitation",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "82"
+          }
+        }
+      ],
+      "destination": "/ressources/l-internement-judiciaire-en-belgique-mesure-de-defense-sociale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "83"
+          }
+        }
+      ],
+      "destination": "/ressources/l-extinction-des-peines-prescription-grace-royale-et-amnistie-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "84"
+          }
+        }
+      ],
+      "destination": "/ressources/les-dommages-et-interets-en-matiere-penale-action-civile-jointe",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "85"
+          }
+        }
+      ],
+      "destination": "/ressources/la-peine-de-mort-abolie-en-belgique-historique-et-portee-constitutionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "86"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-des-affaires-en-belgique-infractions-economiques-et-financieres",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "87"
+          }
+        }
+      ],
+      "destination": "/ressources/le-terrorisme-en-droit-penal-belge-loi-du-19-decembre-2003-et-jurisprudence",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "88"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-routier-belge-infractions-graves-et-permis-de-conduire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "89"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-social-belge-travail-au-noir-traite-des-travailleurs-et-fraudes-s",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "90"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-fiscal-belge-frontiere-entre-fraude-civile-et-fraude-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "91"
+          }
+        }
+      ],
+      "destination": "/ressources/les-violences-intrafamiliales-regime-penal-specifique-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "92"
+          }
+        }
+      ],
+      "destination": "/ressources/le-cyberharcelement-et-les-infractions-numeriques-contre-les-personnes-en-belgiq",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "93"
+          }
+        }
+      ],
+      "destination": "/ressources/la-responsabilite-penale-des-personnes-morales-en-droit-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "94"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-de-l-environnement-en-wallonie-et-en-flandre-competences-regional",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "95"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-de-la-presse-en-belgique-diffamation-calomnie-et-injure",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "96"
+          }
+        }
+      ],
+      "destination": "/ressources/les-infractions-contre-l-autorite-de-l-etat-belge-rebellion-outrage-et-menaces",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "97"
+          }
+        }
+      ],
+      "destination": "/ressources/le-negationnisme-en-belgique-la-loi-du-23-mars-1995-et-ses-applications",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "98"
+          }
+        }
+      ],
+      "destination": "/ressources/les-infractions-douanieres-et-la-fraude-a-la-tva-regime-penal-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "99"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-penal-medical-belge-erreur-medicale-non-assistance-et-euthanasie-illega",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "100"
+          }
+        }
+      ],
+      "destination": "/ressources/la-discrimination-penalement-reprimee-en-belgique-la-loi-du-10-mai-2007",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "101"
+          }
+        }
+      ],
+      "destination": "/ressources/le-mandat-d-arret-europeen-mae-garanties-de-la-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "102"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cooperation-judiciaire-penale-au-sein-de-l-union-europeenne",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "103"
+          }
+        }
+      ],
+      "destination": "/ressources/les-crimes-de-guerre-et-crimes-contre-l-humanite-devant-les-juridictions-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "104"
+          }
+        }
+      ],
+      "destination": "/ressources/le-parquet-europeen-eppo-competence-et-fonctionnement-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "105"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cedh-et-la-procedure-penale-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "106"
+          }
+        }
+      ],
+      "destination": "/ressources/les-commissions-rogatoires-internationales-et-l-entraide-judiciaire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "107"
+          }
+        }
+      ],
+      "destination": "/ressources/les-sanctions-de-l-union-europeenne-et-leur-articulation-avec-le-droit-penal-bel",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "108"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cour-penale-internationale-et-la-cooperation-de-la-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "109"
+          }
+        }
+      ],
+      "destination": "/ressources/les-infractions-a-la-legislation-sur-les-armes-et-le-controle-des-exportations",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "110"
+          }
+        }
+      ],
+      "destination": "/ressources/la-lutte-contre-le-financement-du-terrorisme",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "111"
+          }
+        }
+      ],
+      "destination": "/ressources/la-directive-nis2-et-les-nouvelles-obligations-penales-en-cybersecurite",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "112"
+          }
+        }
+      ],
+      "destination": "/ressources/le-gel-des-avoirs-criminels-et-la-cooperation-internationale-en-matiere-de-confi",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "113"
+          }
+        }
+      ],
+      "destination": "/ressources/le-trafic-d-etres-humains-et-la-cooperation-transfrontaliere-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "114"
+          }
+        }
+      ],
+      "destination": "/ressources/l-immunite-diplomatique-et-ses-implications-pour-la-justice-penale-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "115"
+          }
+        }
+      ],
+      "destination": "/ressources/la-6e-directive-anti-blanchiment-amld6-et-le-droit-penal-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "116"
+          }
+        }
+      ],
+      "destination": "/ressources/les-droits-fondamentaux-de-la-charte-de-l-ue-dans-les-procedures-penales-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "117"
+          }
+        }
+      ],
+      "destination": "/ressources/eurojust-coordination-des-poursuites-penales-transnationales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "118"
+          }
+        }
+      ],
+      "destination": "/ressources/le-statut-de-la-victime-dans-la-procedure-penale-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "119"
+          }
+        }
+      ],
+      "destination": "/ressources/la-caivi-indemnisation-par-l-etat-des-victimes-de-violences-intentionnelles",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "120"
+          }
+        }
+      ],
+      "destination": "/ressources/la-justice-restaurative-mediation-reparatrice-et-conference-de-groupe-familial",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "121"
+          }
+        }
+      ],
+      "destination": "/ressources/l-indemnisation-des-victimes-fonds-de-garantie-et-assurances",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "122"
+          }
+        }
+      ],
+      "destination": "/ressources/les-droits-specifiques-des-victimes-de-violences-sexuelles-et-les-cpvs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "123"
+          }
+        }
+      ],
+      "destination": "/ressources/la-prise-en-charge-psychologique-des-victimes-de-traumatismes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "124"
+          }
+        }
+      ],
+      "destination": "/ressources/les-associations-d-aide-aux-victimes-role-dans-la-procedure-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "125"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-a-l-information-de-la-victime-sur-l-execution-de-la-peine",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "126"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reparation-du-prejudice-moral-evaluation-judiciaire-et-expertise",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "127"
+          }
+        }
+      ],
+      "destination": "/ressources/la-protection-des-victimes-vulnerables-mineurs-personnes-handicapees",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "128"
+          }
+        }
+      ],
+      "destination": "/ressources/les-victimes-du-terrorisme-fonds-d-indemnisation-specifique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "129"
+          }
+        }
+      ],
+      "destination": "/ressources/la-recidive-et-son-impact-sur-les-decisions-du-tap-concernant-la-liberation",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "130"
+          }
+        }
+      ],
+      "destination": "/ressources/la-protection-des-temoins-dans-les-affaires-de-criminalite-grave",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "131"
+          }
+        }
+      ],
+      "destination": "/ressources/le-cyberbullying-en-milieu-scolaire-reponse-penale-et-institutionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "132"
+          }
+        }
+      ],
+      "destination": "/ressources/le-dommage-par-ricochet-reparation-des-proches-de-la-victime-directe",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "133"
+          }
+        }
+      ],
+      "destination": "/ressources/l-aide-aux-ressortissants-belges-victimes-d-infractions-a-l-etranger",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "134"
+          }
+        }
+      ],
+      "destination": "/ressources/les-victimes-de-violences-institutionnelles-recours-specifiques",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "135"
+          }
+        }
+      ],
+      "destination": "/ressources/la-philosophie-du-droit-penal-de-la-jeunesse-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "136"
+          }
+        }
+      ],
+      "destination": "/ressources/le-dessaisissement-du-tribunal-de-la-jeunesse",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "137"
+          }
+        }
+      ],
+      "destination": "/ressources/les-mesures-applicables-aux-mineurs-de-la-reprimande-au-placement-en-ippj",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "138"
+          }
+        }
+      ],
+      "destination": "/ressources/l-audition-du-mineur-suspect-garanties-procedurales-renforcees",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "139"
+          }
+        }
+      ],
+      "destination": "/ressources/la-delinquance-juvenile-en-belgique-facteurs-de-risque-et-prevention",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "140"
+          }
+        }
+      ],
+      "destination": "/ressources/le-role-des-parents-dans-la-procedure-du-tribunal-de-la-jeunesse",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "141"
+          }
+        }
+      ],
+      "destination": "/ressources/la-mediation-et-les-pratiques-restauratives-pour-les-mineurs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "142"
+          }
+        }
+      ],
+      "destination": "/ressources/le-mineur-victime-dans-la-procedure-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "143"
+          }
+        }
+      ],
+      "destination": "/ressources/le-placement-en-etablissement-ferme-pour-mineurs-conditions-et-duree",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "144"
+          }
+        }
+      ],
+      "destination": "/ressources/la-prescription-et-le-casier-judiciaire-des-mineurs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "145"
+          }
+        }
+      ],
+      "destination": "/ressources/la-formation-professionnelle-et-l-education-en-ippj",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "146"
+          }
+        }
+      ],
+      "destination": "/ressources/l-aide-contrainte-versus-l-aide-consentie-en-droit-de-la-jeunesse",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "147"
+          }
+        }
+      ],
+      "destination": "/ressources/les-mesures-provisoires-en-droit-de-la-jeunesse",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "148"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reforme-de-la-protection-de-la-jeunesse-dans-les-communautes-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "149"
+          }
+        }
+      ],
+      "destination": "/ressources/la-radicalisation-des-jeunes-reponse-judiciaire-et-prevention",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "150"
+          }
+        }
+      ],
+      "destination": "/ressources/les-mineurs-non-accompagnes-et-le-droit-penal-de-la-jeunesse",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "151"
+          }
+        }
+      ],
+      "destination": "/ressources/l-apres-institutionnel-accompagnement-du-jeune-adulte-sorti-du-systeme-de-protec",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "152"
+          }
+        }
+      ],
+      "destination": "/ressources/l-expertise-psychiatrique-en-matiere-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "153"
+          }
+        }
+      ],
+      "destination": "/ressources/l-analyse-adn-et-la-preuve-genetique-en-droit-penal-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "154"
+          }
+        }
+      ],
+      "destination": "/ressources/l-expertise-comptable-et-financiere-dans-les-dossiers-penaux-economiques",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "155"
+          }
+        }
+      ],
+      "destination": "/ressources/la-criminalistique-et-la-scene-de-crime",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "156"
+          }
+        }
+      ],
+      "destination": "/ressources/le-profil-criminologique-outils-d-evaluation-du-risque-de-recidive",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "157"
+          }
+        }
+      ],
+      "destination": "/ressources/l-expertise-psychologique-des-victimes-dans-les-dossiers-penaux",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "158"
+          }
+        }
+      ],
+      "destination": "/ressources/les-empreintes-digitales-et-biometriques-comme-preuves",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "159"
+          }
+        }
+      ],
+      "destination": "/ressources/l-analyse-des-communications-numeriques-dans-les-enquetes-penales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "160"
+          }
+        }
+      ],
+      "destination": "/ressources/la-balistique-judiciaire-analyse-des-armes-et-trajectoires",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "161"
+          }
+        }
+      ],
+      "destination": "/ressources/la-toxicologie-judiciaire-analyse-des-substances",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "162"
+          }
+        }
+      ],
+      "destination": "/ressources/la-forensique-numerique-digital-forensics-dans-les-enquetes-belges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "163"
+          }
+        }
+      ],
+      "destination": "/ressources/l-analyse-comportementale-et-le-profilage-criminel-valeur-probante-limitee",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "164"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reconstruction-d-accident-et-l-expertise-en-roulage",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "165"
+          }
+        }
+      ],
+      "destination": "/ressources/l-evaluation-medico-legale-des-blessures-dans-les-dossiers-de-violences",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "166"
+          }
+        }
+      ],
+      "destination": "/ressources/les-nouvelles-technologies-dans-les-enquetes-penales-drones-reconnaissance-facia",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "167"
+          }
+        }
+      ],
+      "destination": "/ressources/l-autopsie-judiciaire-et-la-determination-de-la-cause-du-deces",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "168"
+          }
+        }
+      ],
+      "destination": "/ressources/le-regime-penitentiaire-belge-droits-fondamentaux-du-detenu",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "169"
+          }
+        }
+      ],
+      "destination": "/ressources/la-discipline-penitentiaire-et-les-sanctions-en-droit-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "170"
+          }
+        }
+      ],
+      "destination": "/ressources/la-surpopulation-carcerale-en-belgique-causes-consequences-et-recours",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "171"
+          }
+        }
+      ],
+      "destination": "/ressources/les-soins-de-sante-en-prison",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "172"
+          }
+        }
+      ],
+      "destination": "/ressources/le-droit-a-la-correspondance-et-aux-contacts-familiaux-des-detenus",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "173"
+          }
+        }
+      ],
+      "destination": "/ressources/le-travail-penitentiaire-et-la-formation-professionnelle-en-prison-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "174"
+          }
+        }
+      ],
+      "destination": "/ressources/les-permissions-de-sortie-et-les-conges-penitentiaires",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "175"
+          }
+        }
+      ],
+      "destination": "/ressources/l-isolement-cellulaire-regime-legal-et-impact-sur-la-sante-mentale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "176"
+          }
+        }
+      ],
+      "destination": "/ressources/le-mecanisme-national-de-prevention-de-la-torture-mnp-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "177"
+          }
+        }
+      ],
+      "destination": "/ressources/la-detention-preventive-des-personnes-etrangeres-en-centres-fermes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "178"
+          }
+        }
+      ],
+      "destination": "/ressources/la-liberation-provisoire-pour-raisons-medicales-graves",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "179"
+          }
+        }
+      ],
+      "destination": "/ressources/le-conseil-central-de-surveillance-penitentiaire-et-les-commissions-locales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "180"
+          }
+        }
+      ],
+      "destination": "/ressources/le-transfert-de-detenus-entre-prisons-et-vers-des-prisons-etrangeres",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "181"
+          }
+        }
+      ],
+      "destination": "/ressources/les-associations-de-defense-des-droits-des-detenus-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "182"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reinsertion-des-condamnes-mission-des-maisons-de-justice",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "183"
+          }
+        }
+      ],
+      "destination": "/ressources/la-radicalisation-en-prison-prevention-et-gestion-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "184"
+          }
+        }
+      ],
+      "destination": "/ressources/les-alternatives-aux-poursuites-penales-politique-du-parquet-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "185"
+          }
+        }
+      ],
+      "destination": "/ressources/la-transaction-penale-belge-conditions-et-effets-extinctifs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "186"
+          }
+        }
+      ],
+      "destination": "/ressources/la-probation-pretorienne-et-le-traitement-en-milieu-ouvert",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "187"
+          }
+        }
+      ],
+      "destination": "/ressources/la-conciliation-et-la-mediation-en-droit-penal-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "188"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reparation-comme-condition-du-classement-sans-suite",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "189"
+          }
+        }
+      ],
+      "destination": "/ressources/les-peines-alternatives-diversification-des-reponses-penales",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "190"
+          }
+        }
+      ],
+      "destination": "/ressources/le-travail-d-interet-general-comme-alternative-a-l-emprisonnement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "191"
+          }
+        }
+      ],
+      "destination": "/ressources/la-politique-de-classement-sans-suite-du-ministere-public-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "192"
+          }
+        }
+      ],
+      "destination": "/ressources/la-justice-negociee-reconnaissance-de-culpabilite-et-accord-sur-la-peine",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "193"
+          }
+        }
+      ],
+      "destination": "/ressources/la-dejudiciarisation-dans-le-domaine-des-assuetudes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "194"
+          }
+        }
+      ],
+      "destination": "/ressources/le-projet-judiciaire-individuel-pji-personnalisation-de-la-reponse-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "195"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reparation-symbolique-et-la-lettre-d-excuses-dans-la-pratique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "196"
+          }
+        }
+      ],
+      "destination": "/ressources/les-conciliateurs-de-justice-role-dans-les-litiges-de-moindre-gravite",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "197"
+          }
+        }
+      ],
+      "destination": "/ressources/l-injonction-therapeutique-soins-imposes-dans-le-cadre-penal",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "198"
+          }
+        }
+      ],
+      "destination": "/ressources/la-reforme-de-la-justice-penale-belge-evolutions-recentes-et-perspectives",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "199"
+          }
+        }
+      ],
+      "destination": "/ressources/la-politique-criminelle-belge-priorites-des-parquets-et-circulaires",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "200"
+          }
+        }
+      ],
+      "destination": "/ressources/blanchiment-d-argent-en-belgique-les-formes-retenues-et-la-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "201"
+          }
+        }
+      ],
+      "destination": "/ressources/blanchiment-de-capitaux-en-france-tracfin-preuve-et-poursuites",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "202"
+          }
+        }
+      ],
+      "destination": "/ressources/abus-de-biens-sociaux-le-delit-phare-du-droit-penal-des-affaires",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "203"
+          }
+        }
+      ],
+      "destination": "/ressources/abus-de-confiance-et-detournement-en-entreprise-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "204"
+          }
+        }
+      ],
+      "destination": "/ressources/corruption-publique-et-privee-deux-modeles-repressifs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "205"
+          }
+        }
+      ],
+      "destination": "/ressources/fraude-fiscale-grave-en-belgique-article-449-du-cir-et-fraude-tva",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "206"
+          }
+        }
+      ],
+      "destination": "/ressources/fraude-fiscale-en-france-article-1741-cgi-et-convention-judiciaire-d-interet-pub",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "207"
+          }
+        }
+      ],
+      "destination": "/ressources/responsabilite-penale-des-personnes-morales-belgique-et-france",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "208"
+          }
+        }
+      ],
+      "destination": "/ressources/perquisition-en-entreprise-droits-de-la-defense-et-pieges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "209"
+          }
+        }
+      ],
+      "destination": "/ressources/delit-d-initie-et-abus-de-marche-sanctions-et-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "210"
+          }
+        }
+      ],
+      "destination": "/ressources/lanceurs-d-alerte-et-enquetes-internes-cadre-et-limites",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "211"
+          }
+        }
+      ],
+      "destination": "/ressources/fraude-au-president-et-cyberfraude-qualifications-et-recours",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "212"
+          }
+        }
+      ],
+      "destination": "/ressources/reforme-du-code-penal-belge-ce-qui-change-au-1er-septembre-2026",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "213"
+          }
+        }
+      ],
+      "destination": "/ressources/reforme-des-peines-en-belgique-probation-sursis-et-alternatives",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "214"
+          }
+        }
+      ],
+      "destination": "/ressources/prescription-penale-le-nouveau-regime-et-ses-pieges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "215"
+          }
+        }
+      ],
+      "destination": "/ressources/paquet-europeen-anti-blanchiment-amla-et-nouvelles-obligations",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "216"
+          }
+        }
+      ],
+      "destination": "/ressources/reglement-e-evidence-les-preuves-electroniques-transfrontalieres",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "217"
+          }
+        }
+      ],
+      "destination": "/ressources/reglement-europeen-sur-l-ia-quels-risques-juridiques-pour-les-entreprises",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "218"
+          }
+        }
+      ],
+      "destination": "/ressources/csrd-et-devoir-de-vigilance-de-nouvelles-expositions-juridiques",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "219"
+          }
+        }
+      ],
+      "destination": "/ressources/loi-du-24-janvier-2022-responsabilite-penale-et-securite-interieure",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "220"
+          }
+        }
+      ],
+      "destination": "/ressources/loi-sapin-ii-et-cjip-dix-ans-de-compliance-penale",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "221"
+          }
+        }
+      ],
+      "destination": "/ressources/loi-du-28-novembre-2022-sur-les-lanceurs-d-alerte",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "222"
+          }
+        }
+      ],
+      "destination": "/ressources/garde-a-vue-en-belgique-48-heures-droits-et-reflexes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "223"
+          }
+        }
+      ],
+      "destination": "/ressources/garde-a-vue-en-france-24-heures-renouvelables-et-droits-effectifs",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "224"
+          }
+        }
+      ],
+      "destination": "/ressources/deposer-plainte-en-belgique-etapes-delais-et-pieges",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "225"
+          }
+        }
+      ],
+      "destination": "/ressources/deposer-plainte-en-france-simple-ou-avec-constitution-de-partie-civile",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "226"
+          }
+        }
+      ],
+      "destination": "/ressources/etre-convoque-par-la-police-ce-qu-il-faut-faire-ce-qu-il-faut-eviter",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "227"
+          }
+        }
+      ],
+      "destination": "/ressources/avocat-commis-d-office-et-aide-juridictionnelle-comment-y-acceder",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "228"
+          }
+        }
+      ],
+      "destination": "/ressources/casier-judiciaire-consultation-contenu-et-effacement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "229"
+          }
+        }
+      ],
+      "destination": "/ressources/contester-une-amende-routiere-delais-et-procedure",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "230"
+          }
+        }
+      ],
+      "destination": "/ressources/verifier-la-prescription-d-une-infraction-methode-pratique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "231"
+          }
+        }
+      ],
+      "destination": "/ressources/victime-d-une-infraction-se-constituer-partie-civile-et-etre-indemnise",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "232"
+          }
+        }
+      ],
+      "destination": "/ressources/perquisition-a-domicile-vos-droits-pendant-et-apres",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "233"
+          }
+        }
+      ],
+      "destination": "/ressources/mandat-d-arret-europeen-procedure-et-moyens-de-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "234"
+          }
+        }
+      ],
+      "destination": "/ressources/detention-preventive-et-detention-provisoire-deux-regimes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "235"
+          }
+        }
+      ],
+      "destination": "/ressources/le-juge-d-instruction-deux-conceptions-de-l-enquete-judiciaire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "236"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cour-d-assises-en-belgique-et-en-france-jury-et-peines",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "237"
+          }
+        }
+      ],
+      "destination": "/ressources/sursis-probation-et-peines-alternatives-le-comparatif",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "238"
+          }
+        }
+      ],
+      "destination": "/ressources/prescription-penale-le-tableau-comparatif-belgique-france",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "239"
+          }
+        }
+      ],
+      "destination": "/ressources/blanchiment-obligations-declaratives-comparees",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "240"
+          }
+        }
+      ],
+      "destination": "/ressources/extradition-hors-union-europeenne-ce-que-change-le-pays-requis",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "241"
+          }
+        }
+      ],
+      "destination": "/ressources/jugement-rapide-comparution-immediate-et-procedure-acceleree",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "242"
+          }
+        }
+      ],
+      "destination": "/ressources/l-element-moral-en-droit-penal-belge-intention-dol-eventuel-negligence",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "243"
+          }
+        }
+      ],
+      "destination": "/ressources/intention-et-imprudence-en-droit-penal-francais-l-article-121-3",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "244"
+          }
+        }
+      ],
+      "destination": "/ressources/tentative-punissable-conditions-desistement-et-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "245"
+          }
+        }
+      ],
+      "destination": "/ressources/coaction-et-complicite-distinguer-les-roles-pour-la-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "246"
+          }
+        }
+      ],
+      "destination": "/ressources/legitime-defense-en-belgique-conditions-strictes-et-erreurs-frequentes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "247"
+          }
+        }
+      ],
+      "destination": "/ressources/legitime-defense-et-etat-de-necessite-en-france-deux-logiques",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "248"
+          }
+        }
+      ],
+      "destination": "/ressources/irresponsabilite-pour-trouble-mental-expertise-et-consequences",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "249"
+          }
+        }
+      ],
+      "destination": "/ressources/prescription-penale-en-belgique-delais-suspension-et-interruption",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "250"
+          }
+        }
+      ],
+      "destination": "/ressources/prescription-de-l-action-publique-en-france-ce-qui-a-change-depuis-2017",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "251"
+          }
+        }
+      ],
+      "destination": "/ressources/concours-d-infractions-comment-les-peines-se-cumulent",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "252"
+          }
+        }
+      ],
+      "destination": "/ressources/circonstances-aggravantes-en-belgique-les-contester-efficacement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "253"
+          }
+        }
+      ],
+      "destination": "/ressources/etat-de-recidive-en-france-conditions-et-consequences",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "254"
+          }
+        }
+      ],
+      "destination": "/ressources/preuve-penale-charge-de-la-preuve-doute-et-loyaute",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "255"
+          }
+        }
+      ],
+      "destination": "/ressources/nullites-de-procedure-en-belgique-quand-et-comment-les-soulever",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "256"
+          }
+        }
+      ],
+      "destination": "/ressources/nullites-en-procedure-penale-francaise-requetes-et-delais",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "257"
+          }
+        }
+      ],
+      "destination": "/ressources/personne-morale-et-dirigeant-qui-repond-de-quoi",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "258"
+          }
+        }
+      ],
+      "destination": "/ressources/action-civile-de-la-victime-devant-le-juge-penal-belge",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "259"
+          }
+        }
+      ],
+      "destination": "/ressources/se-constituer-partie-civile-en-france-usages-et-risques",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "260"
+          }
+        }
+      ],
+      "destination": "/ressources/mandat-d-arret-europeen-et-extradition-ce-qui-change-pour-la-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "261"
+          }
+        }
+      ],
+      "destination": "/ressources/casier-judiciaire-et-rehabilitation-en-belgique-effacer-les-consequences",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "262"
+          }
+        }
+      ],
+      "destination": "/ressources/programme-de-conformite-anticorruption-ce-que-sapin-ii-impose-vraiment",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "263"
+          }
+        }
+      ],
+      "destination": "/ressources/conformite-anticorruption-en-belgique-ce-que-les-autorites-attendent",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "264"
+          }
+        }
+      ],
+      "destination": "/ressources/cartographie-des-risques-penaux-methode-et-erreurs-frequentes",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "265"
+          }
+        }
+      ],
+      "destination": "/ressources/kyc-et-vigilance-client-obligations-seuils-et-sanctions",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "266"
+          }
+        }
+      ],
+      "destination": "/ressources/sanctions-internationales-et-controle-des-exportations-le-risque-ignore",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "267"
+          }
+        }
+      ],
+      "destination": "/ressources/devoir-de-vigilance-des-grandes-entreprises-un-risque-penal-nouveau",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "268"
+          }
+        }
+      ],
+      "destination": "/ressources/conflits-d-interets-prevention-declaration-et-sanction",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "269"
+          }
+        }
+      ],
+      "destination": "/ressources/faux-bilan-et-presentation-de-comptes-inexacts-en-france",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "270"
+          }
+        }
+      ],
+      "destination": "/ressources/faux-en-ecritures-comptables-en-belgique-qualification-et-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "271"
+          }
+        }
+      ],
+      "destination": "/ressources/banqueroute-et-infractions-de-la-faillite-en-france",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "272"
+          }
+        }
+      ],
+      "destination": "/ressources/faillite-frauduleuse-en-belgique-detournement-d-actif-et-defense",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "273"
+          }
+        }
+      ],
+      "destination": "/ressources/ententes-et-abus-de-position-dominante-le-volet-penal-existe",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "274"
+          }
+        }
+      ],
+      "destination": "/ressources/fraude-aux-marches-publics-qualifications-et-prevention",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "275"
+          }
+        }
+      ],
+      "destination": "/ressources/fraude-sociale-et-travail-au-noir-en-belgique-sanctions-et-regularisation",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "276"
+          }
+        }
+      ],
+      "destination": "/ressources/travail-dissimule-en-france-sanctions-penales-et-redressement-urssaf",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "277"
+          }
+        }
+      ],
+      "destination": "/ressources/cadeaux-et-invitations-ou-se-situe-la-frontiere-de-la-corruption",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "278"
+          }
+        }
+      ],
+      "destination": "/ressources/audit-interne-et-enquete-la-preuve-recueillie-est-elle-utilisable-au-penal",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "279"
+          }
+        }
+      ],
+      "destination": "/ressources/fraude-interne-detecter-vite-reagir-juste",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "280"
+          }
+        }
+      ],
+      "destination": "/ressources/rgpd-et-sanctions-penales-quand-la-donnee-devient-une-infraction",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "281"
+          }
+        }
+      ],
+      "destination": "/ressources/secteur-de-la-sante-cadeaux-de-l-industrie-et-conflits-d-interets",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "282"
+          }
+        }
+      ],
+      "destination": "/ressources/porter-plainte-en-france-plainte-simple-partie-civile-ou-en-ligne",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "283"
+          }
+        }
+      ],
+      "destination": "/ressources/porter-plainte-en-belgique-commissariat-parquet-ou-juge-d-instruction",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "284"
+          }
+        }
+      ],
+      "destination": "/ressources/avocat-commis-d-office-et-aide-juridictionnelle-comment-y-acceder",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "285"
+          }
+        }
+      ],
+      "destination": "/ressources/assurance-protection-juridique-ce-qu-elle-couvre-reellement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "286"
+          }
+        }
+      ],
+      "destination": "/ressources/citation-directe-saisir-le-tribunal-sans-passer-par-le-parquet",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "287"
+          }
+        }
+      ],
+      "destination": "/ressources/citation-directe-devant-le-tribunal-correctionnel-en-belgique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "288"
+          }
+        }
+      ],
+      "destination": "/ressources/comparution-immediate-comprendre-et-preparer-l-audience",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "289"
+          }
+        }
+      ],
+      "destination": "/ressources/audition-et-interrogatoire-les-droits-concrets-a-connaitre",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "290"
+          }
+        }
+      ],
+      "destination": "/ressources/controle-d-identite-et-interpellation-ce-que-la-police-peut-faire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "291"
+          }
+        }
+      ],
+      "destination": "/ressources/detention-preventive-en-belgique-mandat-d-arret-et-chambre-du-conseil",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "292"
+          }
+        }
+      ],
+      "destination": "/ressources/detention-provisoire-en-france-debat-contradictoire-et-recours",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "293"
+          }
+        }
+      ],
+      "destination": "/ressources/le-proces-devant-la-cour-d-assises-deroulement-et-preparation",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "294"
+          }
+        }
+      ],
+      "destination": "/ressources/la-cour-d-assises-en-belgique-composition-et-procedure",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "295"
+          }
+        }
+      ],
+      "destination": "/ressources/appel-en-matiere-penale-delais-effets-et-strategie",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "296"
+          }
+        }
+      ],
+      "destination": "/ressources/pourvoi-en-cassation-ce-que-la-cour-peut-et-ne-peut-pas-faire",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "297"
+          }
+        }
+      ],
+      "destination": "/ressources/amenagement-des-peines-en-france-bracelet-tig-semi-liberte",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "298"
+          }
+        }
+      ],
+      "destination": "/ressources/execution-des-peines-en-belgique-sursis-bracelet-et-liberation-conditionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "299"
+          }
+        }
+      ],
+      "destination": "/ressources/indemnisation-de-la-victime-les-recours-quand-l-auteur-est-insolvable",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "300"
+          }
+        }
+      ],
+      "destination": "/ressources/mediation-et-transaction-penale-eviter-le-jugement",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "301"
+          }
+        }
+      ],
+      "destination": "/ressources/preparer-son-premier-rendez-vous-chez-l-avocat-penaliste",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "302"
+          }
+        }
+      ],
+      "destination": "/ressources/reforme-du-code-penal-belge-ce-qui-change-au-1er-septembre-2026",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "303"
+          }
+        }
+      ],
+      "destination": "/ressources/faits-anterieurs-au-1er-septembre-2026-quelle-loi-s-applique",
+      "permanent": true
+    },
+    {
+      "source": "/Article",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": {
+            "eq": "304"
+          }
+        }
+      ],
+      "destination": "/ressources/nouveau-code-penal-et-entreprises-les-consequences-pratiques-du-livre-ii",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/functions/sitemap",
+      "destination": "/sitemap.xml"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "desaeger.be"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "seoTitle": "Privacy policy | de Saeger Law Firm",
+  "seoDesc": "Privacy policy of the de Saeger law firm, lawyer in Liège and Paris. Processing of personal data, GDPR rights and cookies.",
+  "h1": "Privacy policy",
+  "updated": "Last updated: March 2026",
+  "sections": [
+    {
+      "title": "1. Data controller",
+      "body": "The de Saeger law firm, whose registered office is at Place Sainte-Véronique 10, 4000 Liège, Belgium (company number 0793.399.523), is the controller of the personal data collected through this website.\nContact: info@desaeger.be"
+    },
+    {
+      "title": "2. Data collected",
+      "body": "When you use this website, we may collect the following data:",
+      "list": [
+        "First and last name",
+        "Email address",
+        "Telephone number",
+        "Information relating to your legal enquiry",
+        "Browsing data (cookies, IP address)"
+      ]
+    },
+    {
+      "title": "3. Purposes of processing",
+      "body": "Your data is collected for the following purposes:",
+      "list": [
+        "Responding to your contact or appointment requests",
+        "Managing the client relationship",
+        "Complying with our legal and professional obligations",
+        "Improving the operation of the website"
+      ]
+    },
+    {
+      "title": "4. Legal basis",
+      "body": "The processing of your data is based on your consent, on the performance of a task in the public interest or on our legitimate interest in providing you with high-quality legal services."
+    },
+    {
+      "title": "5. Retention period",
+      "body": "Your data is kept for the period strictly necessary to fulfil the purposes for which it was collected, or in accordance with applicable legal obligations."
+    },
+    {
+      "title": "6. Recipients of the data",
+      "body": "Your data is not passed on to third parties for commercial purposes. It may be communicated to technical processors acting on our behalf and subject to strict confidentiality obligations."
+    },
+    {
+      "title": "7. Your rights",
+      "body": "In accordance with the GDPR, you have the following rights:",
+      "list": [
+        "Right of access to your data",
+        "Right to rectification",
+        "Right to erasure",
+        "Right to restriction of processing",
+        "Right to data portability",
+        "Right to object"
+      ],
+      "footer": "To exercise these rights, contact us at: info@desaeger.be\n\nYou also have the right to lodge a complaint with the Data Protection Authority (APD/GBA)."
+    },
+    {
+      "title": "8. Cookies",
+      "body": "This website may use technical cookies necessary for its proper operation. No advertising or profiling cookies are used without your prior consent."
+    },
+    {
+      "title": "9. Amendments",
+      "body": "We reserve the right to amend this policy at any time. The applicable version is the one published on this website with the update date shown at the top of the page."
+    }
+  ]
+}

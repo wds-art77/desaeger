@@ -1,0 +1,162 @@
+---
+// The fees page. Markup and classes follow the fees page of the live site.
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import type { Lang } from '../config/site.ts';
+import { pagePath, type Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+interface Entry {
+  title: string;
+  desc: string;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts('fees', lang);
+
+const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
+const NAVY = 'color:var(--primary-dark)';
+const CHECK = 'w-5 h-5 text-green-600 flex-shrink-0 mt-0.5';
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="bg-slate-50 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h1 style={NAVY} class="text-4xl md:text-5xl font-light mb-6">{t.h1}</h1>
+          <p class="text-lg md:text-xl text-slate-600 font-light leading-relaxed">{t.subtitle}</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-16">
+          <h2 style={NAVY} class="text-3xl font-light mb-6">{t.approach_title}</h2>
+          <p class="text-slate-600 font-light leading-relaxed mb-4">{t.approach1}</p>
+          <p class="text-slate-600 font-light leading-relaxed">{t.approach2}</p>
+        </div>
+        <div class="mb-16">
+          <h2 style={NAVY} class="text-3xl font-light mb-8">{t.billing_title}</h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <Card class="p-8 border border-slate-200">
+              <h3 style={NAVY} class="text-xl font-normal mb-4">{t.flat_title}</h3>
+              <p class="text-sm text-slate-600 font-light leading-relaxed mb-6">{t.flat_desc}</p>
+              <ul class="space-y-3">
+                {
+                  t.flat_items.map((item: string) => (
+                    <li class="flex items-start gap-3">
+                      <Icon name="circle-check-big" class={CHECK} />
+                      <span class="text-sm text-slate-600 font-light">{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </Card>
+            <Card class="p-8 border border-slate-200">
+              <h3 style={NAVY} class="text-xl font-normal mb-4">{t.hourly_title}</h3>
+              <p class="text-sm text-slate-600 font-light leading-relaxed mb-4">{t.hourly_desc}</p>
+              <div class="bg-slate-50 rounded-lg p-4 mb-6">
+                <div class="text-center">
+                  <div style={NAVY} class="text-3xl font-normal mb-1">{t.hourly_rate}</div>
+                  <div class="text-sm text-slate-600 font-light">{t.per_hour}</div>
+                  <div class="text-xs text-slate-500 font-light mt-2">{t.hourly_note}</div>
+                </div>
+              </div>
+              <ul class="space-y-3">
+                {
+                  t.hourly_items.map((item: string) => (
+                    <li class="flex items-start gap-3">
+                      <Icon name="circle-check-big" class={CHECK} />
+                      <span class="text-sm text-slate-600 font-light">{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </Card>
+          </div>
+        </div>
+        <div class="mb-16">
+          <h2 style={NAVY} class="text-3xl font-light mb-8">{t.included_title}</h2>
+          <Card class="p-8 border border-slate-200">
+            <div class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+              {
+                t.included.map((item: Entry) => (
+                  <div class="flex items-start gap-3">
+                    <Icon name="circle-check-big" class={CHECK} />
+                    <div>
+                      <div style={NAVY} class="font-normal mb-1">{item.title}</div>
+                      <div class="text-sm text-slate-600 font-light">{item.desc}</div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </Card>
+        </div>
+        <div class="mb-16">
+          <h2 style={NAVY} class="text-3xl font-light mb-6">{t.extra_title}</h2>
+          <p class="text-slate-600 font-light leading-relaxed mb-6">{t.extra_desc}</p>
+          <Card class="p-6 border-2 mb-6" style="border-color:var(--primary-dark);background-color:rgba(13, 31, 61, 0.03)">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl font-normal" style={NAVY}>{t.cabinet_fees_rate}</div>
+              <div>
+                <h3 style={NAVY} class="font-normal mb-1">{t.cabinet_fees}</h3>
+                <p class="text-sm text-slate-600 font-light">{t.cabinet_fees_desc}</p>
+              </div>
+            </div>
+          </Card>
+          <Card class="p-8 border border-slate-200 bg-slate-50">
+            <h3 style={NAVY} class="font-normal mb-4">{t.other_fees_title}</h3>
+            <ul class="space-y-3 text-sm text-slate-600 font-light">
+              {t.other_fees.map((item: string) => <li>• {item}</li>)}
+            </ul>
+            <p class="text-xs text-slate-500 font-light mt-4">{t.other_fees_note}</p>
+          </Card>
+        </div>
+        <div class="mb-16">
+          <h2 style={NAVY} class="text-3xl font-light mb-6">{t.payment_title}</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            {
+              t.payment.map((item: Entry) => (
+                <Card class="p-6 border border-slate-200 text-center">
+                  <h3 style={NAVY} class="font-normal mb-3">{item.title}</h3>
+                  <p class="text-sm text-slate-600 font-light">{item.desc}</p>
+                </Card>
+              ))
+            }
+          </div>
+        </div>
+        <div class="mb-16">
+          <Card class="p-8 border-2" style="border-color:var(--primary-dark)">
+            <h3 style={NAVY} class="text-2xl font-light mb-4">{t.legal_aid_title}</h3>
+            <p class="text-slate-600 font-light leading-relaxed mb-4">{t.legal_aid1}</p>
+            <p class="text-slate-600 font-light leading-relaxed">{t.legal_aid2}</p>
+          </Card>
+        </div>
+      </div>
+    </section>
+    <section style="background-color:var(--primary-dark)" class="py-20 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-light mb-6">{t.cta_title}</h2>
+        <p class="text-lg text-slate-300 font-light mb-8">{t.cta_sub}</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          {/* As on the live site, this button leads to the contact page. */}
+          <a href={pagePath('contact', lang)}>
+            <Button as="span" size="lg" class="bg-white hover:bg-slate-100" style={NAVY}>{t.cta_rdv}<Icon name="arrow-right" class="w-4 h-4 ml-2" /></Button>
+          </a>
+          <a href="tel:+3242684669">
+            <Button as="span" size="lg" class="bg-transparent border border-white text-white hover:bg-white/10 w-full sm:w-auto" style="background-color:transparent"><Icon name="phone" class="w-4 h-4 mr-2" />{t.cta_call}</Button>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

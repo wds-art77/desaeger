@@ -1,0 +1,90 @@
+{
+  "seoTitle": "Fees, criminal defence lawyer in Liège and Paris | de Saeger Law Firm",
+  "seoDesc": "Transparent fees at the de Saeger law firm: fixed fee or hourly rate from €295 to €495/h, 7% office costs, legal aid, instalment payments.",
+  "seoKeywords": "honoraires avocat pénal Liège et Paris, honoraria advocaat Luik en Parijs, tarif avocat Belgique, aide juridique pro deo",
+  "h1": "Fees",
+  "subtitle": "Transparency and clarity in our fees. Your defence deserves fair pricing adapted to your situation.",
+  "approach_title": "Our approach to fees",
+  "approach1": "We believe in transparent, personalised pricing. Every case is unique, so our fees are adapted to the complexity of your case, the time required and your situation.",
+  "approach2": "During our first consultation, we establish together a clear estimate of the foreseeable fees for your defence.",
+  "billing_title": "Billing methods",
+  "flat_title": "Fixed fees",
+  "flat_desc": "For standard and predictable proceedings, we offer a global fixed fee covering your entire defence. You know the total cost from the outset.",
+  "flat_items": [
+    "Fixed price agreed in advance",
+    "Ideal for straightforward proceedings",
+    "Peace of mind"
+  ],
+  "hourly_title": "Hourly fees",
+  "hourly_desc": "For complex cases requiring a substantial and variable investment, we bill on the basis of the time actually devoted to your defence.",
+  "hourly_rate": "€295 – €495",
+  "per_hour": "per hour (excl. VAT)",
+  "hourly_note": "Depending on the complexity or urgency of the case",
+  "hourly_items": [
+    "Transparent hourly rate",
+    "Suited to complex cases",
+    "Regular detailed statements"
+  ],
+  "included_title": "What is included",
+  "included": [
+    {
+      "title": "Initial consultation",
+      "desc": "Analysis of your case"
+    },
+    {
+      "title": "Case review",
+      "desc": "In-depth analysis"
+    },
+    {
+      "title": "Legal research",
+      "desc": "Complete documentation"
+    },
+    {
+      "title": "Drafting of documents",
+      "desc": "Submissions and applications"
+    },
+    {
+      "title": "Attendance at hearings",
+      "desc": "Presence and pleadings"
+    },
+    {
+      "title": "Regular communication",
+      "desc": "Monitoring of your case"
+    }
+  ],
+  "extra_title": "Additional costs",
+  "extra_desc": "In addition to our fees, certain costs apply to every case:",
+  "cabinet_fees_rate": "7%",
+  "cabinet_fees": "Office costs",
+  "cabinet_fees_desc": "Administrative and infrastructure costs applied to each case to cover the firm's operating expenses.",
+  "other_fees_title": "Other possible costs",
+  "other_fees": [
+    "Travel costs (hearings outside Liège)",
+    "Expert costs (court experts, translations)",
+    "Court costs (registry fees, bailiff)",
+    "Costs of copies and official documents"
+  ],
+  "other_fees_note": "These costs are communicated to you and approved in advance.",
+  "payment_title": "Payment terms",
+  "payment": [
+    {
+      "title": "Retainer",
+      "desc": "Initial payment to begin your defence"
+    },
+    {
+      "title": "Instalments",
+      "desc": "Staged payments according to the length of the case"
+    },
+    {
+      "title": "Legal aid",
+      "desc": "Assistance with legal aid procedures"
+    }
+  ],
+  "legal_aid_title": "Legal aid and pro bono",
+  "legal_aid1": "We believe that access to a quality defence is a fundamental right. If your means are limited, we assist you with your legal aid applications.",
+  "legal_aid2": "In certain exceptional cases, we also accept pro bono mandates to defend causes that matter to us.",
+  "cta_title": "Need a personalised quote?",
+  "cta_sub": "Contact us for a first appointment. Together we will establish a clear estimate adapted to your situation.",
+  "cta_rdv": "Book an appointment",
+  "cta_call": "Call now"
+}

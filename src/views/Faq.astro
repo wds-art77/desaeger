@@ -1,0 +1,103 @@
+---
+// The questions page. Markup and classes follow the FAQ page of the live site.
+//
+// One difference is wanted. The live site opens a question with a script and adds the answer to the
+// page only then. Here every question is a details element that the browser opens and closes by
+// itself, so every answer is in the page and no script is needed. The classes that start with
+// group-open draw the open state of the live site. On the summary, cursor-pointer, list-none and the
+// webkit marker class give it the look of the live button: a pointer and no disclosure triangle.
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import type { Lang } from '../config/site.ts';
+import { pagePath, type Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+interface FaqTexts {
+  seoTitle: string;
+  seoDesc: string;
+  seoKeywords: string;
+  h1: string;
+  subtitle: string;
+  cta_title: string;
+  cta_desc: string;
+  cta_rdv: string;
+  categories: { category: string; questions: { q: string; a: string }[] }[];
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts<FaqTexts>('faq', lang);
+
+const seo = {
+  title: t.seoTitle,
+  description: t.seoDesc,
+  keywords: t.seoKeywords,
+  // Every question with its answer, from the same texts as the page, as on the live site.
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.categories.flatMap((group) =>
+      group.questions.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    ),
+  },
+};
+const NAVY = 'color:var(--primary-dark)';
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="bg-slate-50 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h1 style={NAVY} class="text-4xl md:text-5xl font-light mb-6">{t.h1}</h1>
+          <p class="text-lg text-slate-600 font-light leading-relaxed">{t.subtitle}</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        {
+          t.categories.map((group) => (
+            <div class="mb-14">
+              <h2 class="text-xl font-normal mb-6 pb-3 border-b-2" style="border-color:var(--primary-dark);color:var(--primary-dark)">{group.category}</h2>
+              <div>
+                {
+                  group.questions.map((item) => (
+                    <details class="border-b border-slate-200 group">
+                      <summary class="w-full text-left py-5 flex items-start justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <span class="text-sm md:text-base font-light text-slate-800 leading-snug group-open:font-normal group-open:text-[color:var(--primary-dark)]">{item.q}</span>
+                        <Icon
+                          name="chevron-down"
+                          class="w-5 h-5 flex-shrink-0 mt-0.5 text-slate-400 group-open:rotate-180 group-open:text-[color:var(--primary-dark)]"
+                        />
+                      </summary>
+                      <div class="pb-5 pr-8">
+                        <p class="text-sm text-slate-600 font-light leading-relaxed">{item.a}</p>
+                      </div>
+                    </details>
+                  ))
+                }
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section style="background-color:var(--primary-dark)" class="py-20 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-light mb-4">{t.cta_title}</h2>
+        <p class="text-slate-300 font-light mb-8">{t.cta_desc}</p>
+        <a href={pagePath('contact', lang)}><Button as="span" size="lg" style={NAVY} class="bg-white hover:bg-slate-100">{t.cta_rdv}<Icon name="arrow-right" class="w-4 h-4 ml-2" /></Button></a>
+      </div>
+    </section>
+  </div>
+</Layout>

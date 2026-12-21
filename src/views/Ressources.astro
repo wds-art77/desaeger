@@ -1,0 +1,259 @@
+---
+// Index of the fiches. Markup and classes follow the Ressources page of the live site.
+//
+// The live page draws its cards by script, 24 at a time. Here the HTML holds every card and the
+// whole index, so the page is complete without JavaScript. The script after the list then applies
+// the behaviour of the live page: 24 cards per page, the search, the two filters and the page links.
+// One file serves every ?page=N, so the title and the canonical address stay those of page 1.
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Input from '../components/Input.astro';
+import type { Lang } from '../config/site.ts';
+import { fichePath, pagePath, type Route } from '../config/routes.ts';
+import { JURIDICTIONS, categoryLabel, juridictionLabel } from '../config/taxonomy.ts';
+import { ficheIndex, listTitle } from '../lib/fiches.ts';
+import { fill, texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts('resources', lang);
+const index = await ficheIndex();
+
+// Title and introduction are the translation when there is one, else the French text, as on the live site.
+const cards = index.published.map((fiche) => ({
+  ...listTitle(index, fiche, lang),
+  href: fichePath(fiche.slug, lang),
+  topic: fiche.categorie,
+  country: fiche.juridiction,
+  minutes: fiche.temps_lecture_min,
+}));
+// Themes in the order in which the list first shows them, as on the live site.
+const topics = [...new Set(cards.map((card) => card.topic))];
+const groups = topics.map((topic) => ({ topic, cards: cards.filter((card) => card.topic === topic) }));
+
+const seo = { title: t.seoTitle, description: t.seoDesc };
+const NAVY = 'color:var(--primary-dark)';
+const BADGE = 'border-color:#e2e8f0;color:var(--primary-dark)';
+const SELECT = 'flex-1 h-9 rounded-md border border-input bg-transparent px-3 text-sm font-light text-slate-600 focus:outline-none focus:ring-1 focus:ring-ring';
+---
+
+<Layout route={route} seo={seo}>
+  <Fragment slot="head">
+    {/* Search, filters and page links need the script. Without JavaScript every card is shown and they are left out. */}
+    {/* The site stylesheet comes later in the head and its display classes such as "flex" would win without !important. */}
+    <noscript><style is:inline>[data-needs-script]{display:none!important}</style></noscript>
+  </Fragment>
+  <div>
+    <section class="bg-white pt-8 sm:pt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border border-slate-200 rounded-sm overflow-hidden bg-white">
+          <header style="background-color:var(--primary-dark)" class="px-6 py-10 sm:px-10 sm:py-14">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-light leading-[1.12] text-white">{t.header.title}</h1>
+            <p class="mt-5 max-w-2xl text-base sm:text-lg font-light leading-relaxed text-slate-300">{t.header.intro}</p>
+            <div class="mt-6 h-px w-16" style="background-color:#d4af37" aria-hidden="true"></div>
+            <p class="mt-5 max-w-2xl text-xs sm:text-sm font-light leading-relaxed text-slate-400">{t.header.note}</p>
+            <p class="mt-4 text-[11px] uppercase tracking-[0.14em] font-light text-slate-500">{fill(t.header.count, { n: cards.length })}</p>
+          </header>
+        </div>
+      </div>
+    </section>
+    <section id="fiches" class="py-10 sm:py-14 bg-white scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 mb-8">
+          <div class="relative" data-needs-script>
+            <label for="article-search" class="sr-only">{t.searchLabel}</label>
+            <Icon name="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <Input id="article-search" type="search" aria-label={t.searchLabel} placeholder={t.search} value="" class="pl-9 font-light" />
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3" data-needs-script>
+            <select id="article-topic" aria-label={t.topicLabel} class={SELECT}>
+              <option value="all">{t.all}</option>
+              {topics.map((topic) => <option value={topic}>{categoryLabel(topic, lang)}</option>)}
+            </select>
+            <select id="article-country" aria-label={t.countryLabel} class={SELECT}>
+              <option value="all">{t.allCountries}</option>
+              {JURIDICTIONS.map((country) => <option value={country}>{juridictionLabel(country, lang)}</option>)}
+            </select>
+          </div>
+          <a href={pagePath('dossiers', lang)} class="inline-flex items-center gap-1 text-sm font-light hover:underline underline-offset-4 self-start" style={NAVY}>
+            {t.dossiersLink}<Icon name="arrow-right" class="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
+        <div id="article-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {
+            cards.map((card) => (
+              <a
+                href={card.href}
+                class="group border border-slate-200 rounded-sm p-5 hover:border-slate-300 hover:shadow-sm transition-all flex flex-col"
+                data-topic={card.topic}
+                data-country={card.country}
+              >
+                <div class="flex items-center gap-2 mb-3 flex-wrap">
+                  <span class="text-[10px] uppercase tracking-wide text-slate-400 font-light">{categoryLabel(card.topic, lang)}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-sm border font-light" style={BADGE}>{juridictionLabel(card.country, lang)}</span>
+                </div>
+                <h2 style={NAVY} class="text-base font-normal leading-snug mb-2 group-hover:underline underline-offset-4">{card.titre}</h2>
+                <p class="text-sm text-slate-500 font-light leading-relaxed line-clamp-3 flex-1">{card.chapo}</p>
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+                  <span class="flex items-center gap-1 text-xs text-slate-400 font-light">
+                    <Icon name="clock" class="w-3 h-3" aria-hidden="true" />{fill(t.readTime, { n: card.minutes })}
+                  </span>
+                  <span class="flex items-center gap-1 text-xs font-light" style={NAVY}>
+                    {t.read}<Icon name="arrow-right" class="w-3 h-3" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+        <p id="article-empty" class="text-slate-500 font-light py-12 text-center" hidden>{t.empty}</p>
+        <nav
+          id="article-pages"
+          aria-label={t.pagination}
+          class="flex flex-wrap items-center justify-center gap-1.5 mt-10"
+          data-path={pagePath('resources', lang)}
+          data-prev={t.prev}
+          data-next={t.next}
+          data-needs-script
+          hidden></nav>
+        <script is:inline>
+          // Behaviour of the live page: 24 cards per page, search, two filters and page links.
+          (() => {
+            const PER_PAGE = 24;
+            const byId = (id) => document.getElementById(id);
+            const search = byId('article-search');
+            const topic = byId('article-topic');
+            const country = byId('article-country');
+            const empty = byId('article-empty');
+            const nav = byId('article-pages');
+            const cards = [...byId('article-list').children];
+            const { path, prev, next } = nav.dataset;
+
+            // Same rule as the live site: lower case, no accents, one kind of apostrophe, single spaces.
+            const norm = (text) =>
+              text
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[\u2018\u2019\u02bc\u0060\u00b4\u2032]/g, "'")
+                .replace(/\s+/g, ' ')
+                .trim();
+            // A search looks at four texts of a card, each on its own: theme, country, title and introduction.
+            const texts = cards.map((card) => {
+              const [labels, title, intro] = card.children;
+              return [...labels.children, title, intro].map((el) => norm(el.textContent));
+            });
+
+            // The hidden attribute loses against display classes such as "flex", so display is set as well.
+            // None of these elements has a style of its own, so the attribute can simply go when shown.
+            const show = (el, on) => {
+              el.hidden = !on;
+              if (on) el.removeAttribute('style');
+              else el.style.display = 'none';
+            };
+
+            // A page link with the markup of the live site.
+            const NUMBER = 'text-sm font-light border rounded-md w-9 h-9 flex items-center justify-center transition-colors ';
+            const STEP = 'text-sm font-light border border-slate-300 rounded-md px-3 py-2 hover:bg-slate-50 transition-colors';
+            function link(text, page, current, rel) {
+              const a = document.createElement('a');
+              a.href = `${path}?page=${page}`;
+              a.textContent = text;
+              if (rel) {
+                a.rel = rel;
+                a.className = STEP;
+                a.style.color = 'var(--primary-dark)';
+              } else if (current) {
+                a.setAttribute('aria-current', 'page');
+                a.className = NUMBER + 'border-transparent text-white';
+                a.style.backgroundColor = 'var(--primary-dark)';
+              } else {
+                a.className = NUMBER + 'border-slate-300 hover:bg-slate-50 text-slate-600';
+              }
+              return a;
+            }
+
+            function render() {
+              const query = norm(search.value);
+              const found = cards.filter(
+                (card, i) =>
+                  (topic.value === 'all' || card.dataset.topic === topic.value) &&
+                  (country.value === 'all' || card.dataset.country === country.value) &&
+                  (!query || texts[i].some((text) => text.includes(query))),
+              );
+              // The page asked for in the address, kept between 1 and the last page as on the live site.
+              const pages = Math.max(1, Math.ceil(found.length / PER_PAGE));
+              const asked = parseInt(new URLSearchParams(location.search).get('page') || '1', 10);
+              const page = Math.min(Number.isFinite(asked) && asked > 0 ? asked : 1, pages);
+              const shown = new Set(found.slice((page - 1) * PER_PAGE, page * PER_PAGE));
+              cards.forEach((card) => show(card, shown.has(card)));
+              show(empty, found.length === 0);
+
+              // As on the live site, there are page links only when there is more than one page.
+              const links = [];
+              if (pages > 1) {
+                if (page > 1) links.push(link(prev, page - 1, false, 'prev'));
+                for (let n = 1; n <= pages; n++) links.push(link(n, n, n === page));
+                if (page < pages) links.push(link(next, page + 1, false, 'next'));
+              }
+              nav.replaceChildren(...links);
+              show(nav, links.length > 0);
+            }
+
+            // A new search or filter starts again at page 1 and takes the page out of the address, as on the live site.
+            function restart() {
+              if (new URLSearchParams(location.search).has('page')) history.replaceState(null, '', path);
+              render();
+            }
+            search.addEventListener('input', restart);
+            topic.addEventListener('change', restart);
+            country.addEventListener('change', restart);
+
+            // A page link changes the page in place. A click with a modifier key is left to the browser, as on the live site.
+            nav.addEventListener('click', (event) => {
+              const a = event.target.closest('a');
+              if (!a || event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+              event.preventDefault();
+              const url = a.search === '?page=1' ? path : path + a.search;
+              // Like the router of the live site, a link to the address already shown does not add a history entry.
+              const same = url === location.pathname + location.search + location.hash;
+              history[same ? 'replaceState' : 'pushState'](null, '', url);
+              render();
+              byId('fiches').scrollIntoView();
+            });
+            window.addEventListener('popstate', render);
+            // When a visitor comes back to the page, the browser may put the search text and the filters back.
+            window.addEventListener('pageshow', render);
+            render();
+          })();
+        </script>
+        <details class="mt-14 border-t border-slate-200 pt-8">
+          <summary class="cursor-pointer text-sm font-light uppercase tracking-wide" style={NAVY}>{t.indexTitle} ({cards.length})</summary>
+          <p class="mt-2 text-xs text-slate-500 font-light">{t.indexHint}</p>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+            {
+              groups.map((group) => (
+                <div>
+                  <h3 class="text-xs uppercase tracking-wide text-slate-500 font-normal mb-2">{categoryLabel(group.topic, lang)}</h3>
+                  <ul class="space-y-1.5">
+                    {
+                      group.cards.map((card) => (
+                        <li>
+                          <a href={card.href} class="text-sm text-slate-600 font-light hover:underline underline-offset-4">{card.titre}</a>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</Layout>

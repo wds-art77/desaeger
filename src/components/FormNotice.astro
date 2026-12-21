@@ -1,0 +1,20 @@
+---
+// Notice shown above a form for as long as the forms have no service behind them.
+//
+// The contact form and the booking form of the live site send their data to the former platform.
+// Until a replacement is chosen, the forms are drawn as before with every field switched off
+// (attribute data-interim-disabled) and this notice (attribute data-interim) says how to reach the firm.
+// Once a service is chosen: remove this component and the data-interim-disabled attributes.
+import { cn } from '../lib/cn.ts';
+import type { Lang } from '../config/site.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+---
+
+<p data-interim role="note" class={cn('rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 font-light leading-relaxed', className)}>{texts('forms', lang).unavailable}</p>

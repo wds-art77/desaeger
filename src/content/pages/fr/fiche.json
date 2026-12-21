@@ -1,0 +1,25 @@
+{
+  "back": "Retour aux ressources",
+  "readTime": "{n} min de lecture",
+  "keyPoints": "L'essentiel",
+  "oldLaw": "Cette fiche décrit le droit applicable aux faits commis avant le 1er septembre 2026. Depuis cette date, le nouveau Code pénal belge (lois du 29 février 2024) s'applique aux faits nouveaux : les numéros d'articles, les peines et plusieurs définitions ont changé. Pour les faits antérieurs, la loi la plus favorable s'applique. Cette fiche est en cours de mise à jour.",
+  "before": "Avant",
+  "now": "Aujourd'hui",
+  "references": "Textes de référence",
+  "validated": "Dernière vérification juridique : le {date}, par Me Werner-Édouard de Saeger van Nattenhaesdonck, avocat aux barreaux de Liège-Huy et de Paris.",
+  "disclaimer": "Cette fiche donne une information générale. Elle ne constitue pas une consultation juridique : la réponse dépend des faits et des pièces de chaque dossier.",
+  "ctaTitle": "Une question sur votre dossier ?",
+  "ctaText": "Le cabinet reçoit sur rendez-vous.",
+  "ctaButton": "Prendre rendez-vous",
+  "frenchOnly": "Cette fiche est disponible en français.",
+  "firm": "Cabinet de Saeger",
+  "signatureName": "Maître Werner-Édouard de Saeger van Nattenhaesdonck",
+  "signatureRole": "Avocat aux barreaux de Liège-Huy et de Paris",
+  "notFound": "Fiche introuvable.",
+  "retired": {
+    "title": "Fiche en cours de vérification",
+    "body": "Cette fiche a été retirée de la publication le temps de vérifier son contenu au regard du droit belge applicable. Elle sera remise en ligne après validation par un avocat du cabinet.",
+    "back": "Retour aux ressources",
+    "docTitle": "Fiche en cours de vérification | Cabinet de Saeger"
+  }
+}

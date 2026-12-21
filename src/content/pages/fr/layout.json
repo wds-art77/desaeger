@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "practice": "Domaines d'expertise",
+    "fees": "Honoraires",
+    "resources": "Ressources",
+    "press": "Presse",
+    "faq": "FAQ",
+    "appointment": "Rendez-vous",
+    "contact": "Contact"
+  },
+  "topbar_liege": "Liège: ",
+  "topbar_paris": "Paris: ",
+  "cta_appointment": "Prendre rendez-vous",
+  "cta_appointment_short": "Rendez-vous",
+  "footer_role": "Avocat Pénaliste",
+  "footer_desc": "Défense pénale experte à Liège et à Paris. Protection de vos droits avec rigueur et confidentialité.",
+  "footer_liege": "LIÈGE",
+  "footer_paris": "PARIS",
+  "footer_paris_second_number_label": "Tél.",
+  "footer_links": "Liens rapides",
+  "footer_copy": "Tous droits réservés.",
+  "privacy": "Vie privée",
+  "terms": "Conditions d'utilisation",
+  "default_title": "Cabinet d'avocats de Saeger"
+}

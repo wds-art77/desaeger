@@ -1,0 +1,187 @@
+---
+// One fiche. Markup and classes follow the fiche page of the live site.
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import type { Lang } from '../config/site.ts';
+import { absolute, dossierPath, fichePath, pagePath, type Route } from '../config/routes.ts';
+import { categoryLabel, juridictionLabel } from '../config/taxonomy.ts';
+import { ficheIndex, localize } from '../lib/fiches.ts';
+import { ficheGraph } from '../lib/jsonld.ts';
+import { longDate } from '../lib/dates.ts';
+import { renderMarkdown } from '../lib/markdown.ts';
+import { fill, texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'fiche' }>;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const index = await ficheIndex();
+const fiche = index.bySlug.get(route.slug);
+if (!fiche) throw new Error(`No published fiche "${route.slug}"`);
+
+const t = texts('fiche', lang);
+const nav = texts('layout', lang).nav;
+const view = localize(fiche, index.traduction(fiche.slug, lang), lang);
+const section = categoryLabel(fiche.categorie, lang);
+const jurisdiction = juridictionLabel(fiche.juridiction, lang);
+const url = absolute(fichePath(fiche.slug, lang));
+const resourcesHref = pagePath('resources', lang);
+const dossierHref = dossierPath(fiche.categorie, lang);
+
+// A link inside a text that points to another fiche stays in the language of the page.
+const internalHref = (href: string) => {
+  const match = href.match(/^\/ressources\/([a-z0-9-]+)(#.*)?$/);
+  return match && index.bySlug.has(match[1]) ? fichePath(match[1], lang) + (match[2] ?? '') : href;
+};
+const body = renderMarkdown(view.contenu_md, { internalHref });
+
+const seo = {
+  title: `${view.titre} | ${t.firm}`,
+  description: view.description,
+  ogType: 'article' as const,
+  jsonLd: ficheGraph({
+    title: view.titre,
+    description: view.description,
+    url,
+    section,
+    sectionUrl: absolute(dossierHref),
+    jurisdiction,
+    lang,
+    dateModified: fiche.date_validation || fiche.date_mise_a_jour,
+    homeName: lang === 'fr' ? 'Accueil' : nav.home,
+    resourcesName: lang === 'fr' ? 'Ressources' : nav.resources,
+  }),
+};
+const NAVY = 'color:var(--primary-dark)';
+const hasComparison = view.avant.length > 0 || view.apres.length > 0;
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="bg-slate-50 py-8 sm:py-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href={resourcesHref} class="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-600 font-light mb-8 transition-colors">
+          <Icon name="arrow-left" class="w-4 h-4" />{t.back}
+        </a>
+        <div class="flex items-center gap-2 mb-4 flex-wrap">
+          <a href={dossierHref} class="text-xs uppercase tracking-wide text-slate-400 font-light hover:text-slate-600 transition-colors">{section}</a>
+          <span class="text-[10px] px-2 py-0.5 rounded-sm border border-slate-200 text-slate-500 font-light">{jurisdiction}</span>
+        </div>
+        <h1 style={NAVY} class="text-2xl sm:text-3xl md:text-4xl font-light mb-4 leading-tight">{view.titre}</h1>
+        <p class="text-slate-500 font-light text-base leading-relaxed">{view.chapo}</p>
+        {view.frenchOnly && <p class="mt-4 text-xs text-slate-400 font-light">{t.frenchOnly}</p>}
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400 font-light">
+          <span class="inline-flex items-center gap-1">
+            <Icon name="clock" class="w-3 h-3" aria-hidden="true" />{fill(t.readTime, { n: fiche.temps_lecture_min })}
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="py-10 sm:py-14 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {
+          view.essentiel.length > 0 && (
+            <div class="mb-8 border-l-2 pl-4" style="border-color:#d4af37">
+              <p class="text-[11px] uppercase tracking-[0.18em] font-light text-slate-400 mb-2">{t.keyPoints}</p>
+              <ul class="space-y-1.5">
+                {view.essentiel.map((line) => <li class="text-sm text-slate-600 font-light leading-relaxed">{line}</li>)}
+              </ul>
+            </div>
+          )
+        }
+        {
+          fiche.ancien_droit && (
+            <div class="mb-8 border border-slate-200 rounded-sm p-4 bg-slate-50">
+              <p class="text-xs sm:text-sm text-slate-500 font-light leading-relaxed">{t.oldLaw}</p>
+            </div>
+          )
+        }
+        <div class="text-slate-600 font-light leading-relaxed text-base" set:html={body} />
+        {
+          hasComparison && (
+            <div class="mt-10 border border-slate-200 rounded-sm">
+              {view.avant_titre && (
+                <h2 style={NAVY} class="px-5 py-4 text-base font-normal border-b border-slate-200">
+                  {view.avant_titre}
+                </h2>
+              )}
+              <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+                <div class="p-5">
+                  <p class="text-[10px] uppercase tracking-[0.18em] font-light text-slate-400 mb-2">{t.before}</p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 font-light leading-relaxed">
+                    {view.avant.map((line) => <li>{line}</li>)}
+                  </ul>
+                </div>
+                <div class="p-5">
+                  <p class="text-[10px] uppercase tracking-[0.18em] font-light text-slate-400 mb-2">{t.now}</p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 font-light leading-relaxed">
+                    {view.apres.map((line) => <li>{line}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )
+        }
+        {
+          view.references.length > 0 && (
+            <div class="mt-10 border-t border-slate-200 pt-6">
+              <h2 class="text-[11px] uppercase tracking-[0.18em] font-light text-slate-400 mb-3">{t.references}</h2>
+              <ul class="space-y-1.5 text-sm text-slate-600 font-light leading-relaxed">
+                {view.references.map((reference) => (
+                  <li class="flex flex-wrap items-baseline gap-x-2">
+                    <span>{reference.text}</span>
+                    {reference.link && (
+                      <a
+                        href={reference.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-0.5 text-[11px] underline underline-offset-2 decoration-slate-300 hover:decoration-slate-500"
+                        style={NAVY}
+                      >
+                        {reference.link.source}
+                        <Icon name="external-link" class="w-2.5 h-2.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          fiche.date_validation && (
+            <p class="mt-8 flex items-start gap-2 text-xs text-slate-500 font-light leading-relaxed">
+              <Icon name="circle-check" class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" aria-hidden="true" />
+              {fill(t.validated, { date: longDate(fiche.date_validation, lang) })}
+            </p>
+          )
+        }
+        <div class="mt-10 flex items-center gap-4 border-t border-slate-200 pt-6">
+          <div class="w-px self-stretch" style="background-color:#d4af37" aria-hidden="true"></div>
+          <div>
+            <p style={NAVY} class="text-sm font-normal">{t.signatureName}</p>
+            <p class="text-xs text-slate-500 font-light">{t.signatureRole}</p>
+          </div>
+        </div>
+        <div class="mt-8 border border-slate-200 rounded-sm p-5 bg-slate-50">
+          <p class="text-xs text-slate-500 font-light leading-relaxed">{t.disclaimer}</p>
+        </div>
+        <div class="mt-10 border-t border-slate-200 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p style={NAVY} class="font-normal mb-1">{t.ctaTitle}</p>
+            <p class="text-sm text-slate-500 font-light">{t.ctaText}</p>
+          </div>
+          <a href={pagePath('appointment', lang)} class="flex-shrink-0">
+            <Button as="span" style="background-color:var(--primary-dark)" class="hover:opacity-90 text-white">
+              {t.ctaButton}
+              <Icon name="arrow-right" class="w-4 h-4 ml-2" />
+            </Button>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

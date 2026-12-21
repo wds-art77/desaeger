@@ -1,0 +1,19 @@
+---
+// A list with a small navy dot before every line, as on the practice areas page of the live site.
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="space-y-2 mt-4">
+  {
+    items.map((item) => (
+      <li class="flex items-start gap-2 text-sm text-slate-600 font-light">
+        <span style="color:var(--primary-dark)" class="mt-1 text-xs">•</span>
+        <span>{item}</span>
+      </li>
+    ))
+  }
+</ul>

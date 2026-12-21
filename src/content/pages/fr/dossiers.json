@@ -1,0 +1,12 @@
+{
+  "title": "Dossiers thématiques",
+  "intro": "Chaque thème du droit pénal belge et français, réuni en un dossier avec les fiches du cabinet qui le traitent.",
+  "seoTitle": "Dossiers thématiques : droit pénal belge et français | Cabinet de Saeger",
+  "seoDesc": "Les dossiers du cabinet de Saeger, avocat pénaliste à Liège et à Paris : infractions, procédure pénale, peines, droits de la défense, droit pénal des affaires.",
+  "count": {
+    "one": "{n} fiche",
+    "other": "{n} fiches"
+  },
+  "back": "Retour aux ressources",
+  "empty": "Les dossiers seront publiés prochainement."
+}

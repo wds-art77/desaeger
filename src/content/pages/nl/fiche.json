@@ -1,0 +1,25 @@
+{
+  "back": "Terug naar de fiches",
+  "readTime": "{n} min leestijd",
+  "keyPoints": "In het kort",
+  "oldLaw": "Deze fiche beschrijft het recht dat van toepassing is op feiten gepleegd vóór 1 september 2026. Sinds die datum geldt voor nieuwe feiten het nieuwe Belgische Strafwetboek (wetten van 29 februari 2024): de artikelnummers, de straffen en meerdere omschrijvingen zijn gewijzigd. Voor oudere feiten geldt de gunstigste wet. Deze fiche wordt bijgewerkt.",
+  "before": "Vroeger",
+  "now": "Nu",
+  "references": "Referentieteksten",
+  "validated": "Laatste juridische controle: {date}, door mr. Werner-Édouard de Saeger van Nattenhaesdonck, advocaat aan de balies van Luik-Hoei en Parijs.",
+  "disclaimer": "Deze fiche geeft algemene informatie. Zij is geen juridisch advies: het antwoord hangt af van de feiten en de stukken van elk dossier.",
+  "ctaTitle": "Een vraag over uw dossier?",
+  "ctaText": "Het kantoor ontvangt op afspraak.",
+  "ctaButton": "Een afspraak maken",
+  "frenchOnly": "Deze fiche is beschikbaar in het Frans.",
+  "firm": "Kantoor de Saeger",
+  "signatureName": "Mr. Werner-Édouard de Saeger van Nattenhaesdonck",
+  "signatureRole": "Advocaat aan de balies van Luik-Hoei en Parijs",
+  "notFound": "Fiche niet gevonden.",
+  "retired": {
+    "title": "Fiche wordt gecontroleerd",
+    "body": "Deze fiche is tijdelijk niet gepubliceerd zolang de inhoud wordt getoetst aan het toepasselijke Belgische recht. Ze wordt opnieuw online gezet na validatie door een advocaat van het kantoor.",
+    "back": "Terug naar artikelen",
+    "docTitle": "Fiche wordt gecontroleerd | Advocatenkantoor de Saeger"
+  }
+}

@@ -1,0 +1,27 @@
+# Cabinet d'avocats de Saeger
+
+> Cabinet d'avocats en droit pénal, à Liège et à Paris. Maître Werner-Édouard de Saeger van Nattenhaesdonck, avocat aux barreaux de Liège-Huy et de Paris, y assure la défense pénale en Belgique et en France. Le site existe en français, en néerlandais et en anglais.
+
+## Pages
+
+- [Accueil](https://desaeger.be/): présentation du cabinet, domaines d'intervention et bureaux de Liège et de Paris
+- [À propos](https://desaeger.be/about): parcours de Maître Werner-Édouard de Saeger van Nattenhaesdonck
+- [Domaines d'expertise](https://desaeger.be/practice-areas): défense pénale, droit pénal routier, protection des droits de l'homme, contentieux constitutionnel
+- [Honoraires](https://desaeger.be/honoraires): forfait ou taux horaire, frais de cabinet, aide juridique, paiement échelonné
+- [Questions fréquentes](https://desaeger.be/faq): garde à vue, procédures pénales belges, honoraires, CEDH, organisation du cabinet
+- [Rendez-vous](https://desaeger.be/rendez-vous): réservation en ligne d'une consultation à Liège ou à Paris
+- [Contact](https://desaeger.be/contact): formulaire de contact et coordonnées à jour des deux bureaux
+
+## Ressources juridiques
+
+- [Ressources juridiques](https://desaeger.be/Ressources): fiches sur le droit pénal belge et français, classées par thème et par pays, avec un index complet
+- [Liste complète des fiches](https://desaeger.be/functions/sitemap): plan du site au format XML, avec l'adresse de chaque fiche publiée
+
+Thèmes des fiches : infractions, procédure pénale, droits de la défense, juridictions, peines, droit pénal spécial, droit pénal international et européen, victimes, droit de la jeunesse, expertises et preuve scientifique, droit pénitentiaire, alternatives aux poursuites, droit pénal des affaires, réformes et lois récentes, guides pratiques, comparaisons Belgique / France.
+
+Les fiches donnent une information générale. Elles ne constituent pas une consultation juridique : la réponse dépend des faits et des pièces de chaque dossier.
+
+## Informations légales
+
+- [Politique de confidentialité](https://desaeger.be/vie-privee)
+- [Conditions d'utilisation](https://desaeger.be/conditions-utilisation)

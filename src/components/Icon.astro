@@ -1,0 +1,30 @@
+---
+// One icon of the lucide set, drawn as on the live site.
+import { icons, type IconName } from './icons.ts';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  style?: string;
+  'aria-hidden'?: 'true';
+  hidden?: boolean;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const { name, class: className, ...rest } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['lucide', `lucide-${name}`, className]}
+  {...rest}
+  set:html={icons[name]}
+/>

@@ -1,0 +1,30 @@
+---
+// Notice shown at the address of a fiche withdrawn for checking, as on the live site.
+// The page is closed to search engines.
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import { pagePath, type Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'retired' }>;
+}
+
+const { route } = Astro.props;
+const t = texts('fiche', route.lang).retired;
+const seo = { title: t.docTitle, description: t.body, robots: 'noindex, follow' };
+---
+
+<Layout route={route} seo={seo}>
+  <div class="min-h-[60vh] flex flex-col items-center justify-center px-4 py-16 text-center">
+    <div style="background-color:var(--primary-dark)" class="w-11 h-11 rounded flex items-center justify-center mb-6">
+      <Icon name="shield-alert" class="w-5 h-5 text-white" />
+    </div>
+    <h1 style="color:var(--primary-dark)" class="text-xl sm:text-2xl font-light mb-3">{t.title}</h1>
+    <p class="max-w-xl text-sm text-slate-500 font-light leading-relaxed mb-8">{t.body}</p>
+    <a href={pagePath('resources', route.lang)}>
+      <Button as="span" variant="outline"><Icon name="arrow-left" class="w-4 h-4 mr-2" />{t.back}</Button>
+    </a>
+  </div>
+</Layout>

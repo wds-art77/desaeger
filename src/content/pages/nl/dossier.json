@@ -1,0 +1,11 @@
+{
+  "back": "Alle dossiers",
+  "read": "{n} min leestijd",
+  "intro": {
+    "one": "{n} fiche van het kantoor over {theme}.",
+    "other": "{n} fiches van het kantoor over {theme}."
+  },
+  "seoTitle": "{theme}: fiches en analyses | Kantoor de Saeger",
+  "seoDesc": "{theme}: {n} fiches van het kantoor de Saeger, strafpleiter in Luik en Parijs.",
+  "notFound": "Dit dossier bestaat niet."
+}

@@ -1,0 +1,25 @@
+{
+  "header": {
+    "title": "Juridische fiches",
+    "intro": "Korte fiches over het Belgische en Franse strafrecht: misdrijven, procedure, straffen, rechten van verdediging en ondernemingsstrafrecht. Elke fiche vermeldt het betrokken land en de stand van de bijwerking.",
+    "note": "Het nieuwe Belgische Strafwetboek is van toepassing op feiten gepleegd sinds 1 september 2026. De Belgische fiches worden één voor één herzien. Fiches die nog het vroegere recht beschrijven, vermelden dat bovenaan de pagina.",
+    "count": "{n} gepubliceerde fiches"
+  },
+  "seoTitle": "Juridische fiches: Belgisch en Frans strafrecht | Kantoor de Saeger",
+  "seoDesc": "Fiches van het kantoor de Saeger, strafpleiter in Luik en Parijs: nieuw Belgisch Strafwetboek, strafprocedure, straffen, rechten van verdediging, ondernemingsstrafrecht.",
+  "search": "Zoek een fiche, een thema, een trefwoord",
+  "searchLabel": "Zoeken in de fiches",
+  "all": "Alle thema's",
+  "topicLabel": "Filteren op thema",
+  "allCountries": "Alle landen",
+  "countryLabel": "Filteren op land",
+  "read": "Lees de fiche",
+  "readTime": "{n} min leestijd",
+  "empty": "Geen enkele fiche stemt overeen met uw zoekopdracht. Probeer een ander trefwoord of verwijder een filter.",
+  "prev": "Vorige",
+  "next": "Volgende",
+  "pagination": "Paginering van de fiches",
+  "dossiersLink": "Bekijk de thematische dossiers",
+  "indexTitle": "Index van alle fiches",
+  "indexHint": "Volledige lijst, per thema."
+}

@@ -1,0 +1,93 @@
+---
+// Booking page. Markup and classes follow the live site.
+//
+// The form is switched off because the live form reads its days and time slots from the former platform
+// and sends the booking there, and no replacement service is chosen yet. It is drawn as on arrival, every
+// control switched off (`OFF` below), with FormNotice as its first child. The date list keeps only its first
+// choice: the dates came from the platform and from the day of the visit.
+// Once a service is chosen: remove FormNotice and `OFF`, fill the dates, add the time slots and connect the
+// form. appointment.json keeps the texts of the other states (time slots, confirmation, cancellation, errors).
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import FormNotice from '../components/FormNotice.astro';
+import Input from '../components/Input.astro';
+import Label from '../components/Label.astro';
+import Textarea from '../components/Textarea.astro';
+import type { Lang } from '../config/site.ts';
+import type { Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts('appointment', lang);
+const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
+const NAVY = 'color:var(--primary-dark)';
+// Attributes of a control that is switched off for now. The submit button gets only disabled, as on the
+// live page, which keeps it off until a time slot is chosen.
+const OFF = { disabled: true, 'data-interim-disabled': '' };
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="bg-slate-50 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h1 style={NAVY} class="text-4xl md:text-5xl font-light mb-6">{t.h1}</h1>
+          <p class="text-lg text-slate-600 font-light leading-relaxed">{t.subtitle}</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Card class="p-8 border border-slate-200">
+          <form class="space-y-6">
+            <FormNotice lang={lang} />
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <Label>{t.name} *</Label>
+                <Input required value="" class="border-slate-300" {...OFF} />
+              </div>
+              <div class="space-y-2">
+                <Label>{t.email} *</Label>
+                <Input type="email" required value="" class="border-slate-300" {...OFF} />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <Label>{t.phone}</Label>
+                <Input type="tel" value="" class="border-slate-300" {...OFF} />
+              </div>
+            </div>
+            <div class="space-y-2">
+              <Label>{t.office} *</Label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" class="py-2.5 text-sm rounded border transition-all text-white border-transparent" style="background-color:var(--primary-dark)" {...OFF}>{t.office_liege}</button>
+                <button type="button" class="py-2.5 text-sm rounded border transition-all border-slate-300 text-slate-700 hover:border-slate-500" {...OFF}>Paris</button>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <Label>{t.date} *</Label><select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
+                <option value="">{t.date_placeholder}</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <Label>{t.case_type}</Label>
+              <Input value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
+            </div>
+            <div class="space-y-2">
+              <Label>{t.notes}</Label>
+              <Textarea rows="3" placeholder={t.notes_placeholder} class="border-slate-300" {...OFF} />
+            </div>
+            <p class="text-xs text-slate-400 font-light">{t.email_note}</p>
+            <Button type="submit" size="lg" disabled style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white">{t.submit}</Button>
+          </form>
+        </Card>
+      </div>
+    </section>
+  </div>
+</Layout>

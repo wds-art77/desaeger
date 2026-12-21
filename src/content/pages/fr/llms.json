@@ -1,0 +1,78 @@
+{
+  "title": "Cabinet d'avocats de Saeger",
+  "summary": "Cabinet d'avocats en droit pénal, à Liège et à Paris. Maître Werner-Édouard de Saeger van Nattenhaesdonck, avocat aux barreaux de Liège-Huy et de Paris, y assure la défense pénale en Belgique et en France. Le site existe en français, en néerlandais et en anglais.",
+  "pages_title": "Pages",
+  "pages": [
+    {
+      "page": "home",
+      "name": "Accueil",
+      "text": "présentation du cabinet, domaines d'intervention et bureaux de Liège et de Paris"
+    },
+    {
+      "page": "about",
+      "name": "À propos",
+      "text": "parcours de Maître Werner-Édouard de Saeger van Nattenhaesdonck"
+    },
+    {
+      "page": "practice",
+      "name": "Domaines d'expertise",
+      "text": "défense pénale, droit pénal routier, protection des droits de l'homme, contentieux constitutionnel"
+    },
+    {
+      "page": "fees",
+      "name": "Honoraires",
+      "text": "forfait ou taux horaire, frais de cabinet, aide juridique, paiement échelonné"
+    },
+    {
+      "page": "faq",
+      "name": "Questions fréquentes",
+      "text": "garde à vue, procédures pénales belges, honoraires, CEDH, organisation du cabinet"
+    },
+    {
+      "page": "appointment",
+      "name": "Rendez-vous",
+      "text": "réservation en ligne d'une consultation à Liège ou à Paris"
+    },
+    {
+      "page": "contact",
+      "name": "Contact",
+      "text": "formulaire de contact et coordonnées à jour des deux bureaux"
+    }
+  ],
+  "resources_title": "Ressources juridiques",
+  "resources": {
+    "page": "resources",
+    "name": "Ressources juridiques",
+    "text": "fiches sur le droit pénal belge et français, classées par thème et par pays, avec un index complet"
+  },
+  "sitemap": {
+    "name": "Liste complète des fiches",
+    "text": "plan du site au format XML, avec l'adresse de chaque fiche publiée"
+  },
+  "themes_intro": "Thèmes des fiches : ",
+  "disclaimer": "Les fiches donnent une information générale. Elles ne constituent pas une consultation juridique : la réponse dépend des faits et des pièces de chaque dossier.",
+  "legal_title": "Informations légales",
+  "legal": [
+    {
+      "page": "privacy",
+      "name": "Politique de confidentialité"
+    },
+    {
+      "page": "terms",
+      "name": "Conditions d'utilisation"
+    }
+  ],
+  "languages_title": "Autres langues",
+  "languages": [
+    {
+      "lang": "nl",
+      "name": "Nederlands",
+      "text": "le site en néerlandais"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "text": "le site en anglais"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+---
+// A list with round markers, as on the About page of the live site.
+// The items are HTML: some hold <b> elements, as in the texts of the live site.
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="space-y-2 mt-2">
+  {
+    items.map((item) => (
+      <li class="flex items-start gap-2">
+        <span style="color:var(--primary-dark)" class="mt-1.5 w-1.5 h-1.5 rounded-full bg-current flex-shrink-0"></span>
+        <span set:html={item} />
+      </li>
+    ))
+  }
+</ul>

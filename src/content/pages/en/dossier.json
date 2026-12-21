@@ -1,0 +1,11 @@
+{
+  "back": "All dossiers",
+  "read": "{n} min read",
+  "intro": {
+    "one": "{n} note from the firm on {theme}.",
+    "other": "{n} notes from the firm on {theme}."
+  },
+  "seoTitle": "{theme}: notes and analysis | de Saeger Law Firm",
+  "seoDesc": "{theme}: {n} notes from the de Saeger law firm, criminal defence in Liège and Paris.",
+  "notFound": "This dossier does not exist."
+}

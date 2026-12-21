@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "practice": "Practice areas",
+    "fees": "Fees",
+    "resources": "Resources",
+    "press": "Press",
+    "faq": "FAQ",
+    "appointment": "Appointment",
+    "contact": "Contact"
+  },
+  "topbar_liege": "Liège: ",
+  "topbar_paris": "Paris: ",
+  "cta_appointment": "Book an appointment",
+  "cta_appointment_short": "Appointment",
+  "footer_role": "Criminal Defence Lawyer",
+  "footer_desc": "Expert criminal defence in Liège and Paris. Protecting your rights with rigour and confidentiality.",
+  "footer_liege": "LIÈGE",
+  "footer_paris": "PARIS",
+  "footer_paris_second_number_label": "Fax",
+  "footer_links": "Quick links",
+  "footer_copy": "All rights reserved.",
+  "privacy": "Privacy",
+  "terms": "Terms of use",
+  "default_title": "de Saeger Law Firm"
+}

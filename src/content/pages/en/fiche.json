@@ -1,0 +1,25 @@
+{
+  "back": "Back to resources",
+  "readTime": "{n} min read",
+  "keyPoints": "Key points",
+  "oldLaw": "This note describes the law applicable to acts committed before 1 September 2026. Since that date, the new Belgian Criminal Code (Acts of 29 February 2024) applies to new acts: article numbers, sentences and several definitions have changed. For earlier acts, the more favourable law applies. This note is being updated.",
+  "before": "Before",
+  "now": "Now",
+  "references": "Reference texts",
+  "validated": "Last legal review: {date}, by Werner-Édouard de Saeger van Nattenhaesdonck, member of the Liège-Huy and Paris Bars.",
+  "disclaimer": "This note gives general information. It is not legal advice: the answer depends on the facts and documents of each case.",
+  "ctaTitle": "A question about your case?",
+  "ctaText": "The firm sees clients by appointment.",
+  "ctaButton": "Book an appointment",
+  "frenchOnly": "This note is available in French.",
+  "firm": "de Saeger Law Firm",
+  "signatureName": "Werner-Édouard de Saeger van Nattenhaesdonck",
+  "signatureRole": "Member of the Liège-Huy and Paris Bars",
+  "notFound": "Note not found.",
+  "retired": {
+    "title": "Article under review",
+    "body": "This article has been withdrawn from publication while its content is checked against applicable Belgian law. It will be republished once a lawyer at the firm has validated it.",
+    "back": "Back to resources",
+    "docTitle": "Article under review | de Saeger Law Firm"
+  }
+}

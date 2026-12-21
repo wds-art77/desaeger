@@ -1,0 +1,43 @@
+---
+// The one route of the site. Every address comes from the route table (src/config/routes.ts)
+// and the published fiches; this file only picks the view that draws the page.
+import '../styles/global.css';
+import { routePath, type PageId, type Route } from '../config/routes.ts';
+import { allRoutes } from '../lib/all-routes.ts';
+
+export async function getStaticPaths() {
+  return (await allRoutes()).map((route) => {
+    const path = routePath(route);
+    return { params: { path: path === '/' ? undefined : path.slice(1) }, props: { route } };
+  });
+}
+
+interface Props {
+  route: Route;
+}
+
+const PAGE_VIEWS: Record<PageId, string> = {
+  home: 'Home',
+  about: 'About',
+  practice: 'PracticeAreas',
+  fees: 'Honoraires',
+  resources: 'Ressources',
+  press: 'Presse',
+  faq: 'Faq',
+  appointment: 'RendezVous',
+  contact: 'Contact',
+  privacy: 'ViePrivee',
+  terms: 'ConditionsUtilisation',
+  dossiers: 'Dossiers',
+};
+const OTHER_VIEWS = { dossier: 'Dossier', fiche: 'Fiche', retired: 'Retired' } as const;
+
+// Views are loaded one by one, so that a mistake in one view does not stop the others during development.
+const views = import.meta.glob<{ default: any }>('../views/*.astro');
+
+const { route } = Astro.props;
+const name = route.kind === 'page' ? PAGE_VIEWS[route.id] : OTHER_VIEWS[route.kind];
+const View = (await views[`../views/${name}.astro`]()).default;
+---
+
+<View route={route} />

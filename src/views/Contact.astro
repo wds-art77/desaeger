@@ -1,0 +1,151 @@
+---
+// Contact page. Markup and classes follow the live site.
+//
+// The form is switched off because the live form sends its data to the former platform and no replacement
+// service is chosen yet. It is drawn as on arrival, every control switched off (`OFF` below). FormNotice
+// stands where the live page shows its confirmation after sending.
+// Once a service is chosen: remove FormNotice and `OFF` and connect the form. contact.json keeps the texts
+// shown while and after sending (submitting, success, error_send).
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import FormNotice from '../components/FormNotice.astro';
+import Icon from '../components/Icon.astro';
+import Input from '../components/Input.astro';
+import Label from '../components/Label.astro';
+import Textarea from '../components/Textarea.astro';
+import type { Lang } from '../config/site.ts';
+import type { Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+const { route } = Astro.props;
+const lang: Lang = route.lang;
+const t = texts('contact', lang);
+const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
+const NAVY = 'color:var(--primary-dark)';
+// Attributes of a control that is switched off for now.
+const OFF = { disabled: true, 'data-interim-disabled': '' };
+---
+
+<Layout route={route} seo={seo}>
+  <div>
+    <section class="bg-slate-50 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h1 style={NAVY} class="text-4xl md:text-5xl font-light mb-6">{t.h1}</h1>
+          <p class="text-lg md:text-xl text-slate-600 font-light leading-relaxed">{t.subtitle}</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2">
+            <Card class="p-8 border border-slate-200">
+              <h2 style={NAVY} class="text-2xl font-light mb-6">{t.form_title}</h2>
+              <FormNotice lang={lang} class="mb-6" />
+              <form class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div class="space-y-2">
+                    <Label>{t.name} *</Label>
+                    <Input required value="" class="border-slate-300" {...OFF} />
+                  </div>
+                  <div class="space-y-2">
+                    <Label>{t.email} *</Label>
+                    <Input type="email" required value="" class="border-slate-300" {...OFF} />
+                  </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div class="space-y-2">
+                    <Label>{t.phone}</Label>
+                    <Input type="tel" value="" class="border-slate-300" {...OFF} />
+                  </div>
+                  <div class="space-y-2">
+                    <Label>{t.office}</Label><select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
+                      <option value="liege">{t.office_liege}</option>
+                      <option value="paris">Paris</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <Label>{t.case_type}</Label>
+                  <Input value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
+                </div>
+                <div class="space-y-2">
+                  <Label>{t.message} *</Label>
+                  <Textarea required rows="6" placeholder={t.message_placeholder} class="border-slate-300" {...OFF} />
+                </div>
+                <div class="text-sm text-slate-500 font-light">{t.required}</div>
+                <Button type="submit" size="lg" style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white" {...OFF}>{t.submit}</Button>
+                <p class="text-xs text-slate-500 font-light text-center">{t.confidential}</p>
+              </form>
+            </Card>
+          </div>
+          <div class="space-y-6">
+            <Card class="p-6 border border-slate-200">
+              <div class="flex items-start gap-3 mb-4">
+                <Icon name="clock" style={NAVY} class="w-5 h-5 mt-1" />
+                <div>
+                  <h3 style={NAVY} class="font-normal mb-2">{t.availability_title}</h3>
+                  <p class="text-sm text-slate-600 font-light whitespace-pre-line">{t.availability}</p>
+                </div>
+              </div>
+            </Card>
+            <Card class="p-6 border border-slate-200">
+              <div class="flex items-start gap-3 mb-4">
+                <Icon name="map-pin" style={NAVY} class="w-5 h-5 mt-1" />
+                <div>
+                  <h3 style={NAVY} class="font-normal mb-2">{t.office_liege}</h3>
+                  <p class="text-sm text-slate-600 font-light mb-3">Place Sainte-Véronique 10<br />4000 Liège, Belgique</p>
+                  <div class="space-y-1 text-sm text-slate-600 font-light">
+                    <div class="flex items-center gap-2">
+                      <Icon name="phone" class="w-4 h-4" />
+                      <a href="tel:+3242684669" class="hover:text-slate-900">+32 4 268 46 69</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <Icon name="mail" class="w-4 h-4" />
+                      <a href="mailto:info@desaeger.be" class="hover:text-slate-900">info@desaeger.be</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+            <Card class="p-6 border border-slate-200">
+              <div class="flex items-start gap-3 mb-4">
+                <Icon name="map-pin" style={NAVY} class="w-5 h-5 mt-1" />
+                <div>
+                  <h3 style={NAVY} class="font-normal mb-2">Paris</h3>
+                  <p class="text-sm text-slate-600 font-light mb-3">11, Boulevard de Sébastopol<br />75001 Paris, France</p>
+                  <div class="space-y-1 text-sm text-slate-600 font-light">
+                    <div class="flex items-center gap-2">
+                      <Icon name="phone" class="w-4 h-4" />
+                      <a href="tel:+33759417805" class="hover:text-slate-900">+33 7 59 41 78 05</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <Icon name="phone" class="w-4 h-4" />
+                      <span>{t.fax_label} : +33 1 84 16 44 35</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <Icon name="mail" class="w-4 h-4" />
+                      <a href="mailto:info@desaeger.fr" class="hover:text-slate-900">info@desaeger.fr</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+            <Card class="p-6 border border-slate-200 bg-slate-50">
+              <h3 style={NAVY} class="font-normal mb-3">{t.urgent_title}</h3>
+              <p class="text-sm text-slate-600 font-light mb-4">{t.urgent_desc}</p>
+              <a href="tel:+3242684669" style={NAVY} class="text-lg font-normal hover:opacity-80 block">+32 4 268 46 69</a>
+              <p class="text-xs text-slate-500 font-light mt-2">{t.urgent_avail}</p>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

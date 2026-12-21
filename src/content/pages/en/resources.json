@@ -1,0 +1,25 @@
+{
+  "header": {
+    "title": "Legal resources",
+    "intro": "Short notes on Belgian and French criminal law: offences, procedure, sentences, rights of the defence and corporate criminal law. Each note states the country concerned and how up to date it is.",
+    "note": "The new Belgian Criminal Code applies to acts committed on or after 1 September 2026. The Belgian notes are being reviewed one by one. Those that still describe the previous law say so at the top of the page.",
+    "count": "{n} notes published"
+  },
+  "seoTitle": "Legal resources: Belgian and French criminal law | de Saeger Law Firm",
+  "seoDesc": "Notes from the de Saeger law firm, criminal defence in Liège and Paris: new Belgian Criminal Code, criminal procedure, sentences, rights of the defence, corporate crime.",
+  "search": "Search for a note, a topic, a keyword",
+  "searchLabel": "Search the notes",
+  "all": "All topics",
+  "topicLabel": "Filter by topic",
+  "allCountries": "All countries",
+  "countryLabel": "Filter by country",
+  "read": "Read the note",
+  "readTime": "{n} min read",
+  "empty": "No note matches your search. Try another keyword or remove a filter.",
+  "prev": "Previous",
+  "next": "Next",
+  "pagination": "Pagination",
+  "dossiersLink": "Browse the thematic dossiers",
+  "indexTitle": "Index of all notes",
+  "indexHint": "Full list, grouped by topic."
+}

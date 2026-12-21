@@ -1,0 +1,19 @@
+---
+// Terms of use. Markup and classes follow the page of the live site.
+import Layout from '../components/Layout.astro';
+import LegalText from '../components/legal/LegalText.astro';
+import type { Route } from '../config/routes.ts';
+import { texts } from '../lib/texts.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'page' }>;
+}
+
+const { route } = Astro.props;
+const t = texts('terms', route.lang);
+const seo = { title: t.seoTitle, description: t.seoDesc };
+---
+
+<Layout route={route} seo={seo}>
+  <LegalText title={t.h1} updated={t.updated} sections={t.sections} />
+</Layout>
