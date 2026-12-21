@@ -35,7 +35,10 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
       });
     }
     entries.push({ route: { kind: 'page', id: 'dossiers', lang }, changefreq: PAGES.dossiers.changefreq, priority: PAGES.dossiers.priority });
-    for (const theme of [...CATEGORIES].sort()) entries.push({ route: { kind: 'dossier', theme, lang }, ...SITEMAP_DOSSIER });
+    // A theme without a published fiche is closed to search engines (see the dossier view), so it is not listed.
+    for (const theme of [...CATEGORIES].sort()) {
+      if (index.byCategory.get(theme)?.length) entries.push({ route: { kind: 'dossier', theme, lang }, ...SITEMAP_DOSSIER });
+    }
   }
   return entries;
 }

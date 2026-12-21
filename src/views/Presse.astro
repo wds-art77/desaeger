@@ -57,9 +57,7 @@ const NAVY = 'color:var(--primary-dark)';
                       <article class="border border-slate-200 rounded-sm p-5 flex flex-col hover:border-slate-300 hover:shadow-sm transition-all bg-white">
                         <div class="flex items-baseline justify-between gap-3 mb-3">
                           <span class="text-[11px] uppercase tracking-wide text-slate-500 font-normal">{item.media}</span>
-                          <time class="text-xs text-slate-400 font-light whitespace-nowrap" datetime={item.date_publication}>
-                            {longDate(item.date_publication, lang)}
-                          </time>
+                          <time class="text-xs text-slate-400 font-light whitespace-nowrap" datetime={item.date_publication}>{longDate(item.date_publication, lang)}</time>
                         </div>
                         <h3 style={NAVY} class="text-base font-normal leading-snug mb-2">{item.titre}</h3>
                         {item.affaire && <p class="text-xs text-slate-400 font-light mb-2 leading-relaxed">{item.affaire}</p>}

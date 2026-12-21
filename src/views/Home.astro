@@ -62,7 +62,8 @@ const seo = {
   description: t.seoDesc,
   keywords: t.seoKeywords,
   // The site as a whole, as on the live site: its address is the home of the domain in every language.
-  jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: site.origin, inLanguage: LANGS[lang].schemaLang },
+  // The live home page writes 'en' for English where the other pages write 'en-BE'; the home page keeps it.
+  jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: site.origin, inLanguage: lang === 'en' ? 'en' : LANGS[lang].schemaLang },
 };
 
 // The hero takes the full width of the screen (1440 px in the captures). The other image is widest, about

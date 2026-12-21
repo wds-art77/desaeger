@@ -4,7 +4,8 @@
 // One difference is wanted. The live site opens and closes the four main parts with a script, and its
 // button holds the heading, which HTML does not allow. Here every part is a details element: the
 // browser opens and closes it without a script, and a summary may hold a heading. The parts start
-// open, as on the live site.
+// open, as on the live site. On the summary, cursor-pointer gives the pointer of the live button, and
+// list-none with the webkit marker class keep the disclosure triangle away in every browser.
 import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
@@ -49,7 +50,7 @@ const t = texts<PracticeTexts>('practice', lang);
 
 const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
 const NAVY = 'color:var(--primary-dark)';
-// The running text of the page, the same paragraph style in every section.
+// The live page writes all its running text with one paragraph helper, so these paragraphs share one class.
 const TEXT = 'text-slate-600 font-light leading-relaxed text-sm md:text-base';
 ---
 

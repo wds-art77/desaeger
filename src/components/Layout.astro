@@ -68,6 +68,8 @@ const NAVY = 'color:var(--primary-dark)';
     {breadcrumb && <script type="application/ld+json" is:inline set:html={jsonLdString(breadcrumb)} />}
     {seo.jsonLd && <script type="application/ld+json" id="page-jsonld" is:inline set:html={jsonLdString(seo.jsonLd)} />}
     <script type="application/ld+json" id="firm-jsonld" is:inline set:html={jsonLdString(firmJsonLd())} />
+    {/* Without JavaScript the phone menu cannot be opened: it is then shown open and its button is left out. */}
+    <noscript><style>@media (max-width: 1023.98px){#mobile-menu[hidden]{display:block}#menu-toggle{display:none}}</style></noscript>
     <slot name="head" />
   </head>
   <body>
@@ -259,6 +261,7 @@ const NAVY = 'color:var(--primary-dark)';
       </footer>
     </div>
     <script is:inline>
+      // Opens and closes the phone menu, and swaps its menu and close icons.
       (function () {
         var button = document.getElementById('menu-toggle');
         var panel = document.getElementById('mobile-menu');

@@ -111,7 +111,8 @@ const presse = defineCollection({
     media: z.string(),
     date_publication: isoDate,
     affaire: z.string(),
-    url: z.string().url(),
+    // The press page shows the link only when there is one, as on the live site.
+    url: z.string().url().or(z.literal('')).nullable().optional(),
     langue: z.string(),
     vedette: z.boolean(),
     base44_id: z.string(),
