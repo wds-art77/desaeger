@@ -90,8 +90,8 @@ export const SITES: Record<string, SiteConfig> = {
     ficheJuridictions: [],
     formerSitemapFile: 'data/live-site/sitemap-addresses.txt',
     hostConfigFile: 'vercel.json',
-    // As the live site declares it. Its description named a specialisation; the firm has excluded those
-    // words (see the list in scripts/check-dist.mjs), so they are left out until the firm supplies its text.
+    // As the live site declares it, except the description: the live one used words that the firm has
+    // excluded (see the list in scripts/check-dist.mjs), and this one is the text the firm chose instead.
     firm: {
       name: 'Cabinet de Saeger',
       alternateName: 'Advocatenkantoor de Saeger',
@@ -108,7 +108,7 @@ export const SITES: Record<string, SiteConfig> = {
         closes: '18:00',
       },
       priceRange: '€€€',
-      description: "Cabinet d'avocats à Liège et à Paris / Advocatenkantoor te Luik en Parijs.",
+      description: "Cabinet d'avocats en droit pénal à Liège et à Paris / Advocatenkantoor voor strafrecht te Luik en Parijs.",
       areaServed: { '@type': 'Country', name: 'Belgique' },
       founder: { '@type': 'Person', name: 'Werner-Édouard de Saeger', jobTitle: 'Avocat pénaliste / Strafrechtadvocaat' },
     },

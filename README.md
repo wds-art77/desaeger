@@ -112,7 +112,9 @@ The header `X-Robots-Tag: noindex, nofollow` goes to every other host, `www.desa
 `www` became the primary domain, every page would be closed to search engines. After the switch, check
 that `curl -sI https://desaeger.be/about` shows no `x-robots-tag` and that the page carries `index, follow`.
 
-Titles, descriptions and structured data are those of the live site. The sitemap lists the French
+Titles, descriptions and structured data are those of the live site, except the texts that replace the
+excluded wording (see Wording) and the other differences listed in section 13 of
+`docs/rapport-migration.md`. The sitemap lists the French
 addresses in the order of the live sitemap, then the Dutch and the English ones.
 
 ## Headers
@@ -131,13 +133,18 @@ Astro can send anonymous usage data when it runs. `astro.config.mjs` switches it
 ## Wording
 
 The firm has excluded two wordings of the former site. They are listed in `scripts/check-dist.mjs`,
-and the build fails if one of them appears in any file of the result.
-The places that await the firm's replacement text are marked in `src/views/Home.astro` (home page texts)
-and `src/config/site.ts` (firm description in the structured data).
+and the build fails if one of them appears in any file of the result. The texts the firm chose instead are
+in `src/content/pages/<language>/home.json` (first sentence of the description and of the hero text, text
+of the second item of the "why" list) and in `src/config/site.ts` (firm description in the structured
+data).
 
 ## Forms
 
-The two forms of the former site sent their data to Base44. The firm chose two services to replace them.
+The two forms of the former site sent their data to Base44. The firm chose two services to replace them,
+both on their free plan. The free plan of Form.taxi takes 40 requests a month; above that, Form.taxi keeps
+the requests but shows their content only after an upgrade. With the 30-day retention set in its panel,
+those requests are deleted 30 days after they arrive, like the others, so the upgrade must come within that
+time to read them. Requests it files as spam do not count.
 
 - The contact form sends its data to Form.taxi, a form service hosted in Germany. It is a plain HTML form,
   with no script. Form.taxi sends each request that its spam filter accepts by e-mail to the addresses set
@@ -184,7 +191,10 @@ addresses go in `src/config/site.ts`, are listed in section 15 of `docs/rapport-
 ## A second site later
 
 `src/config/site.ts` describes a second site, `desaeger.fr`, in French and English. It is prepared, not
-built: selecting it stops the build with a message. To produce it later:
+built: selecting it stops the build with a message. The firm decided to finish `desaeger.be` first and
+to work on `desaeger.fr` afterwards. For now, `desaeger.fr` stays on the Base44 app, which must stay in
+service as long as `desaeger.fr` points to it: the requests and bookings made on `desaeger.fr` still
+arrive there. To produce the second site later:
 
 1. Write its firm data (`firm` in `src/config/site.ts`, used by the structured data of every page) and
    check its locales (`langOverrides`: French locales such as `fr_FR` replace the Belgian ones; to be

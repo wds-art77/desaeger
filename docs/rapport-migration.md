@@ -11,17 +11,19 @@ Rapport du 21 décembre 2026. Le travail se trouve dans le dépôt `wds-art77/de
 - Les 304 fiches de Base44 et leurs 592 traductions sont enregistrées comme fichiers dans le dépôt, avec
   leur texte inchangé. Il n'y a ni base de données ni appel à Base44.
 - Le néerlandais et l'anglais ont leurs propres adresses sous `/nl` et `/en`.
-- Selon votre choix, le formulaire de contact passe par Form.taxi et la prise de rendez-vous par Zeeg.
+- Selon votre choix, le formulaire de contact passe par Form.taxi, offre gratuite, et la prise de
+  rendez-vous par Zeeg.
   Form.taxi héberge ses données en Allemagne ; Zeeg les héberge en Allemagne, avec une copie de secours aux
   Pays-Bas, et fait passer ses pages par Cloudflare, société américaine (section 8). Le site est prêt ; il
   manque les trois adresses que les deux services donneront une fois vos comptes créés. D'ici là, les deux formulaires restent affichés avec
   leurs champs désactivés et les coordonnées des deux bureaux (section 8).
 - La politique de vie privée nomme désormais l'hébergeur et, dès que leurs adresses sont inscrites, les deux
   services, en français, néerlandais et anglais. Elle attend votre relecture (question 5).
-- desaeger.fr est servi par la même application Base44 que desaeger.be. Après la bascule, il afficherait
-  encore l'ancien site, avec ses formulaires et les formulations écartées : une décision est à prendre
-  (question 23).
-- Les deux formulations écartées ne figurent nulle part. Les textes de remplacement sont à fournir.
+- desaeger.fr est servi par la même application Base44 que desaeger.be. Selon votre décision, il y reste
+  pour l'instant : le travail sur desaeger.fr viendra une fois desaeger.be terminé. D'ici là, il affiche
+  l'ancien site, avec ses formulaires et les formulations écartées (question 23).
+- Les deux formulations écartées ne figurent dans aucune page ni aucun fichier du nouveau site. Les textes
+  de remplacement que vous avez approuvés sont en place, en français, néerlandais et anglais (section 9).
 - Rien n'a été modifié sur Base44 ni sur le domaine desaeger.be. L'envoi du travail sur le dépôt a toutefois
   déclenché un déploiement automatique sur Vercel, fermé aux moteurs de recherche (section 10).
 - Une revue indépendante en quatre axes a relevé 32 remarques, dont 29 confirmées par une contre-vérification.
@@ -115,14 +117,21 @@ d'accessibilité ajoutés (différence 34) sont écartés de la comparaison ; il
 Chaque écart relevé a une cause connue :
 
 - 893 viennent du menu, qui marque la page courante (point 22 des différences) ;
-- 258 viennent de la page d'accueil, où les formulations écartées manquent : deux textes sont plus courts et
-  la suite de la page se décale ;
+- 258 venaient de la page d'accueil, où manquaient alors les formulations écartées, avant l'insertion de vos
+  textes de remplacement : deux textes étaient plus courts et la suite de la page se décalait ;
 - 90 sont les dates de la liste de rendez-vous du jour de la capture ;
 - 6 sont les titres des pages `/Ressources?page=N`.
 
-Captures côte à côte : sur 40 paires, 37 ont exactement la même hauteur. Les trois autres sont la page
+Captures côte à côte : sur 40 paires, 37 avaient exactement la même hauteur. Les trois autres étaient la page
 d'accueil sur téléphone, plus courte de 60 pixels pour la même raison. Hors page d'accueil, les pixels
-différents se limitent à la bande du logo et du menu, soit 0,07 % de la page au plus.
+différents se limitaient à la bande du logo et du menu, soit 0,07 % de la page au plus.
+
+Après l'insertion de vos textes de remplacement (section 9) et du nouveau texte de la page de rendez-vous
+(question 21), la page d'accueil et la page de rendez-vous ont été comparées à nouveau, dans les trois
+langues, sur téléphone et sur ordinateur, de la même manière :
+les 12 captures ont exactement la hauteur des pages en ligne. Les écarts restants sont les textes changés
+et le marquage du menu. Sur ordinateur, en français et en néerlandais, le texte de la carte « Expertise
+reconnue » occupe deux lignes au lieu d'une, sans changer la hauteur de la page.
 
 Le logo et les quatre photos sont copiés dans le dépôt (`public/images`, `src/assets/images`). Aucune image ni
 aucun fichier n'est chargé depuis Base44, Supabase ou Unsplash ; le contrôle de construction échoue si une
@@ -159,7 +168,8 @@ prise de rendez-vous.
   nouvelle demande de n'écrire dans le formulaire aucune donnée sensible, ni sur soi ni sur une autre
   personne (raison plus bas) ; le champ « Type d'affaire » et le message y renvoient pour les lecteurs
   d'écran.
-- Rendez-vous. La page garde son titre et son texte. La carte du formulaire propose deux boutons, Liège et
+- Rendez-vous. La page garde son titre ; son texte d'introduction dit désormais que la confirmation et le
+  lien d'annulation arrivent par e-mail (question 21). La carte du formulaire propose deux boutons, Liège et
   Paris, qui ouvrent chacun la page de réservation Zeeg du bureau : le visiteur y choisit le jour et
   l'heure parmi les plages libres de votre agenda, puis reçoit de Zeeg la confirmation par e-mail, avec un
   lien pour annuler ou déplacer le rendez-vous. Une ligne nouvelle l'explique. Le site ne charge aucun
@@ -277,28 +287,37 @@ SimplyBook.me (centres au Canada, en France et à Singapour, sans choix avant l'
 
 Le 21 décembre, vous avez retenu Zeeg pour les rendez-vous et Form.taxi pour le contact. La condition posée
 pour Form.taxi n'est remplie qu'en partie : ses conditions ne disent rien des données pénales, et son
-accord de traitement exclut celles de l'article 9 (plus haut). Le choix entre son offre gratuite et l'offre
-Standard reste ouvert (question 22). La recommandation pour les rendez-vous plaçait l'outil de réservation
-de Google avant Zeeg si le cabinet utilise Google Workspace, ce que sa messagerie, servie par Google, laisse
-penser.
+accord de traitement exclut celles de l'article 9 (plus haut). Vous avez retenu son offre gratuite
+(question 22). La recommandation pour les rendez-vous plaçait l'outil de réservation de Google avant Zeeg
+si le cabinet utilise Google Workspace, ce que sa messagerie, servie par Google, laisse penser.
 
 Avant la bascule, il reste à exporter de Base44 les rendez-vous à venir, à vérifier qu'ils figurent dans
 l'agenda Google relié à Zeeg et sinon à les y inscrire, pour que Zeeg ne propose pas ces plages à d'autres,
-et à prévenir les personnes concernées, car leurs liens d'annulation (`/rendez-vous?cancel=…`) n'annuleront
-plus rien.
+et à prévenir les personnes qui ont réservé sur desaeger.be : leurs liens d'annulation
+(`https://desaeger.be/RendezVous?cancel=…` ou `https://desaeger.be/rendez-vous?cancel=…`, selon l'adresse
+par laquelle la page a été ouverte) n'annuleront plus rien. Chaque lien reprend l'adresse de la page où la
+réservation a été faite : les liens obtenus sur desaeger.fr y renvoient et continuent de fonctionner tant
+que desaeger.fr reste sur Base44 (question 23). Si l'export ne permet pas de distinguer les deux sites, il
+faut prévenir toutes les personnes qui ont un rendez-vous à venir.
 
 ## 9. Formulations écartées
 
 La phrase sur le « taux de succès exceptionnel » et les mots « spécialisé en droit pénal » ne figurent dans
 aucune page ni aucun fichier produit, en français, néerlandais et anglais. Le contrôle de construction échoue
-si l'une de ces formulations réapparaît. Places qui attendent votre texte :
+si l'une de ces formulations réapparaît. Vos textes de remplacement, approuvés le 21 décembre, sont en place :
 
-- première phrase de la description et du texte d'accueil, aujourd'hui « Cabinet d'avocats à Liège et à
-  Paris. » (en ligne : « Cabinet d'avocats spécialisé en droit pénal à Liège et à Paris. ») ;
-- texte de la carte « Expertise reconnue », aujourd'hui vide (en ligne : « Des années d'expérience en droit
-  pénal avec un taux de succès exceptionnel. ») ;
-- description du cabinet dans les données structurées, aujourd'hui « Cabinet d'avocats à Liège et à Paris /
-  Advocatenkantoor te Luik en Parijs. ».
+- première phrase de la description et du texte d'accueil : « Cabinet d'avocats en droit pénal à Liège et à
+  Paris. », « Advocatenkantoor voor strafrecht in Luik en Parijs. », « Law firm practising criminal law in
+  Liège and Paris. » (en ligne : « Cabinet d'avocats spécialisé en droit pénal à Liège et à Paris. » et ses
+  traductions) ;
+- texte de la carte « Expertise reconnue » : « Des années d'expérience en droit pénal, devant les
+  juridictions belges et françaises. », « Jarenlange ervaring in het strafrecht, voor de Belgische en Franse
+  rechtscolleges. », « Years of experience in criminal law, before Belgian and French courts. » (en ligne :
+  « Des années d'expérience en droit pénal avec un taux de succès exceptionnel. » et ses traductions) ;
+- description du cabinet dans les données structurées : « Cabinet d'avocats en droit pénal à Liège et à
+  Paris / Advocatenkantoor voor strafrecht te Luik en Parijs. ».
+
+La description de chaque page d'accueil sert aussi aux aperçus de partage (Open Graph et Twitter).
 
 ## 10. Limites respectées et version de test
 
@@ -341,6 +360,7 @@ si l'une de ces formulations réapparaît. Places qui attendent votre texte :
 | Validation HTML des pages de contact, de rendez-vous et de vie privée, en trois langues, sans et avec adresses | aucun message |
 | Politique de vie privée dans les deux états | sans adresses, aucun passage sur Form.taxi, Zeeg, Google ou Cloudflare ; avec adresses, tous ces passages, en trois langues |
 | Adresses de service refusées par la construction | même page pour les deux bureaux, lien Zeeg à usage unique, adresse Form.taxi sans `/s/`, adresse `http`, adresse avec paramètres : arrêt avec un message clair dans les 5 cas |
+| Page d'accueil et page de rendez-vous après l'insertion des nouveaux textes, comparées aux captures du site en ligne (trois langues, téléphone et ordinateur) | 12 comparaisons : même hauteur de page dans les 12 ; écarts limités aux textes changés et au marquage du menu |
 | Seconde revue indépendante (textes, droit des données, documentation, comportement), chaque remarque contre-vérifiée | 40 remarques : 38 confirmées, 1 réfutée, 1 incertaine ; 4 points ajoutés par les contre-vérificateurs ; tout est corrigé (section 12) |
 
 ## 12. Revue indépendante et corrections
@@ -482,7 +502,8 @@ Corrigé :
 - Points ajoutés par les contre-vérificateurs : l'agenda Google dans la politique ; la question de
   consentement de Zeeg à désactiver, remplacée par une phrase qui renvoie à la politique du cabinet (B4) ;
   la vérification des adresses e-mail de Form.taxi à contrôler (A6) ; desaeger.fr dans les étapes D6, E1
-  et F.
+  et F, pour le cas d'une redirection. Ces passages ont été retirés quand vous avez écarté la redirection
+  (question 23).
 
 Réfuté : la remarque selon laquelle « cadre de protection des données entre l'Union européenne et les
 États-Unis » désignerait mal le Data Privacy Framework. La reformulation, sans inconvénient, est gardée.
@@ -518,8 +539,9 @@ Adresses
 
 Textes et données structurées
 
-12. Les formulations écartées sont retirées (section 9). Sur téléphone, la page d'accueil est plus courte de
-    60 pixels.
+12. Les formulations écartées sont remplacées par vos textes (section 9). Les pages gardent la hauteur des
+    pages en ligne ; sur ordinateur, en français et en néerlandais, le texte de la carte « Expertise
+    reconnue » occupe deux lignes au lieu d'une.
 13. Fil d'Ariane des données structurées des fiches, en néerlandais et en anglais : « Home », puis
     « Artikelen » ou « Resources ». En ligne, « Accueil » et « Ressources » dans toutes les langues.
 14. Second fil d'Ariane des fiches (celui de la plateforme) : la deuxième étape pointe vers `/Ressources` ; en
@@ -557,11 +579,13 @@ Présentation et comportement
 29. Formulaires. Le formulaire de contact envoie ses données à Form.taxi ; après l'envoi, le visiteur revient
     sur la page de contact, où s'affiche la confirmation du site actuel, qui reçoit le focus du clavier.
     L'objet de l'e-mail nomme le site et la langue de la page ; le message est limité à 9 000 caractères.
-    Une ligne nouvelle, sous le message, demande de n'écrire dans le formulaire aucune donnée sensible. Sur la page de rendez-vous, la carte du formulaire
-    propose deux boutons, Liège et Paris, qui ouvrent la page de réservation Zeeg du bureau, et une ligne qui
-    explique la suite ; la liste des jours et des heures, les champs et le bouton de confirmation ne sont plus
-    sur la page. En ligne, la liste propose les jours ouvrables à partir du lendemain, jours fériés compris,
-    et la confirmation s'affiche sur la page. Tant que les adresses des deux services ne sont pas inscrites,
+    Une ligne nouvelle, sous le message, demande de n'écrire dans le formulaire aucune donnée sensible. Sur
+    la page de rendez-vous, la carte du formulaire propose deux boutons, Liège et Paris, qui ouvrent la page
+    de réservation Zeeg du bureau, et une ligne qui explique la suite ; la liste des jours et des heures, les
+    champs et le bouton de confirmation ne sont plus sur la page. En ligne, la liste propose les jours
+    ouvrables à partir du lendemain, jours fériés compris, et la confirmation s'affiche sur la page. Le texte
+    d'introduction dit que la confirmation et le lien d'annulation arrivent par e-mail ; en ligne, qu'ils
+    s'affichent dès la réservation. Tant que les adresses des deux services ne sont pas inscrites,
     les deux formulaires gardent leur aspect avec les champs désactivés et un avis dont les numéros et
     adresses sont des liens.
 
@@ -623,16 +647,8 @@ Politique de vie privée
 
 ## 14. Questions ouvertes
 
-1. Textes de remplacement, en français, néerlandais et anglais, pour les trois places de la section 9.
-   Propositions, à valider ou à corriger, que je n'insère pas sans votre accord :
-   - description et texte d'accueil : « Cabinet d'avocats en droit pénal à Liège et à Paris. »,
-     « Advocatenkantoor voor strafrecht in Luik en Parijs. », « Law firm practising criminal law in Liège
-     and Paris. » ;
-   - carte « Expertise reconnue » : « Des années d'expérience en droit pénal, devant les juridictions belges
-     et françaises. », « Jarenlange ervaring in het strafrecht, voor de Belgische en Franse rechtscolleges. »,
-     « Years of experience in criminal law, before Belgian and French courts. » ;
-   - données structurées : « Cabinet d'avocats en droit pénal à Liège et à Paris / Advocatenkantoor voor
-     strafrecht te Luik en Parijs. ».
+1. Textes de remplacement : réglée le 21 décembre. Les textes proposés, que vous avez approuvés, sont en
+   place en français, néerlandais et anglais (section 9).
 2. Les titres « Nos spécialisations » et « Spécialisations complémentaires » (domaines d'intervention) et
    l'expression « spécialisation en théorie du droit » (À propos), avec leurs versions néerlandaises et
    anglaises, peuvent-ils rester ? Placés au-dessus de « Droit pénal », les deux titres disent à peu près ce
@@ -680,8 +696,9 @@ Politique de vie privée
 15. `justice.jpg` est une photo de la banque Unsplash : à garder ?
 16. Après la bascule, comment les fiches seront-elles modifiées : directement dans les fichiers du dépôt, ou
     avec un outil d'édition à choisir ? Le script d'import lit les fiches par l'adresse desaeger.be : il
-    cesse de fonctionner au changement des enregistrements chez GoDaddy (section 15, E4), même si Base44
-    reste en ligne.
+    cesse de fonctionner au changement des enregistrements chez GoDaddy (section 15, E4). Tant que
+    desaeger.fr reste sur Base44, la même lecture répond par desaeger.fr (vérifié le 21 décembre) : il
+    suffirait de remplacer desaeger.be par desaeger.fr à la ligne 18 de `scripts/import-base44.mjs`.
 17. Hébergement : l'offre Pro de Vercel (20 USD par mois hors TVA) est nécessaire pour un site de cabinet
     (section 15, D1). La politique de vie privée nomme désormais Vercel comme prestataire lié par un contrat
     de sous-traitance, avec le fondement du transfert vers les États-Unis : elle n'est exacte qu'avec l'offre
@@ -706,35 +723,49 @@ Politique de vie privée
     ressources », nombre de fiches sur fond bleu, chiffre de la page 404) sont sous le seuil de contraste
     WCAG AA, exactement comme en ligne. Faut-il les foncer légèrement (gris `slate-500` au lieu de
     `slate-400`), ce qui change un peu l'aspect ?
-21. Page de rendez-vous : son texte d'introduction, repris du site actuel, dit « La confirmation et le lien
-    d'annulation s'affichent dès la réservation. » Avec Zeeg, le lien d'annulation arrive dans l'e-mail de
-    confirmation. Faut-il écrire « Choisissez un créneau disponible. La
-    confirmation et le lien d'annulation vous parviennent par e-mail dès la réservation. », avec les versions
-    néerlandaise et anglaise ?
-22. Form.taxi : offre gratuite (40 demandes par mois, archive visible 30 jours) ou Standard (15,00 EUR par
-    mois TVA comprise) ?
-23. desaeger.fr et www.desaeger.fr pointent vers la même application Base44 que desaeger.be (vérifié le 21
-    décembre : mêmes enregistrements, même application servie). Après la bascule, ils afficheraient encore
-    l'ancien site, avec ses formulaires reliés à Base44 et les formulations écartées. Deux possibilités, en
-    attendant le second site :
-    - les rediriger vers desaeger.be (code 308) : les ajouter au projet Vercel et changer leurs deux
-      enregistrements chez GoDaddy (section 15, D5 et E4) ; les adresses des pages sont les mêmes ;
-    - les laisser sur Base44, qui doit alors rester en service.
-
-    Laquelle choisissez-vous ?
+21. Texte d'introduction de la page de rendez-vous : réglée le 21 décembre pour le texte français, qui dit
+    désormais « Choisissez un créneau disponible. La confirmation et le lien d'annulation vous parviennent
+    par e-mail dès la réservation. » Les versions néerlandaise et anglaise, rédigées par moi et déjà en
+    place, sont à relire : « Kies een beschikbaar tijdslot. U ontvangt de bevestiging en de annulatielink
+    per e-mail meteen na de boeking. » et « Choose an available slot. The confirmation and cancellation
+    link are sent to you by email as soon as you book. » Le formulaire
+    désactivé, affiché tant que les adresses Zeeg manquent, garde sous ses champs la ligne du site actuel
+    selon laquelle le lien d'annulation s'affiche après la réservation.
+22. Form.taxi : réglée le 21 décembre, offre gratuite (40 demandes par mois, archive visible 30 jours). Si
+    les demandes approchent 40 dans un mois, passer à l'offre Standard (15,00 EUR par mois TVA comprise) :
+    au-delà de 40, les demandes sont gardées, mais leur contenu n'est visible qu'après ce passage, et la
+    page des offres de Form.taxi ne dit pas si les e-mails de notification partent encore. Avec la
+    conservation de 30 jours (section 15, A4), ces demandes sont effacées, comme les autres, 30 jours après
+    leur arrivée : pour en lire le contenu, le passage à Standard doit se faire dans ce délai. Les demandes
+    classées indésirables ne comptent pas.
+23. desaeger.fr : réglée le 21 décembre. desaeger.fr et www.desaeger.fr pointent vers la même application
+    Base44 que desaeger.be (vérifié le 21 décembre : mêmes enregistrements, même application servie). Ils
+    y restent pour l'instant ; le travail sur desaeger.fr viendra une fois desaeger.be terminé. Après la
+    bascule de desaeger.be :
+    - l'application Base44 doit rester en service ;
+    - desaeger.fr continue d'afficher l'ancien site, avec les formulations écartées ;
+    - les demandes de contact et les rendez-vous pris sur desaeger.fr arrivent dans Base44, pas chez
+      Form.taxi ni chez Zeeg : il faut les y relever ;
+    - les liens d'annulation obtenus sur desaeger.fr continuent de fonctionner ; les annulations faites par
+      ces liens arrivent elles aussi dans Base44 : il faut les y relever et retirer de l'agenda Google relié
+      à Zeeg les rendez-vous annulés qui y figurent (section 15, F) ;
+    - les deux outils de rendez-vous fonctionnent séparément : un même créneau peut être réservé sur
+      desaeger.fr et sur desaeger.be, sauf si chacun tient compte de l'agenda où l'autre inscrit ses
+      rendez-vous, ce que je n'ai pas pu vérifier pour Base44.
 
 ## 15. Mise en place des formulaires et bascule
 
 Chaque étape touche un compte ou un service en ligne : vous la faites, ou je la fais après votre accord
 explicite. L'ordre compte : la politique de vie privée décrit les réglages des étapes A et B dès que les
-adresses des services sont inscrites, et l'étape C ne vient qu'après eux. Le connecteur Vercel de cette session refuse son jeton ; pour que je fasse les étapes Vercel, il
-faut le reconnecter dans les connecteurs de claude.ai, puis ouvrir une nouvelle session. Je n'ai accès ni à
+adresses des services sont inscrites, et l'étape C ne vient qu'après eux. Le connecteur Vercel de cette
+session refuse son jeton ; pour que je fasse les étapes Vercel, il faut le reconnecter dans les
+connecteurs de claude.ai, puis ouvrir une nouvelle session. Je n'ai accès ni à
 GoDaddy, ni à Form.taxi, ni à Zeeg.
 
 ### A. Form.taxi (vous)
 
-1. Créer le compte sur form.taxi et choisir l'offre : gratuite pour commencer (40 envois par mois), ou
-   Standard (15,00 EUR par mois TVA comprise).
+1. Créer le compte sur form.taxi avec l'offre gratuite, votre choix (40 envois par mois, archive visible
+   30 jours).
 2. Créer un formulaire, un seul pour les trois langues.
 3. Destinataires des e-mails : info@desaeger.be et, si vous le voulez, info@desaeger.fr. Chaque adresse doit
    être activée une fois, par le lien que Form.taxi y envoie.
@@ -743,12 +774,15 @@ GoDaddy, ni à Form.taxi, ni à Zeeg.
    privée annonce un contrat de sous-traitance.
 6. Setup, Spam Shield : activer le champ piège (honeypot) sous le nom `_gotcha`. Vérifier que la
    vérification des adresses e-mail (Email address validation) est désactivée, et la désactiver sinon : elle
-   classe en indésirable, sans aucun e-mail, la demande d'un visiteur qui a mal tapé son adresse. Si vous activez le filtre par domaine, faites-le après la bascule, avec
-   `desaeger.be` et `www.desaeger.be` (et `desaeger.vercel.app` pour un essai sur la version de test).
+   classe en indésirable, sans aucun e-mail, la demande d'un visiteur qui a mal tapé son adresse. Si vous
+   activez le filtre par domaine, faites-le après la bascule, avec `desaeger.be` et `www.desaeger.be` (et
+   `desaeger.vercel.app` pour un essai sur la version de test).
 7. Une fois les étapes 3 à 6 faites, m'envoyer l'adresse du formulaire, de la forme
    `https://form.taxi/s/...`.
 8. Ouvrir de temps en temps le dossier Spam du tableau de bord : un envoi classé indésirable ne donne lieu à
-   aucun e-mail et est effacé après un mois.
+   aucun e-mail et est effacé après un mois. Garder un œil sur le nombre d'envois du mois. Au-delà de 40,
+   l'offre gratuite garde les envois sans en montrer le contenu, et le réglage de l'étape 4 les efface 30
+   jours après leur arrivée ; pour les lire, passer à Standard dans ce délai (question 22).
 
 ### B. Zeeg (vous)
 
@@ -809,13 +843,12 @@ GoDaddy, ni à Form.taxi, ni à Zeeg.
 5. Settings, Domains, Add Existing : `desaeger.be`, puis `www.desaeger.be`, réglé sur « Redirect to »
    `desaeger.be` avec le code 308, à choisir expressément. `desaeger.be` doit rester le domaine principal,
    sinon toutes les pages seraient fermées aux moteurs. Noter la valeur A et la cible CNAME que Vercel
-   affiche pour ce projet : elles lui sont propres. Si desaeger.fr est redirigé (question 23), ajouter de
-   même `desaeger.fr` et `www.desaeger.fr`, chacun réglé sur « Redirect to » `desaeger.be` avec le code 308.
+   affiche pour ce projet : elles lui sont propres.
 6. Pour éviter toute coupure du HTTPS, faire émettre le certificat avant de toucher aux adresses : dans la
    page Domains de l'équipe, ouvrir desaeger.be, Certificates, « Pre-generate SSL Certificates », ajouter
    chez GoDaddy les enregistrements TXT `_acme-challenge` qu'il affiche (ce sont de nouveaux noms : le SPF et
    les vérifications Google ne bougent pas), puis Verify. Cette option n'existe que tant qu'aucun certificat
-   n'a été émis pour le domaine. Si desaeger.fr est redirigé (question 23), faire de même pour desaeger.fr.
+   n'a été émis pour le domaine.
 7. Juste après l'étape 3, redéployer la dernière version de production (Deployments, Redeploy) pour que
    `SITE_INDEXING` s'applique, puis vérifier, toujours avant l'étape E4, que
    `curl -s https://desaeger.vercel.app/about` contient `index, follow`. Si le certificat a été préparé
@@ -825,8 +858,7 @@ GoDaddy, ni à Form.taxi, ni à Zeeg.
 ### E. GoDaddy (vous), le jour de la bascule
 
 1. La veille, ramener la durée de vie (TTL) de l'enregistrement `www` à 600 secondes, le minimum de GoDaddy
-   (aujourd'hui 1800) ; celle de `@` est déjà de 600. Si desaeger.fr est redirigé (question 23), faire de
-   même pour son enregistrement `www` (aujourd'hui aussi 1800).
+   (aujourd'hui 1800) ; celle de `@` est déjà de 600.
 2. Vérifier qu'aucun transfert de domaine (Forwarding) n'est actif et que le domaine n'est pas derrière le
    pare-feu Website Security de GoDaddy : l'un et l'autre verrouillent les enregistrements. Le transfert se
    supprime dans l'onglet Forwarding ; le pare-feu, seulement par le support de GoDaddy.
@@ -835,9 +867,8 @@ GoDaddy, ni à Form.taxi, ni à Zeeg.
    216.24.57.1) par celle de Vercel, en veillant à ce qu'il n'en garde aucune autre, et la cible du CNAME
    `www` (aujourd'hui base44.onrender.com) par celle de Vercel. Ne rien toucher d'autre : les
    enregistrements MX de Google, le SPF et les vérifications Google restent tels quels. Si la protection du
-   domaine est active, GoDaddy demande un code. Si desaeger.fr est redirigé (question 23), faire de même
-   pour desaeger.fr, dont les deux enregistrements ont aujourd'hui les mêmes valeurs, sans toucher à ses
-   enregistrements MX.
+   domaine est active, GoDaddy demande un code. Ne rien changer pour desaeger.fr, qui reste sur Base44
+   (question 23).
 5. Le changement prend en général effet en moins d'une heure, au plus en 48 heures. Sans l'étape D6, le
    certificat HTTPS est délivré automatiquement par Vercel dès que les adresses pointent vers lui, en général
    en quelques minutes ; aucun enregistrement CAA ne l'en empêche.
@@ -847,23 +878,28 @@ GoDaddy, ni à Form.taxi, ni à Zeeg.
 Avant :
 
 - Exporter de Base44 les rendez-vous à venir, vérifier qu'ils figurent dans l'agenda Google relié à Zeeg et
-  sinon les y inscrire, puis prévenir les personnes concernées : leurs liens d'annulation ne fonctionneront
-  plus.
+  sinon les y inscrire, puis prévenir les personnes qui ont réservé sur desaeger.be, ou toutes si l'export
+  ne permet pas de les distinguer : leurs liens d'annulation ne fonctionneront plus. Ceux des rendez-vous
+  pris sur desaeger.fr continuent de fonctionner (question 23).
 - Relancer l'import si des fiches ont changé sur Base44, puis `npm run check`. Après l'étape E4, l'import
-  ne fonctionne plus.
+  ne fonctionne plus par desaeger.be (question 16).
 
 Après :
 
 - Je vérifie que desaeger.be et www.desaeger.be sont servis par Vercel avec un certificat valide, que
   `https://desaeger.be/about` n'envoie pas d'en-tête `x-robots-tag` et porte « index, follow », que
   `https://www.desaeger.be/` redirige vers `https://desaeger.be/`, les redirections des anciennes adresses et
-  les deux formulaires ; si desaeger.fr est redirigé, que `https://desaeger.fr/about` et
-  `https://www.desaeger.fr/about` répondent 308 vers `https://desaeger.be/about`.
+  les deux formulaires.
 - Vous soumettez `https://desaeger.be/sitemap.xml` dans la Search Console ; la vérification par
   enregistrement TXT reste valable.
 - Le site doit être reconstruit après le 1er janvier pour l'année du pied de page (un redéploiement suffit).
-- 48 heures après l'étape E4, revoir dans Base44 les rendez-vous et les demandes arrivés pendant la
-  propagation, avant de décider du sort de l'application. L'application Base44 n'est plus utilisée par le
-  domaine ; son sort est votre décision. Je n'y touche pas. Si desaeger.fr reste sur Base44 (question 23),
-  elle doit rester en service.
+- Juste après l'étape E4, puis 48 heures plus tard, revoir dans Base44 les annulations, les demandes et les
+  rendez-vous arrivés depuis l'export : vérifier que les nouveaux rendez-vous figurent dans l'agenda Google
+  relié à Zeeg et sinon les y inscrire, retirer de cet agenda les rendez-vous annulés, puis prévenir les
+  personnes qui ont réservé sur desaeger.be depuis l'export, ou toutes si Base44 ne permet pas de les
+  distinguer, que leur lien d'annulation ne fonctionnera plus. L'application Base44 n'est plus utilisée par
+  le domaine desaeger.be ; elle doit rester en service tant que desaeger.fr y pointe (question 23), et les
+  demandes et rendez-vous pris sur desaeger.fr, comme les annulations faites par leurs liens, continuent d'y
+  arriver : à relever régulièrement, en retirant de l'agenda les rendez-vous annulés qui y figurent. Je n'y
+  touche pas.
 - Relancer `npm audit` de temps en temps et mettre Astro à jour quand une version corrige `css-what`.
