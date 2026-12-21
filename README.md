@@ -86,10 +86,18 @@ A build is closed to search engines unless the variable `SITE_INDEXING=open` is 
 disallows everything. In addition `vercel.json` sends the header `X-Robots-Tag: noindex, nofollow` on every
 host other than `desaeger.be`.
 
-The host runs `npm run build`, as written in `vercel.json`. To open the real site on the day of the switch,
-set the environment variable `SITE_INDEXING=open` for the production environment of the host project,
-once `desaeger.be` points to it, and build again. Leave it unset for previews and test addresses. Changing
-the build command in `vercel.json` instead makes the build check fail, since that file is generated.
+The host runs `npm run build`, as written in `vercel.json`. To open the real site, on the day of the switch
+and before the DNS records of `desaeger.be` are changed:
+
+1. set the environment variable `SITE_INDEXING=open` for the production environment of the host project
+   only, and redeploy the latest production deployment, since a variable applies to the next build;
+2. check that the production pages carry `index, follow`, for example
+   `curl -s https://desaeger.vercel.app/about`, where the header still closes them to search engines;
+3. then point `desaeger.be` to the host.
+
+In the other order, `desaeger.be` would serve pages closed to search engines between the DNS change and the
+new build. Leave the variable unset for previews. Changing the build command in `vercel.json` instead makes
+the build check fail, since that file is generated.
 
 Astro also reads `.env` files. A `.env` file that sets `SITE_INDEXING=open` would open a build without
 anyone asking for it, so the build check compares the result with its own environment, which does not read
@@ -129,10 +137,49 @@ and `src/config/site.ts` (firm description in the structured data).
 
 ## Forms
 
-The contact form and the booking form sent their data to Base44. No replacement is built yet.
-Both forms are drawn as before with their fields switched off, and a short notice gives the telephone
-numbers and e-mail addresses of the Liège and Paris offices as links (`src/components/FormNotice.astro`).
-Once a service is chosen, remove the notice and the attributes `data-interim-disabled`.
+The two forms of the former site sent their data to Base44. The firm chose two services to replace them.
+
+- The contact form sends its data to Form.taxi, a form service hosted in Germany. It is a plain HTML form,
+  with no script. Form.taxi sends each request that its spam filter accepts by e-mail to the addresses set
+  in its dashboard, then brings the visitor back to the contact page at an anchor (`#demande-envoyee`,
+  `#aanvraag-verzonden`, `#request-sent`) that shows the confirmation of the former site and moves the
+  keyboard focus to it. Hidden fields set the subject of the e-mail (`_subject`, which names the host of
+  the site and the language of the page), the return address (`_next`), the language of the messages
+  Form.taxi shows itself (`_lang`) and a trap for robots (`_gotcha`, which works once it is switched on
+  under that name in the spam settings of Form.taxi). The field `email` gives the reply address. The
+  message is limited to 9,000 characters: Form.taxi passes on at most 10,000 characters per field, and a
+  browser counts a line break as one character but sends two. A line under the message
+  asks the visitor to put no sensitive data in the form, about themselves or anyone else: the processing
+  agreement of Form.taxi excludes the special categories of data of article 9 of the GDPR and asks its
+  customers to say so on their forms. The case type field and the message point to that line.
+- The booking page links to two Zeeg booking pages, one per office. Zeeg, hosted in Germany with a backup
+  in the Netherlands, its pages served through Cloudflare, shows the free times of the firm's calendar,
+  takes the booking and sends the confirmation e-mail, with links to cancel or move the appointment. The
+  site loads no Zeeg script. Zeeg shows a booking page, and sends its confirmation e-mail, in the one
+  language set on the page, so the Dutch and English booking pages of the site name that language.
+
+The addresses that the two services give go in `src/config/site.ts`, under `forms`:
+
+```ts
+forms: {
+  contact: 'https://form.taxi/s/<form code>',
+  booking: { liege: 'https://zeeg.me/<user>/<page>', paris: 'https://zeeg.me/<user>/<page>', lang: 'fr' },
+},
+```
+
+`lang` is the language set on both Zeeg pages. The build stops when an address is not an `https` address of
+`form.taxi` (`/s/<code>`) or `zeeg.me` (`/<user>/<page>`), when only one office has a booking address, when
+both offices have the same one, or when `lang` is not a language of the site. While an address is `null`, its form is drawn as on the former site with its fields switched off, and a
+notice gives the telephone numbers and e-mail addresses of the Liège and Paris offices as links
+(`src/components/FormNotice.astro`).
+
+The privacy policy (`src/content/pages/<language>/privacy.json`) names the host and the two services, with
+the place where each keeps the data and how long the requests are kept. A passage about a service is
+written `{ "service": "contact", "text": "..." }` (or `"booking"`, or both in a list) instead of a plain
+text, and appears only while that service has its address in `src/config/site.ts`, so the policy never
+describes a service the site does not use (`src/views/ViePrivee.astro`). Change the policy when a service
+or one of its settings changes. The settings to make in the dashboards of Form.taxi and Zeeg, before their
+addresses go in `src/config/site.ts`, are listed in section 15 of `docs/rapport-migration.md`.
 
 ## A second site later
 
@@ -143,7 +190,9 @@ built: selecting it stops the build with a message. To produce it later:
    check its locales (`langOverrides`: French locales such as `fr_FR` replace the Belgian ones; to be
    confirmed with the firm).
 2. Review the texts. Those of `src/content/pages` are shared by language, and some speak of the Belgian
-   site (the llms texts name the Dutch version, for example).
+   site (the llms texts name the Dutch version, for example). Give it its own form addresses (`forms`):
+   the subject of each contact e-mail names the host of the site, so the requests of the two sites can be
+   told apart even if they share a Form.taxi form.
 3. Decide which fiches it shows (`ficheJuridictions`). An archived fiche whose target is left out has no
    redirect on that site. Without a filter, a trial build of this site passed its build check (661 pages).
    With the French jurisdictions only (France, Belgique et France), it built 209 pages and the build check

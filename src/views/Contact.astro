@@ -1,11 +1,26 @@
 ---
 // Contact page. Markup and classes follow the live site.
 //
-// The form is switched off because the live form sends its data to the former platform and no replacement
-// service is chosen yet. It is drawn as on arrival, every control switched off (`OFF` below). FormNotice
-// stands where the live page shows its confirmation after sending.
-// Once a service is chosen: remove FormNotice and `OFF` and connect the form. contact.json keeps the texts
-// shown while and after sending (submitting, success, error_send).
+// The form is sent to Form.taxi (forms.contact in src/config/site.ts) as a plain HTML form, without script,
+// in UTF-8 as in the form template of Form.taxi.
+// Form.taxi e-mails each request to the firm, then sends the visitor back to this page with the address of
+// the confirmation (`SENT` below). That address makes the confirmation of the live page visible, through the
+// CSS :target selector, above an empty form, as the live page shows it after sending. The confirmation also
+// carries the hidden attribute, so it stays hidden where the stylesheet does not load, and tabindex -1, so
+// that the browser moves the focus to it on arrival and a screen reader reads it; its text gives it its
+// accessible name, which an alert does not take from its content.
+// Form.taxi passes on at most 10,000 characters per field. The message field stops at 9,000: a browser counts
+// a line break as one character but sends two, so the margin keeps a message with many lines within the limit.
+// Field names are those the firm reads in the e-mail. Form.taxi reads the fields whose name starts with "_":
+// _subject (subject of the e-mail), _next (page shown after sending), _lang (language of its own messages)
+// and _gotcha, the hidden trap field: once the trap is switched on under that name in the spam settings of
+// Form.taxi, a robot that fills it in has its request filed as spam. The field
+// "email" gives the reply address. The data processing agreement of Form.taxi excludes the special categories
+// of data of article 9 GDPR and asks the firm to tell visitors not to write such data, in particular in free
+// text fields: the line under the message says so, and both free text fields point to it.
+//
+// While the Form.taxi address is not filled in, the form is drawn as on arrival, every control switched off
+// (`OFF` below), and FormNotice stands where the confirmation would appear.
 import Layout from '../components/Layout.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
@@ -14,8 +29,8 @@ import Icon from '../components/Icon.astro';
 import Input from '../components/Input.astro';
 import Label from '../components/Label.astro';
 import Textarea from '../components/Textarea.astro';
-import type { Lang } from '../config/site.ts';
-import type { Route } from '../config/routes.ts';
+import { site, type Lang } from '../config/site.ts';
+import { pagePath, type Route } from '../config/routes.ts';
 import { texts } from '../lib/texts.ts';
 
 interface Props {
@@ -25,10 +40,20 @@ interface Props {
 const { route } = Astro.props;
 const lang: Lang = route.lang;
 const t = texts('contact', lang);
+// Texts written for the new site, not taken from the live one: the notice and the line under the message.
+const added = texts('forms', lang);
 const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
 const NAVY = 'color:var(--primary-dark)';
-// Attributes of a control that is switched off for now.
-const OFF = { disabled: true, 'data-interim-disabled': '' };
+// Address of the Form.taxi form, or null while it is not filled in.
+const endpoint = site.forms.contact;
+// Attributes of a control that is switched off until the form has its service.
+const OFF = endpoint ? {} : { disabled: true, 'data-interim-disabled': '' };
+// The confirmation is shown when the address of the page ends with #<SENT>: Form.taxi sends the visitor there.
+const SENT = { fr: 'demande-envoyee', nl: 'aanvraag-verzonden', en: 'request-sent' }[lang];
+const LANGUAGE = { fr: 'français', nl: 'néerlandais', en: 'anglais' }[lang];
+// Classes of the confirmation of the live page: the Alert of shadcn with green colours.
+const ALERT =
+  'relative w-full rounded-lg border px-4 py-3 text-sm [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground [&>svg~*]:pl-7 text-foreground mb-6 border-green-200 bg-green-50';
 ---
 
 <Layout route={route} seo={seo}>
@@ -47,37 +72,54 @@ const OFF = { disabled: true, 'data-interim-disabled': '' };
           <div class="lg:col-span-2">
             <Card class="p-8 border border-slate-200">
               <h2 style={NAVY} class="text-2xl font-light mb-6">{t.form_title}</h2>
-              <FormNotice lang={lang} class="mb-6" />
-              <form class="space-y-6">
+              {endpoint ? (
+                <div id={SENT} role="alert" tabindex="-1" hidden aria-labelledby={`${SENT}-text`} class={`${ALERT} target:block scroll-mt-32 sm:scroll-mt-36 focus:outline-none`}>
+                  <Icon name="circle-check-big" class="w-4 h-4 text-green-600" />
+                  <div id={`${SENT}-text`} class="text-sm [&_p]:leading-relaxed text-green-800">{t.success}</div>
+                </div>
+              ) : (
+                <FormNotice lang={lang} class="mb-6" />
+              )}
+              <form class="space-y-6" action={endpoint ?? undefined} method={endpoint ? 'post' : undefined} accept-charset={endpoint ? 'utf-8' : undefined}>
+                {endpoint && (
+                  <Fragment>
+                    <input type="hidden" name="_subject" value={`Demande de consultation, site ${new URL(site.origin).host} en ${LANGUAGE}`} />
+                    <input type="hidden" name="_next" value={`${site.origin}${pagePath('contact', lang)}#${SENT}`} />
+                    <input type="hidden" name="_lang" value={lang} />
+                    <input type="hidden" name="Langue du site" value={LANGUAGE} />
+                    <input type="text" name="_gotcha" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                  </Fragment>
+                )}
                 <div class="grid md:grid-cols-2 gap-6">
                   <div class="space-y-2">
                     <Label for="contact-name">{t.name} *</Label>
-                    <Input id="contact-name" required value="" class="border-slate-300" {...OFF} />
+                    <Input id="contact-name" name="Nom" autocomplete="name" required value="" class="border-slate-300" {...OFF} />
                   </div>
                   <div class="space-y-2">
                     <Label for="contact-email">{t.email} *</Label>
-                    <Input id="contact-email" type="email" required value="" class="border-slate-300" {...OFF} />
+                    <Input id="contact-email" name="email" type="email" autocomplete="email" required value="" class="border-slate-300" {...OFF} />
                   </div>
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
                   <div class="space-y-2">
                     <Label for="contact-phone">{t.phone}</Label>
-                    <Input id="contact-phone" type="tel" value="" class="border-slate-300" {...OFF} />
+                    <Input id="contact-phone" name="Téléphone" type="tel" autocomplete="tel" value="" class="border-slate-300" {...OFF} />
                   </div>
                   <div class="space-y-2">
-                    <Label for="contact-office">{t.office}</Label><select id="contact-office" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
-                      <option value="liege">{t.office_liege}</option>
-                      <option value="paris">Paris</option>
+                    <Label for="contact-office">{t.office}</Label><select id="contact-office" name="Bureau" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
+                      <option value="Liège">{t.office_liege}</option>
+                      <option value="Paris">Paris</option>
                     </select>
                   </div>
                 </div>
                 <div class="space-y-2">
                   <Label for="contact-case">{t.case_type}</Label>
-                  <Input id="contact-case" value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
+                  <Input id="contact-case" name="Type d'affaire" value="" placeholder={t.case_placeholder} class="border-slate-300" aria-describedby={endpoint ? 'contact-message-notice' : undefined} {...OFF} />
                 </div>
                 <div class="space-y-2">
                   <Label for="contact-message">{t.message} *</Label>
-                  <Textarea id="contact-message" required rows="6" placeholder={t.message_placeholder} class="border-slate-300" {...OFF} />
+                  <Textarea id="contact-message" name="Message" required rows="6" maxlength={endpoint ? '9000' : undefined} placeholder={t.message_placeholder} class="border-slate-300" aria-describedby={endpoint ? 'contact-message-notice' : undefined} {...OFF} />
+                  {endpoint && <p id="contact-message-notice" class="text-xs text-slate-500 font-light">{added.message_notice}</p>}
                 </div>
                 <div class="text-sm text-slate-500 font-light">{t.required}</div>
                 <Button type="submit" size="lg" style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white" {...OFF}>{t.submit}</Button>

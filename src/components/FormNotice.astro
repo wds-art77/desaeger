@@ -1,10 +1,11 @@
 ---
-// Notice shown above a form for as long as the forms have no service behind them.
+// Notice shown above a form whose service has no address yet in src/config/site.ts (forms.contact for the
+// contact form, forms.booking for the booking page).
 //
-// The contact form and the booking form of the live site send their data to the former platform.
-// Until a replacement is chosen, the forms are drawn as before with every field switched off
-// (attribute data-interim-disabled) and this notice (attribute data-interim) says how to reach the firm.
-// Once a service is chosen: remove this component and the data-interim-disabled attributes.
+// The contact form and the booking form of the live site send their data to the former platform. Their
+// replacements, Form.taxi and Zeeg, work once their addresses are filled in. Until then, the form is drawn as
+// before with every field switched off (attribute data-interim-disabled) and this notice (attribute
+// data-interim) says how to reach the firm. Keep it: it is the fallback for a form without an address.
 import { cn } from '../lib/cn.ts';
 import type { Lang } from '../config/site.ts';
 import { texts } from '../lib/texts.ts';

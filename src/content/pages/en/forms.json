@@ -1,3 +1,11 @@
 {
-  "unavailable": "The online form is temporarily unavailable. For an appointment or a question, please contact the Liège office on +32 4 268 46 69 or at info@desaeger.be, or the Paris office on +33 7 59 41 78 05 or at info@desaeger.fr."
+  "unavailable": "The online form is temporarily unavailable. For an appointment or a question, please contact the Liège office on +32 4 268 46 69 or at info@desaeger.be, or the Paris office on +33 7 59 41 78 05 or at info@desaeger.fr.",
+  "booking_service": "Choose the office. Booking continues on Zeeg, the firm's appointment service: there you choose the day and the time, and you then receive the confirmation by email, with a link to cancel or reschedule the appointment.",
+  "booking_language": "The booking page and the confirmation email are in {language}.",
+  "language_names": {
+    "fr": "French",
+    "nl": "Dutch",
+    "en": "English"
+  },
+  "message_notice": "Please do not include sensitive data in this form, about yourself or anyone else, for example about health, racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, sex life or sexual orientation: you can discuss these at the meeting."
 }

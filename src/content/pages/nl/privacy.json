@@ -2,7 +2,7 @@
   "seoTitle": "Privacybeleid | Advocatenkantoor de Saeger",
   "seoDesc": "Privacybeleid van het kantoor de Saeger, advocaat in Luik en Parijs. Verwerking van persoonsgegevens, AVG-rechten en cookies.",
   "h1": "Privacybeleid",
-  "updated": "Laatste update: maart 2026",
+  "updated": "Laatste update: december 2026",
   "sections": [
     {
       "title": "1. Verwerkingsverantwoordelijke",
@@ -16,8 +16,9 @@
         "E-mailadres",
         "Telefoonnummer",
         "Informatie over uw juridisch verzoek",
-        "Navigatiegegevens (cookies, IP-adres)"
-      ]
+        "Technische verbindingsgegevens, waaronder het IP-adres"
+      ],
+      "footer": "De informatie over uw verzoek kan betrekking hebben op strafbare feiten. Het kantoor gebruikt ze alleen om uw verzoek te onderzoeken en uw belangen te verdedigen, en is voor die informatie tot het beroepsgeheim gehouden."
     },
     {
       "title": "3. Verwerkingsdoeleinden",
@@ -26,20 +27,58 @@
         "Beantwoorden van uw contact- of afspraakverzoeken",
         "Beheer van de cliëntrelatie",
         "Naleving van onze wettelijke en deontologische verplichtingen",
-        "Verbetering van de werking van de website"
+        "Verzekeren van de werking en de beveiliging van de website"
       ]
     },
     {
       "title": "4. Rechtsgrondslag",
-      "body": "De verwerking van uw gegevens is gebaseerd op uw toestemming, de uitvoering van een taak van algemeen belang of ons gerechtvaardigd belang om u kwaliteitsvolle juridische diensten te verlenen."
+      "body": "De verwerking van uw gegevens is gebaseerd op de uitvoering van maatregelen die op uw verzoek vóór de sluiting van een overeenkomst worden genomen of van de overeenkomst met het kantoor, op de naleving van onze wettelijke verplichtingen en op ons gerechtvaardigd belang om u kwaliteitsvolle juridische diensten te verlenen en de werking en de beveiliging van de website te verzekeren."
     },
     {
       "title": "5. Bewaartermijn",
-      "body": "Uw gegevens worden bewaard voor de strikt noodzakelijke duur om de doeleinden waarvoor ze zijn verzameld te vervullen, of conform de toepasselijke wettelijke verplichtingen."
+      "body": [
+        "Uw gegevens worden bewaard voor de strikt noodzakelijke duur om de doeleinden waarvoor ze zijn verzameld te vervullen, of conform de toepasselijke wettelijke verplichtingen.",
+        {
+          "service": "contact",
+          "text": "Verzoeken die via het contactformulier worden verzonden, worden dertig dagen na ontvangst door de dienstverlener van het formulier gewist."
+        },
+        {
+          "service": "booking",
+          "text": "De gegevens van online gemaakte afspraken blijven, met de contactgegevens van de persoon, in het account van het kantoor bij zijn afsprakendienst tot het kantoor ze verwijdert wanneer ze niet langer nodig zijn."
+        }
+      ]
     },
     {
       "title": "6. Ontvangers van de gegevens",
-      "body": "Uw gegevens worden niet doorgegeven aan derden voor commerciële doeleinden. Ze kunnen worden meegedeeld aan technische onderaannemers die in onze opdracht handelen en onderworpen zijn aan strikte vertrouwelijkheidsverplichtingen."
+      "body": "Uw gegevens worden niet doorgegeven aan derden voor commerciële doeleinden. Ze worden voor rekening van het kantoor en volgens zijn instructies verwerkt door technische dienstverleners die gebonden zijn door een verwerkersovereenkomst:",
+      "list": [
+        "Vercel Inc. (Verenigde Staten), host van de website: IP-adres en technische verbindingsgegevens van de bezoekers. Deze doorgifte naar de Verenigde Staten berust op de certificering van Vercel onder het kader voor gegevensbescherming tussen de Europese Unie en de Verenigde Staten (Data Privacy Framework) en op de standaardcontractbepalingen van de Europese Commissie, waarvan een kopie kan worden opgevraagd via info@desaeger.be. Vercel verwerkt daarnaast voor eigen rekening, volgens zijn privacyverklaring, de gebruiksgegevens die zijn dienst genereert.",
+        {
+          "service": "contact",
+          "text": "Form.taxi, dienst van wrkt*biz Reinhard Söllradl (Oostenrijk), contactformulier: berichten, met het IP-adres en de browser van de afzender, gehost in Duitsland. De meldingen worden door Mailjet binnen de Europese Unie naar het kantoor verzonden."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg GmbH (Duitsland), afsprakendienst: gegevens van online gemaakte afspraken, gehost in Duitsland met een reservekopie in Nederland. De bevestigingsmails worden verzonden door Brevo, in Duitsland."
+        }
+      ],
+      "footer": [
+        {
+          "service": [
+            "contact",
+            "booking"
+          ],
+          "text": "Het kantoor ontvangt de berichten van deze dienstverleners in zijn e-mail, die door Google wordt geleverd."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg zet elke afspraak ook in de agenda van het kantoor, die door Google wordt geleverd."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg levert zijn website, ook de reserveringspagina's, via Cloudflare (Verenigde Staten), volgens zijn privacybeleid: Cloudflare verwerkt daarbij onder meer het IP-adres en loggegevens van de bezoekers, meestal minder dan 24 uur, in voorkomend geval buiten de Europese Unie onder het kader voor gegevensbescherming tussen de Europese Unie en de Verenigde Staten (Data Privacy Framework)."
+        }
+      ]
     },
     {
       "title": "7. Uw rechten",
@@ -56,7 +95,13 @@
     },
     {
       "title": "8. Cookies",
-      "body": "Deze website kan technische cookies gebruiken die noodzakelijk zijn voor haar goede werking. Er worden geen reclame- of profileringscookies gebruikt zonder uw voorafgaande toestemming."
+      "body": [
+        "Deze website plaatst geen cookies en laadt geen inhoud van andere websites.",
+        {
+          "service": "booking",
+          "text": "Op de reserveringspagina's van Zeeg, waarnaar de afsprakenpagina leidt, worden de gegevens van de afspraak door Zeeg voor rekening van het kantoor verwerkt (punt 6). Voor het overige, met name eventuele cookies van die pagina's, geldt het privacybeleid van Zeeg."
+        }
+      ]
     },
     {
       "title": "9. Wijzigingen",

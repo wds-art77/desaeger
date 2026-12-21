@@ -2,7 +2,7 @@
   "seoTitle": "Privacy policy | de Saeger Law Firm",
   "seoDesc": "Privacy policy of the de Saeger law firm, lawyer in Liège and Paris. Processing of personal data, GDPR rights and cookies.",
   "h1": "Privacy policy",
-  "updated": "Last updated: March 2026",
+  "updated": "Last updated: December 2026",
   "sections": [
     {
       "title": "1. Data controller",
@@ -16,8 +16,9 @@
         "Email address",
         "Telephone number",
         "Information relating to your legal enquiry",
-        "Browsing data (cookies, IP address)"
-      ]
+        "Technical connection data, including the IP address"
+      ],
+      "footer": "Information about your enquiry may concern criminal offences. The firm uses it only to examine your enquiry and to defend your interests, and is bound by professional secrecy in respect of it."
     },
     {
       "title": "3. Purposes of processing",
@@ -26,20 +27,58 @@
         "Responding to your contact or appointment requests",
         "Managing the client relationship",
         "Complying with our legal and professional obligations",
-        "Improving the operation of the website"
+        "Ensuring the operation and security of the website"
       ]
     },
     {
       "title": "4. Legal basis",
-      "body": "The processing of your data is based on your consent, on the performance of a task in the public interest or on our legitimate interest in providing you with high-quality legal services."
+      "body": "The processing of your data is based on steps taken at your request before entering into a contract or on the performance of your contract with the firm, on compliance with our legal obligations and on our legitimate interest in providing you with high-quality legal services and in ensuring the operation and security of the website."
     },
     {
       "title": "5. Retention period",
-      "body": "Your data is kept for the period strictly necessary to fulfil the purposes for which it was collected, or in accordance with applicable legal obligations."
+      "body": [
+        "Your data is kept for the period strictly necessary to fulfil the purposes for which it was collected, or in accordance with applicable legal obligations.",
+        {
+          "service": "contact",
+          "text": "Requests sent through the contact form are deleted by its provider thirty days after receipt."
+        },
+        {
+          "service": "booking",
+          "text": "Data on appointments booked online, with the person's contact details, remains in the firm's account with its appointment service until the firm deletes it once it is no longer needed."
+        }
+      ]
     },
     {
       "title": "6. Recipients of the data",
-      "body": "Your data is not passed on to third parties for commercial purposes. It may be communicated to technical processors acting on our behalf and subject to strict confidentiality obligations."
+      "body": "Your data is not passed on to third parties for commercial purposes. It is processed on the firm's behalf and on its instructions by technical providers bound by a data processing agreement:",
+      "list": [
+        "Vercel Inc. (United States), host of the website: IP address and technical connection data of visitors. This transfer to the United States relies on Vercel's certification under the Data Privacy Framework between the European Union and the United States and on the standard contractual clauses of the European Commission, a copy of which can be requested from info@desaeger.be. Vercel also processes on its own account, under its privacy notice, the usage data that its service generates.",
+        {
+          "service": "contact",
+          "text": "Form.taxi, a service of wrkt*biz Reinhard Söllradl (Austria), contact form: messages, with the sender's IP address and browser, hosted in Germany. Notifications are sent to the firm by Mailjet, within the European Union."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg GmbH (Germany), appointment booking: data on appointments booked online, hosted in Germany with a backup copy in the Netherlands. Confirmation emails are sent by Brevo, in Germany."
+        }
+      ],
+      "footer": [
+        {
+          "service": [
+            "contact",
+            "booking"
+          ],
+          "text": "The firm receives the messages of these providers in its email, provided by Google."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg also enters each appointment in the firm's calendar, provided by Google."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg serves its website, including its booking pages, through Cloudflare (United States), under its privacy policy: Cloudflare processes in particular visitors' IP addresses and log data, in most cases for less than 24 hours, where applicable outside the European Union under the Data Privacy Framework between the European Union and the United States."
+        }
+      ]
     },
     {
       "title": "7. Your rights",
@@ -56,7 +95,13 @@
     },
     {
       "title": "8. Cookies",
-      "body": "This website may use technical cookies necessary for its proper operation. No advertising or profiling cookies are used without your prior consent."
+      "body": [
+        "This website sets no cookies and loads no content from other websites.",
+        {
+          "service": "booking",
+          "text": "On the Zeeg booking pages, to which the appointment page leads, the appointment data is processed by Zeeg on the firm's behalf (section 6). For everything else, in particular any cookies of those pages, Zeeg's privacy policy applies."
+        }
+      ]
     },
     {
       "title": "9. Amendments",

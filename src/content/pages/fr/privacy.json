@@ -2,7 +2,7 @@
   "seoTitle": "Politique de confidentialité | Cabinet de Saeger",
   "seoDesc": "Politique de confidentialité du cabinet de Saeger, avocat à Liège et à Paris. Traitement des données personnelles, droits RGPD et cookies.",
   "h1": "Politique de confidentialité",
-  "updated": "Dernière mise à jour : mars 2026",
+  "updated": "Dernière mise à jour : décembre 2026",
   "sections": [
     {
       "title": "1. Responsable du traitement",
@@ -16,8 +16,9 @@
         "Adresse e-mail",
         "Numéro de téléphone",
         "Informations relatives à votre demande juridique",
-        "Données de navigation (cookies, adresse IP)"
-      ]
+        "Données techniques de connexion, dont l'adresse IP"
+      ],
+      "footer": "Les informations relatives à votre demande peuvent concerner des infractions pénales. Le cabinet ne les utilise que pour examiner votre demande et défendre vos intérêts, et il est tenu au secret professionnel à leur égard."
     },
     {
       "title": "3. Finalités du traitement",
@@ -26,20 +27,58 @@
         "Répondre à vos demandes de contact ou de rendez-vous",
         "Assurer la gestion de la relation client",
         "Respecter nos obligations légales et déontologiques",
-        "Améliorer le fonctionnement du site"
+        "Assurer le fonctionnement et la sécurité du site"
       ]
     },
     {
       "title": "4. Base légale",
-      "body": "Le traitement de vos données repose sur votre consentement, sur l'exécution d'une mission d'intérêt public ou sur notre intérêt légitime à vous fournir des services juridiques de qualité."
+      "body": "Le traitement de vos données repose sur l'exécution de mesures précontractuelles prises à votre demande ou du contrat qui vous lie au cabinet, sur le respect de nos obligations légales et sur notre intérêt légitime à vous fournir des services juridiques de qualité et à assurer le fonctionnement et la sécurité du site."
     },
     {
       "title": "5. Durée de conservation",
-      "body": "Vos données sont conservées pour la durée strictement nécessaire à l'accomplissement des finalités pour lesquelles elles ont été collectées, ou conformément aux obligations légales applicables."
+      "body": [
+        "Vos données sont conservées pour la durée strictement nécessaire à l'accomplissement des finalités pour lesquelles elles ont été collectées, ou conformément aux obligations légales applicables.",
+        {
+          "service": "contact",
+          "text": "Les demandes envoyées par le formulaire de contact sont effacées par son prestataire trente jours après leur réception."
+        },
+        {
+          "service": "booking",
+          "text": "Les données des rendez-vous pris en ligne restent dans le compte du cabinet chez son prestataire de rendez-vous, avec les coordonnées de la personne, jusqu'à ce que le cabinet les supprime lorsqu'elles ne sont plus nécessaires."
+        }
+      ]
     },
     {
       "title": "6. Destinataires des données",
-      "body": "Vos données ne sont pas transmises à des tiers à des fins commerciales. Elles peuvent être communiquées à des sous-traitants techniques agissant pour notre compte et soumis à des obligations strictes de confidentialité."
+      "body": "Vos données ne sont pas transmises à des tiers à des fins commerciales. Elles sont traitées pour le compte du cabinet et selon ses instructions par des prestataires techniques liés par un contrat de sous-traitance :",
+      "list": [
+        "Vercel Inc. (États-Unis), hébergeur du site : adresse IP et données techniques de connexion des visiteurs. Ce transfert vers les États-Unis repose sur la certification de Vercel au cadre de protection des données entre l'Union européenne et les États-Unis (Data Privacy Framework) et sur les clauses contractuelles types de la Commission européenne, dont une copie peut être demandée à info@desaeger.be. Vercel traite en outre pour son propre compte, selon sa déclaration de confidentialité, les données d'utilisation que génère son service.",
+        {
+          "service": "contact",
+          "text": "Form.taxi, service de wrkt*biz Reinhard Söllradl (Autriche), formulaire de contact : messages, avec l'adresse IP et le navigateur de l'expéditeur, hébergés en Allemagne. Les notifications sont envoyées au cabinet par Mailjet, dans l'Union européenne."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg GmbH (Allemagne), prise de rendez-vous : données des rendez-vous pris en ligne, hébergées en Allemagne avec une copie de secours aux Pays-Bas. Les e-mails de confirmation sont envoyés par Brevo, en Allemagne."
+        }
+      ],
+      "footer": [
+        {
+          "service": [
+            "contact",
+            "booking"
+          ],
+          "text": "Le cabinet reçoit les messages de ces prestataires dans sa messagerie électronique, fournie par Google."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg inscrit aussi chaque rendez-vous dans l'agenda du cabinet, fourni par Google."
+        },
+        {
+          "service": "booking",
+          "text": "Zeeg fait passer son site, y compris ses pages de réservation, par Cloudflare (États-Unis), selon sa politique de confidentialité : Cloudflare y traite notamment l'adresse IP et des données de journal des visiteurs, le plus souvent pendant moins de 24 heures, le cas échéant hors de l'Union européenne au titre du cadre de protection des données entre l'Union européenne et les États-Unis (Data Privacy Framework)."
+        }
+      ]
     },
     {
       "title": "7. Vos droits",
@@ -56,7 +95,13 @@
     },
     {
       "title": "8. Cookies",
-      "body": "Ce site peut utiliser des cookies techniques nécessaires à son bon fonctionnement. Aucun cookie publicitaire ou de profilage n'est utilisé sans votre consentement préalable."
+      "body": [
+        "Ce site ne dépose aucun cookie et ne charge aucun contenu d'un autre site.",
+        {
+          "service": "booking",
+          "text": "Sur les pages de réservation de Zeeg, auxquelles mène la page de rendez-vous, les données du rendez-vous sont traitées par Zeeg pour le compte du cabinet (point 6). Pour le reste, notamment les cookies éventuels de ces pages, la politique de confidentialité de Zeeg s'applique."
+        }
+      ]
     },
     {
       "title": "9. Modifications",

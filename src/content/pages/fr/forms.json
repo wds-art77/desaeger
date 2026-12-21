@@ -1,3 +1,11 @@
 {
-  "unavailable": "Le formulaire en ligne est momentanément indisponible. Pour un rendez-vous ou une question, contactez le bureau de Liège au +32 4 268 46 69 ou à info@desaeger.be, ou le bureau de Paris au +33 7 59 41 78 05 ou à info@desaeger.fr."
+  "unavailable": "Le formulaire en ligne est momentanément indisponible. Pour un rendez-vous ou une question, contactez le bureau de Liège au +32 4 268 46 69 ou à info@desaeger.be, ou le bureau de Paris au +33 7 59 41 78 05 ou à info@desaeger.fr.",
+  "booking_service": "Choisissez le bureau. La réservation se poursuit sur Zeeg, le service de rendez-vous du cabinet : vous y choisissez le jour et l'heure, puis vous recevez par e-mail la confirmation, avec un lien pour annuler ou déplacer le rendez-vous.",
+  "booking_language": "La page de réservation et l'e-mail de confirmation sont en {language}.",
+  "language_names": {
+    "fr": "français",
+    "nl": "néerlandais",
+    "en": "anglais"
+  },
+  "message_notice": "N'indiquez dans ce formulaire aucune donnée sensible, ni sur vous ni sur une autre personne, par exemple sur la santé, l'origine raciale ou ethnique, les opinions politiques, les convictions religieuses ou philosophiques, l'appartenance syndicale, la vie ou l'orientation sexuelle : vous pourrez en parler lors de l'entretien."
 }

@@ -35,6 +35,24 @@ const BASE_LANGS: Record<Lang, LangInfo> = {
   en: { label: 'EN', full: 'English', htmlLang: 'en', hreflang: 'en', ogLocale: 'en_GB', dateLocale: 'en-GB', schemaLang: 'en-BE' },
 };
 
+/**
+ * Services behind the two forms of the site. A null address keeps that form switched off: it is drawn with
+ * its fields off and a notice that gives the telephone numbers and e-mail addresses of the offices.
+ */
+export interface FormServices {
+  /**
+   * Address of the Form.taxi form that receives the contact form, as the Form.taxi dashboard gives it
+   * (https://form.taxi/s/...).
+   */
+  contact: string | null;
+  /**
+   * Zeeg booking pages, one per office (https://zeeg.me/...), both or neither. Zeeg shows each page in the
+   * one language set on it, and its free plan has two pages: `lang` is that language, which the booking page
+   * of the site names when it is written in another one.
+   */
+  booking: { liege: string | null; paris: string | null; lang: Lang };
+}
+
 export interface SiteConfig {
   id: string;
   /** Scheme and host, without a final slash. */
@@ -59,6 +77,8 @@ export interface SiteConfig {
   firm: Record<string, unknown> | null;
   /** Language values of this site that differ from those of desaeger.be, for example its locales. */
   langOverrides?: Partial<Record<Lang, Partial<LangInfo>>>;
+  /** Services behind the contact form and the booking page. */
+  forms: FormServices;
 }
 
 export const SITES: Record<string, SiteConfig> = {
@@ -92,6 +112,11 @@ export const SITES: Record<string, SiteConfig> = {
       areaServed: { '@type': 'Country', name: 'Belgique' },
       founder: { '@type': 'Person', name: 'Werner-Édouard de Saeger', jobTitle: 'Avocat pénaliste / Strafrechtadvocaat' },
     },
+    // To be filled with the addresses that Form.taxi and Zeeg give once the firm's accounts exist.
+    forms: {
+      contact: null,
+      booking: { liege: null, paris: null, lang: 'fr' },
+    },
   },
   // Prepared for later. Not built.
   fr: {
@@ -109,6 +134,10 @@ export const SITES: Record<string, SiteConfig> = {
       fr: { ogLocale: 'fr_FR', dateLocale: 'fr-FR', schemaLang: 'fr-FR' },
       en: { schemaLang: 'en' },
     },
+    forms: {
+      contact: null,
+      booking: { liege: null, paris: null, lang: 'fr' },
+    },
   },
 };
 
@@ -116,6 +145,37 @@ const siteId = process.env.SITE ?? 'be';
 const selected = SITES[siteId];
 if (!selected) throw new Error(`Unknown site "${siteId}". Known sites: ${Object.keys(SITES).join(', ')}.`);
 if (!selected.ready) throw new Error(`The site "${siteId}" is prepared in src/config/site.ts but is not built yet.`);
+
+// A mistyped service address would send visitors elsewhere or nowhere. Only addresses of the shape that each
+// service gives pass: https://form.taxi/s/<form code> for the contact form, and https://zeeg.me/<user>/<page>
+// for each office, two different pages. Zeeg's single-use links (https://zeeg.me/S/...) stop working after one
+// booking and are refused.
+function checkService(value: string | null, name: string, host: string, path: RegExp, shape: string) {
+  if (value === null) return;
+  let url: URL | null = null;
+  try {
+    url = new URL(value);
+  } catch {
+    // reported below
+  }
+  if (!url || url.protocol !== 'https:' || url.host !== host || !path.test(url.pathname) || url.search || url.hash) {
+    throw new Error(`forms.${name} in src/config/site.ts must be an address of the shape ${shape}, found "${value}".`);
+  }
+}
+const FORM_TAXI = /^\/s\/[^/]+$/;
+const ZEEG_PAGE = /^\/(?!S\/)[^/]+\/[^/]+$/;
+checkService(selected.forms.contact, 'contact', 'form.taxi', FORM_TAXI, 'https://form.taxi/s/<form code>');
+checkService(selected.forms.booking.liege, 'booking.liege', 'zeeg.me', ZEEG_PAGE, 'https://zeeg.me/<user>/<page>');
+checkService(selected.forms.booking.paris, 'booking.paris', 'zeeg.me', ZEEG_PAGE, 'https://zeeg.me/<user>/<page>');
+if ((selected.forms.booking.liege === null) !== (selected.forms.booking.paris === null)) {
+  throw new Error('forms.booking in src/config/site.ts needs the Zeeg address of both offices, or neither.');
+}
+if (selected.forms.booking.liege !== null && selected.forms.booking.liege === selected.forms.booking.paris) {
+  throw new Error('forms.booking in src/config/site.ts needs a different Zeeg page for each office.');
+}
+if (!selected.langs.includes(selected.forms.booking.lang)) {
+  throw new Error(`forms.booking.lang in src/config/site.ts must be a language of the site (${selected.langs.join(', ')}).`);
+}
 
 export const site: SiteConfig = selected;
 export const defaultLang: Lang = site.langs[0];

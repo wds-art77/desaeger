@@ -1,12 +1,14 @@
 ---
 // Booking page. Markup and classes follow the live site.
 //
-// The form is switched off because the live form reads its days and time slots from the former platform
-// and sends the booking there, and no replacement service is chosen yet. It is drawn as on arrival, every
-// control switched off (`OFF` below), with FormNotice as its first child. The date list keeps only its first
-// choice: the dates came from the platform and from the day of the visit.
-// Once a service is chosen: remove FormNotice and `OFF`, fill the dates, add the time slots and connect the
-// form. appointment.json keeps the texts of the other states (time slots, confirmation, cancellation, errors).
+// Booking goes through Zeeg, one booking page per office (forms.booking in src/config/site.ts). The card
+// then offers the two offices as links to their Zeeg page, where the visitor picks the day and the time and
+// receives the confirmation e-mail with its cancellation link. No script of Zeeg is loaded on the site.
+//
+// While the Zeeg addresses are not filled in, the live form is drawn as on arrival, every control switched
+// off (`OFF` below), with FormNotice as its first child. The date list keeps only its first choice: the dates
+// came from the former platform and from the day of the visit. appointment.json keeps the texts of the
+// other states of the live form (time slots, confirmation, cancellation, errors).
 import Layout from '../components/Layout.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
@@ -14,9 +16,9 @@ import FormNotice from '../components/FormNotice.astro';
 import Input from '../components/Input.astro';
 import Label from '../components/Label.astro';
 import Textarea from '../components/Textarea.astro';
-import type { Lang } from '../config/site.ts';
+import { site, type Lang } from '../config/site.ts';
 import type { Route } from '../config/routes.ts';
-import { texts } from '../lib/texts.ts';
+import { fill, texts } from '../lib/texts.ts';
 
 interface Props {
   route: Extract<Route, { kind: 'page' }>;
@@ -25,11 +27,19 @@ interface Props {
 const { route } = Astro.props;
 const lang: Lang = route.lang;
 const t = texts('appointment', lang);
+// Texts written for the new site, not taken from the live one: the notice and the line about Zeeg.
+const added = texts('forms', lang);
 const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
 const NAVY = 'color:var(--primary-dark)';
 // Attributes of a control that is switched off for now. The submit button gets only disabled, as on the
 // live page, which keeps it off until a time slot is chosen.
 const OFF = { disabled: true, 'data-interim-disabled': '' };
+// The Zeeg page of each office, or null while the addresses are not filled in.
+const { liege, paris } = site.forms.booking;
+const offices = liege && paris ? [{ name: t.office_liege, href: liege }, { name: 'Paris', href: paris }] : null;
+// Zeeg shows its pages in one language. On a page of the site in another language, the line says which.
+const bookingLang = site.forms.booking.lang;
+const languageLine = bookingLang === lang ? null : fill(added.booking_language, { language: added.language_names[bookingLang] });
 ---
 
 <Layout route={route} seo={seo}>
@@ -44,6 +54,21 @@ const OFF = { disabled: true, 'data-interim-disabled': '' };
     </section>
     <section class="py-20 bg-white">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        {offices ? (
+          <Card class="p-8 border border-slate-200">
+            <div class="space-y-6">
+              <div class="space-y-2">
+                <p id="booking-office" class="text-sm font-medium leading-none">{t.office}</p>
+                <div role="group" aria-labelledby="booking-office" class="grid grid-cols-2 gap-3">
+                  {offices.map((office) => (
+                    <a href={office.href} class="py-2.5 text-sm text-center rounded border transition-all text-white border-transparent hover:opacity-90" style="background-color:var(--primary-dark)">{office.name}</a>
+                  ))}
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 font-light leading-relaxed">{added.booking_service}{languageLine && ` ${languageLine}`}</p>
+            </div>
+          </Card>
+        ) : (
         <Card class="p-8 border border-slate-200">
           <form class="space-y-6">
             <FormNotice lang={lang} />
@@ -87,6 +112,7 @@ const OFF = { disabled: true, 'data-interim-disabled': '' };
             <Button type="submit" size="lg" disabled style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white">{t.submit}</Button>
           </form>
         </Card>
+        )}
       </div>
     </section>
   </div>

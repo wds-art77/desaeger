@@ -1,3 +1,11 @@
 {
-  "unavailable": "Het onlineformulier is tijdelijk niet beschikbaar. Voor een afspraak of een vraag kunt u het kantoor in Luik bereiken op +32 4 268 46 69 of via info@desaeger.be, en het kantoor in Parijs op +33 7 59 41 78 05 of via info@desaeger.fr."
+  "unavailable": "Het onlineformulier is tijdelijk niet beschikbaar. Voor een afspraak of een vraag kunt u het kantoor in Luik bereiken op +32 4 268 46 69 of via info@desaeger.be, en het kantoor in Parijs op +33 7 59 41 78 05 of via info@desaeger.fr.",
+  "booking_service": "Kies het kantoor. De reservering gaat verder op Zeeg, de afsprakendienst van het kantoor: daar kiest u de dag en het uur, waarna u per e-mail de bevestiging ontvangt, met een link om de afspraak te annuleren of te verplaatsen.",
+  "booking_language": "De reserveringspagina en de bevestigingsmail zijn in het {language}.",
+  "language_names": {
+    "fr": "Frans",
+    "nl": "Nederlands",
+    "en": "Engels"
+  },
+  "message_notice": "Vermeld in dit formulier geen gevoelige gegevens, over uzelf of over iemand anders, bijvoorbeeld over gezondheid, ras of etnische afkomst, politieke opvattingen, religieuze of levensbeschouwelijke overtuigingen, vakbondslidmaatschap, seksueel leven of seksuele geaardheid: u kunt die tijdens het gesprek bespreken."
 }

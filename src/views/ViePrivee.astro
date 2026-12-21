@@ -1,7 +1,14 @@
 ---
 // Privacy policy. Markup and classes follow the page of the live site.
+//
+// Some passages describe a form service: Form.taxi behind the contact form, Zeeg behind the booking page.
+// In privacy.json such a passage is written { "service": ..., "text": ... } instead of a plain text, and it is
+// shown only while that service is set in src/config/site.ts, so the policy never describes a service that
+// the site does not use. "service" names "contact", "booking", or a list of both for a passage that concerns
+// either. A body or a closing paragraph can be a list of passages: they are shown as separate paragraphs.
 import Layout from '../components/Layout.astro';
 import LegalText from '../components/legal/LegalText.astro';
+import { site } from '../config/site.ts';
 import type { Route } from '../config/routes.ts';
 import { texts } from '../lib/texts.ts';
 
@@ -9,11 +16,55 @@ interface Props {
   route: Extract<Route, { kind: 'page' }>;
 }
 
+type Service = 'contact' | 'booking';
+type Passage = string | { service: Service | Service[]; text: string };
+interface PolicySection {
+  title: string;
+  body: Passage | Passage[];
+  list?: Passage[];
+  footer?: Passage | Passage[];
+}
+
 const { route } = Astro.props;
 const t = texts('privacy', route.lang);
 const seo = { title: t.seoTitle, description: t.seoDesc };
+
+const active: Record<Service, boolean> = {
+  contact: site.forms.contact !== null,
+  booking: site.forms.booking.liege !== null && site.forms.booking.paris !== null,
+};
+
+function shown(passage: Passage): string | null {
+  if (typeof passage === 'string') return passage;
+  if (!passage || !passage.service || typeof passage.text !== 'string') {
+    throw new Error(`A passage of privacy.json (${route.lang}) needs a "service" and a "text".`);
+  }
+  const services = Array.isArray(passage.service) ? passage.service : [passage.service];
+  for (const service of services) {
+    if (!(service in active)) throw new Error(`Unknown service "${service}" in privacy.json (${route.lang}).`);
+  }
+  return services.some((service) => active[service]) ? passage.text : null;
+}
+
+const kept = (passages: Passage[]) => passages.map(shown).filter((text): text is string => text !== null);
+
+function paragraphs(value: Passage | Passage[] | undefined): string | undefined {
+  if (value === undefined) return undefined;
+  const texts = kept(Array.isArray(value) ? value : [value]);
+  return texts.length ? texts.join('\n\n') : undefined;
+}
+
+const sections = (t.sections as PolicySection[]).map((section) => {
+  const list = section.list ? kept(section.list) : [];
+  return {
+    title: section.title,
+    body: paragraphs(section.body) ?? '',
+    list: list.length ? list : undefined,
+    footer: paragraphs(section.footer),
+  };
+});
 ---
 
 <Layout route={route} seo={seo}>
-  <LegalText title={t.h1} updated={t.updated} sections={t.sections} />
+  <LegalText title={t.h1} updated={t.updated} sections={sections} />
 </Layout>
