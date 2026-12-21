@@ -69,7 +69,8 @@ const t = texts<AboutTexts>('about', lang);
 const seo = { title: t.seoTitle, description: t.seoDesc, keywords: t.seoKeywords };
 // The original is 4000 px wide. The portrait is shown up to 975 px wide, on screens just under 1024 px
 // where it takes the full width. 1920 px gives about two device pixels per CSS pixel there, and more elsewhere.
-const portrait = await getImage({ src: portraitFile, width: 1920, format: 'webp', quality: 80 });
+// JPEG as on the live site: Safari before macOS 11 does not show WebP.
+const portrait = await getImage({ src: portraitFile, width: 1920, format: 'jpg', quality: 80 });
 const NAVY = 'color:var(--primary-dark)';
 ---
 

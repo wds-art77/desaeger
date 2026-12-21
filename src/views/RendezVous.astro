@@ -49,18 +49,18 @@ const OFF = { disabled: true, 'data-interim-disabled': '' };
             <FormNotice lang={lang} />
             <div class="grid md:grid-cols-2 gap-6">
               <div class="space-y-2">
-                <Label>{t.name} *</Label>
-                <Input required value="" class="border-slate-300" {...OFF} />
+                <Label for="booking-name">{t.name} *</Label>
+                <Input id="booking-name" required value="" class="border-slate-300" {...OFF} />
               </div>
               <div class="space-y-2">
-                <Label>{t.email} *</Label>
-                <Input type="email" required value="" class="border-slate-300" {...OFF} />
+                <Label for="booking-email">{t.email} *</Label>
+                <Input id="booking-email" type="email" required value="" class="border-slate-300" {...OFF} />
               </div>
             </div>
             <div class="grid md:grid-cols-2 gap-6">
               <div class="space-y-2">
-                <Label>{t.phone}</Label>
-                <Input type="tel" value="" class="border-slate-300" {...OFF} />
+                <Label for="booking-phone">{t.phone}</Label>
+                <Input id="booking-phone" type="tel" value="" class="border-slate-300" {...OFF} />
               </div>
             </div>
             <div class="space-y-2">
@@ -71,17 +71,17 @@ const OFF = { disabled: true, 'data-interim-disabled': '' };
               </div>
             </div>
             <div class="space-y-2">
-              <Label>{t.date} *</Label><select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
+              <Label for="booking-date">{t.date} *</Label><select id="booking-date" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
                 <option value="">{t.date_placeholder}</option>
               </select>
             </div>
             <div class="space-y-2">
-              <Label>{t.case_type}</Label>
-              <Input value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
+              <Label for="booking-case">{t.case_type}</Label>
+              <Input id="booking-case" value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
             </div>
             <div class="space-y-2">
-              <Label>{t.notes}</Label>
-              <Textarea rows="3" placeholder={t.notes_placeholder} class="border-slate-300" {...OFF} />
+              <Label for="booking-notes">{t.notes}</Label>
+              <Textarea id="booking-notes" rows="3" placeholder={t.notes_placeholder} class="border-slate-300" {...OFF} />
             </div>
             <p class="text-xs text-slate-400 font-light">{t.email_note}</p>
             <Button type="submit" size="lg" disabled style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white">{t.submit}</Button>

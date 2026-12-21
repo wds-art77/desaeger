@@ -110,6 +110,11 @@ for (const t of traductions) {
   if (!SLUG.test(t.slug)) throw new Error(`ArticleTraduction: unexpected slug ${t.slug}`);
   if (!['nl', 'en'].includes(t.langue)) throw new Error(`ArticleTraduction: unexpected langue ${t.langue}`);
 }
+// The file name of a press item is made of its date and its id: both are checked before a file is written.
+for (const p of presse) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date_publication)) throw new Error(`PresseArticle: unexpected date_publication ${p.date_publication}`);
+  if (!/^[a-f0-9]{24}$/.test(p.id)) throw new Error(`PresseArticle: unexpected id ${p.id}`);
+}
 
 resetDir(path.join(CONTENT_DIR, 'fiches'));
 for (const a of articles) {

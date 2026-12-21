@@ -32,7 +32,8 @@ const appointmentHref = pagePath('appointment', lang);
 const homeHref = pagePath('home', lang);
 
 // The logo is shown 80 px high at most. 276 px wide covers screens with three device pixels per CSS pixel.
-const logo = await getImage({ src: logoFile, width: 276, format: 'webp', quality: 90 });
+// JPEG as on the live site: Safari before macOS 11 does not show WebP.
+const logo = await getImage({ src: logoFile, width: 276, format: 'jpg', quality: 90 });
 const year = new Date().getFullYear();
 const NAVY = 'color:var(--primary-dark)';
 ---
@@ -69,7 +70,8 @@ const NAVY = 'color:var(--primary-dark)';
     {seo.jsonLd && <script type="application/ld+json" id="page-jsonld" is:inline set:html={jsonLdString(seo.jsonLd)} />}
     <script type="application/ld+json" id="firm-jsonld" is:inline set:html={jsonLdString(firmJsonLd())} />
     {/* Without JavaScript the phone menu cannot be opened: it is then shown open and its button is left out. */}
-    <noscript><style>@media (max-width: 1023.98px){#mobile-menu[hidden]{display:block}#menu-toggle{display:none}}</style></noscript>
+    {/* The menu bar then stays at the top of the page instead of following the scroll, so the open menu never covers the content. */}
+    <noscript><style>@media (max-width: 1023.98px){#mobile-menu[hidden]{display:block;max-height:none;overflow:visible}#menu-toggle{display:none}#site-nav{position:relative}}</style></noscript>
     <slot name="head" />
   </head>
   <body>
@@ -105,7 +107,6 @@ const NAVY = 'color:var(--primary-dark)';
                       href={v.path}
                       hreflang={LANGS[v.lang].hreflang}
                       lang={LANGS[v.lang].htmlLang}
-                      aria-label={LANGS[v.lang].full}
                       aria-current={v.lang === lang ? 'true' : undefined}
                       title={LANGS[v.lang].full}
                       style="touch-action:manipulation"
@@ -124,7 +125,7 @@ const NAVY = 'color:var(--primary-dark)';
         </div>
       </div>
 
-      <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+      <nav id="site-nav" aria-label={t.nav_label} class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex justify-between items-center h-16 sm:h-20">
             <a href={homeHref} class="flex items-center h-full min-w-0">
@@ -153,7 +154,9 @@ const NAVY = 'color:var(--primary-dark)';
               </a>
             </div>
             <div class="lg:hidden flex items-center gap-2">
-              <a href={appointmentHref}>
+              {/* Below 640 px the button is not shown. Its link is made invisible with it, so that it is no empty */}
+              {/* keyboard stop; it keeps its place, and the gap before the menu button stays as on the live site. */}
+              <a href={appointmentHref} class="invisible sm:visible">
                 <Button as="span" size="sm" style="background-color:var(--primary-dark)" class="text-white text-xs px-3 hover:opacity-90 hidden sm:inline-flex">
                   {t.cta_appointment_short}
                 </Button>
@@ -172,7 +175,12 @@ const NAVY = 'color:var(--primary-dark)';
             </div>
           </div>
         </div>
-        <div id="mobile-menu" class="lg:hidden border-t border-slate-100 bg-white shadow-lg" hidden>
+        {/* On a low screen, such as a phone held sideways, the open menu scrolls within the screen (see the script below). */}
+        <div
+          id="mobile-menu"
+          class="lg:hidden border-t border-slate-100 bg-white shadow-lg max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto"
+          hidden
+        >
           <div class="px-4 py-2">
             {
               menu.map((item) => (
@@ -249,8 +257,9 @@ const NAVY = 'color:var(--primary-dark)';
           </div>
           <div class="border-t border-slate-700 mt-8 pt-8 text-center text-xs sm:text-sm text-slate-400 font-light space-y-1">
             <p>© {year} Cabinet de Saeger. {t.footer_copy}</p>
-            <p>Numéro d'entreprise 0793.399.523 · TVA BE 0793 399 523</p>
-            <p>Compte de tiers : BE84 0019 8411 1859 · Compte honoraires : BE09 0019 8411 1657 · BIC GEBABEBB</p>
+            {/* These two lines are in French in every language, as on the live site. */}
+            <p lang={lang === 'fr' ? undefined : 'fr'}>Numéro d'entreprise 0793.399.523 · TVA BE 0793 399 523</p>
+            <p lang={lang === 'fr' ? undefined : 'fr'}>Compte de tiers : BE84 0019 8411 1859 · Compte honoraires : BE09 0019 8411 1657 · BIC GEBABEBB</p>
             <div class="flex justify-center gap-4 mt-3">
               <a href={pagePath('privacy', lang)} class="hover:text-white transition-colors">{t.privacy}</a>
               <span>·</span>
@@ -265,13 +274,31 @@ const NAVY = 'color:var(--primary-dark)';
       (function () {
         var button = document.getElementById('menu-toggle');
         var panel = document.getElementById('mobile-menu');
-        if (!button || !panel) return;
-        button.addEventListener('click', function () {
+        var nav = document.getElementById('site-nav');
+        if (!button || !panel || !nav) return;
+        function toggle() {
           var open = panel.hidden;
           panel.hidden = !open;
+          // The open menu ends at the bottom of the screen, also while the contact bar above the menu bar is
+          // still in view, and scrolls within when it is longer.
+          panel.style.maxHeight = '';
+          if (open) {
+            var room = window.innerHeight - panel.getBoundingClientRect().top;
+            if (room < panel.offsetHeight) panel.style.maxHeight = Math.max(room, 120) + 'px';
+          }
           button.setAttribute('aria-expanded', String(open));
           var icons = button.querySelectorAll('svg');
           for (var i = 0; i < icons.length; i++) icons[i].toggleAttribute('hidden');
+        }
+        button.addEventListener('click', toggle);
+        // Keyboard focus that moves on past the open menu would land under it: the menu closes first. Only with
+        // the Tab key: a tap or a click on the page below the open menu also moves the focus, and closing the menu
+        // then would move the page under the finger before the tap ends.
+        var tabbing = false;
+        document.addEventListener('keydown', function (event) { tabbing = event.key === 'Tab'; }, true);
+        document.addEventListener('pointerdown', function () { tabbing = false; }, true);
+        nav.addEventListener('focusout', function (event) {
+          if (tabbing && !panel.hidden && event.relatedTarget && !nav.contains(event.relatedTarget)) toggle();
         });
       })();
     </script>

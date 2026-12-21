@@ -10,6 +10,7 @@
     "appointment": "Afspraak",
     "contact": "Contact"
   },
+  "nav_label": "Hoofdmenu",
   "topbar_liege": "Luik: ",
   "topbar_paris": "Parijs: ",
   "cta_appointment": "Afspraak maken",

@@ -1,11 +1,13 @@
-// Local server for the built site (dist). It answers like the host does:
-// addresses without .html, the redirects and rewrites of the host configuration, the 404 page.
-// Run with: npm run preview [port]
+// Local server for the built site (dist). It answers like the host does: addresses without .html, the
+// redirects, rewrites and headers of the host configuration (scripts/host-config.mjs), the 404 page.
+// Redirects keep the query string, as on the host.
+// Run with: npm run preview [port] [host]. It listens on 127.0.0.1 unless another host is given.
 
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { DIST, redirects, rewrites } from './lib/site-data.mjs';
+import { hostConfig } from './host-config.mjs';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -38,9 +40,23 @@ function matchRedirect(pathname, query, rules) {
   return null;
 }
 
+// The header rules of the host configuration. A source such as "/(.*)" is a regular expression on the path;
+// a host condition is a regular expression on the whole host name, without the port.
+function headersFor(pathname, hostname, rules) {
+  const headers = {};
+  for (const rule of rules) {
+    if (!new RegExp(`^${rule.source}$`).test(pathname)) continue;
+    const hostIs = (condition) => condition.type === 'host' && new RegExp(`^${condition.value}$`, 'i').test(hostname);
+    if (rule.has && !rule.has.every(hostIs)) continue;
+    if (rule.missing && rule.missing.some(hostIs)) continue;
+    for (const { key, value } of rule.headers) headers[key] = value;
+  }
+  return headers;
+}
+
 function fileFor(pathname) {
   const clean = path.posix.normalize(pathname);
-  if (clean.includes('..')) return null;
+  if (clean.includes('..') || clean.includes('\0')) return null;
   const candidates = clean === '/' ? ['/index.html'] : path.extname(clean) ? [clean] : [`${clean}.html`];
   for (const candidate of candidates) {
     const file = path.join(DIST, candidate);
@@ -56,23 +72,39 @@ function fileFor(pathname) {
 export function createServer() {
   const redirectRules = redirects();
   const rewriteRules = rewrites();
+  const headerRules = hostConfig().headers;
   return http.createServer((request, response) => {
-    const url = new URL(request.url, 'http://localhost');
-    let pathname = decodeURIComponent(url.pathname);
+    // Several slashes or backslashes at the start would make the address name another host. A malformed
+    // address or percent-encoding gets 400 instead of stopping the server.
+    let url;
+    let pathname;
+    try {
+      url = new URL(request.url.replace(/^[/\\]+/, '/'), 'http://localhost');
+      pathname = decodeURIComponent(url.pathname);
+    } catch {
+      response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return response.end('Bad request');
+    }
+    const hostname = (request.headers.host ?? '').replace(/:\d+$/, '');
 
-    const send = (status, file, headers = {}) => {
-      response.writeHead(status, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream', ...headers });
-      fs.createReadStream(file).pipe(response);
+    const send = (status, file) => {
+      response.writeHead(status, {
+        'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream',
+        ...headersFor(url.pathname, hostname, headerRules),
+      });
+      // A file removed while it is read (during a new build) ends this answer, not the server.
+      fs.createReadStream(file).on('error', () => response.destroy()).pipe(response);
     };
+    // The address stays encoded (url.pathname), so that it holds no character that a header refuses.
     const redirect = (location) => {
-      response.writeHead(308, { Location: location });
+      response.writeHead(308, { Location: location.replace(/^[/\\]+/, '/') });
       response.end();
     };
 
-    const target = matchRedirect(pathname, url.searchParams, redirectRules);
-    if (target) return redirect(target);
-    if (pathname.length > 1 && pathname.endsWith('/')) return redirect(pathname.slice(0, -1) + url.search);
-    if (pathname.endsWith('.html')) return redirect((pathname === '/index.html' ? '/' : pathname.slice(0, -5)) + url.search);
+    const target = matchRedirect(url.pathname, url.searchParams, redirectRules);
+    if (target) return redirect(target.includes('?') ? target : target + url.search);
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) return redirect(url.pathname.slice(0, -1) + url.search);
+    if (url.pathname.endsWith('.html')) return redirect((url.pathname === '/index.html' ? '/' : url.pathname.slice(0, -5)) + url.search);
     const rewritten = rewriteRules.find((rule) => rule.source === pathname);
     if (rewritten) pathname = rewritten.destination;
 
@@ -87,5 +119,6 @@ export function createServer() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const port = Number(process.argv[2] ?? 4321);
-  createServer().listen(port, () => console.log(`Serving dist at http://localhost:${port}`));
+  const host = process.argv[3] ?? '127.0.0.1';
+  createServer().listen(port, host, () => console.log(`Serving dist at http://${host}:${port}`));
 }

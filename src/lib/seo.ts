@@ -37,36 +37,20 @@ export function shellJsonLd(): unknown[] {
 }
 
 /**
- * The firm, as the live site declares it on every page.
- *
- * Wording: the description of the live site names a specialisation. The firm has excluded those
- * words (see the list in scripts/check-dist.mjs); they are left out here until the firm supplies
- * its replacement text.
+ * The firm, as the live site declares it on every page. Its data is in the site definition
+ * (src/config/site.ts), since a second site may describe the firm differently.
  */
 export function firmJsonLd(): unknown {
+  if (!site.firm) throw new Error(`The firm data of the site "${site.id}" is not written yet (src/config/site.ts).`);
+  const { name, alternateName, ...rest } = site.firm;
   return {
     '@context': 'https://schema.org',
     '@type': 'LegalService',
     '@id': `${site.origin}/#organization`,
-    name: 'Cabinet de Saeger',
-    alternateName: 'Advocatenkantoor de Saeger',
+    name,
+    alternateName,
     url: site.origin,
-    telephone: '+3242684669',
-    email: 'info@desaeger.be',
-    address: [
-      { '@type': 'PostalAddress', streetAddress: 'Place Sainte-Véronique 10', addressLocality: 'Liège', postalCode: '4000', addressCountry: 'BE' },
-      { '@type': 'PostalAddress', streetAddress: '11, Boulevard de Sébastopol', addressLocality: 'Paris', postalCode: '75001', addressCountry: 'FR' },
-    ],
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-    priceRange: '€€€',
-    description: "Cabinet d'avocats à Liège et à Paris / Advocatenkantoor te Luik en Parijs.",
-    areaServed: { '@type': 'Country', name: 'Belgique' },
-    founder: { '@type': 'Person', name: 'Werner-Édouard de Saeger', jobTitle: 'Avocat pénaliste / Strafrechtadvocaat' },
+    ...rest,
   };
 }
 

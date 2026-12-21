@@ -102,6 +102,16 @@
       "permanent": true
     },
     {
+      "source": "/nl/Ressources",
+      "destination": "/nl/ressources",
+      "permanent": true
+    },
+    {
+      "source": "/en/Ressources",
+      "destination": "/en/ressources",
+      "permanent": true
+    },
+    {
       "source": "/ressources/aide-juridique-et-avocat-commis-d-office-comment-y-acceder",
       "destination": "/ressources/avocat-commis-d-office-et-aide-juridictionnelle-comment-y-acceder",
       "permanent": true
@@ -109,6 +119,26 @@
     {
       "source": "/ressources/nouveau-code-penal-belge-ce-qui-change-depuis-le-1er-septembre-2026",
       "destination": "/ressources/reforme-du-code-penal-belge-ce-qui-change-au-1er-septembre-2026",
+      "permanent": true
+    },
+    {
+      "source": "/nl/ressources/aide-juridique-et-avocat-commis-d-office-comment-y-acceder",
+      "destination": "/nl/ressources/avocat-commis-d-office-et-aide-juridictionnelle-comment-y-acceder",
+      "permanent": true
+    },
+    {
+      "source": "/nl/ressources/nouveau-code-penal-belge-ce-qui-change-depuis-le-1er-septembre-2026",
+      "destination": "/nl/ressources/reforme-du-code-penal-belge-ce-qui-change-au-1er-septembre-2026",
+      "permanent": true
+    },
+    {
+      "source": "/en/ressources/aide-juridique-et-avocat-commis-d-office-comment-y-acceder",
+      "destination": "/en/ressources/avocat-commis-d-office-et-aide-juridictionnelle-comment-y-acceder",
+      "permanent": true
+    },
+    {
+      "source": "/en/ressources/nouveau-code-penal-belge-ce-qui-change-depuis-le-1er-septembre-2026",
+      "destination": "/en/ressources/reforme-du-code-penal-belge-ce-qui-change-au-1er-septembre-2026",
       "permanent": true
     },
     {
@@ -4375,6 +4405,23 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "missing": [

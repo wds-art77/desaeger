@@ -30,6 +30,9 @@ for (const item of items) {
   group.items.push(item);
 }
 
+// Language of the texts of an item, when it is not the language of the page.
+const langOf = (item: (typeof items)[number]) => (item.langue && item.langue !== lang ? item.langue : undefined);
+
 const seo = { title: t.seoTitle, description: t.seoDesc };
 const NAVY = 'color:var(--primary-dark)';
 ---
@@ -56,12 +59,12 @@ const NAVY = 'color:var(--primary-dark)';
                     {group.items.map((item) => (
                       <article class="border border-slate-200 rounded-sm p-5 flex flex-col hover:border-slate-300 hover:shadow-sm transition-all bg-white">
                         <div class="flex items-baseline justify-between gap-3 mb-3">
-                          <span class="text-[11px] uppercase tracking-wide text-slate-500 font-normal">{item.media}</span>
+                          <span class="text-[11px] uppercase tracking-wide text-slate-500 font-normal" lang={langOf(item)}>{item.media}</span>
                           <time class="text-xs text-slate-400 font-light whitespace-nowrap" datetime={item.date_publication}>{longDate(item.date_publication, lang)}</time>
                         </div>
-                        <h3 style={NAVY} class="text-base font-normal leading-snug mb-2">{item.titre}</h3>
-                        {item.affaire && <p class="text-xs text-slate-400 font-light mb-2 leading-relaxed">{item.affaire}</p>}
-                        {item.resume && <p class="text-sm text-slate-500 font-light leading-relaxed flex-1">{item.resume}</p>}
+                        <h3 style={NAVY} class="text-base font-normal leading-snug mb-2" lang={langOf(item)}>{item.titre}</h3>
+                        {item.affaire && <p class="text-xs text-slate-400 font-light mb-2 leading-relaxed" lang={langOf(item)}>{item.affaire}</p>}
+                        {item.resume && <p class="text-sm text-slate-500 font-light leading-relaxed flex-1" lang={langOf(item)}>{item.resume}</p>}
                         {item.url && (
                           <a
                             href={item.url}

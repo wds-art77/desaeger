@@ -51,33 +51,33 @@ const OFF = { disabled: true, 'data-interim-disabled': '' };
               <form class="space-y-6">
                 <div class="grid md:grid-cols-2 gap-6">
                   <div class="space-y-2">
-                    <Label>{t.name} *</Label>
-                    <Input required value="" class="border-slate-300" {...OFF} />
+                    <Label for="contact-name">{t.name} *</Label>
+                    <Input id="contact-name" required value="" class="border-slate-300" {...OFF} />
                   </div>
                   <div class="space-y-2">
-                    <Label>{t.email} *</Label>
-                    <Input type="email" required value="" class="border-slate-300" {...OFF} />
+                    <Label for="contact-email">{t.email} *</Label>
+                    <Input id="contact-email" type="email" required value="" class="border-slate-300" {...OFF} />
                   </div>
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
                   <div class="space-y-2">
-                    <Label>{t.phone}</Label>
-                    <Input type="tel" value="" class="border-slate-300" {...OFF} />
+                    <Label for="contact-phone">{t.phone}</Label>
+                    <Input id="contact-phone" type="tel" value="" class="border-slate-300" {...OFF} />
                   </div>
                   <div class="space-y-2">
-                    <Label>{t.office}</Label><select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
+                    <Label for="contact-office">{t.office}</Label><select id="contact-office" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-light text-slate-700 bg-white focus:outline-none focus:border-slate-400" {...OFF}>
                       <option value="liege">{t.office_liege}</option>
                       <option value="paris">Paris</option>
                     </select>
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <Label>{t.case_type}</Label>
-                  <Input value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
+                  <Label for="contact-case">{t.case_type}</Label>
+                  <Input id="contact-case" value="" placeholder={t.case_placeholder} class="border-slate-300" {...OFF} />
                 </div>
                 <div class="space-y-2">
-                  <Label>{t.message} *</Label>
-                  <Textarea required rows="6" placeholder={t.message_placeholder} class="border-slate-300" {...OFF} />
+                  <Label for="contact-message">{t.message} *</Label>
+                  <Textarea id="contact-message" required rows="6" placeholder={t.message_placeholder} class="border-slate-300" {...OFF} />
                 </div>
                 <div class="text-sm text-slate-500 font-light">{t.required}</div>
                 <Button type="submit" size="lg" style="background-color:var(--primary-dark)" class="w-full hover:opacity-90 text-white" {...OFF}>{t.submit}</Button>

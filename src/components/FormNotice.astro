@@ -15,6 +15,19 @@ interface Props {
 }
 
 const { lang, class: className } = Astro.props;
+const text: string = texts('forms', lang).unavailable;
+
+// The numbers and addresses of the notice are links, as everywhere else on the site. The text stays in forms.json.
+const LINKS: Record<string, string> = {
+  '+32 4 268 46 69': 'tel:+3242684669',
+  'info@desaeger.be': 'mailto:info@desaeger.be',
+  '+33 7 59 41 78 05': 'tel:+33759417805',
+  'info@desaeger.fr': 'mailto:info@desaeger.fr',
+};
+const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const parts = text.split(new RegExp(`(${Object.keys(LINKS).map(escape).join('|')})`));
 ---
 
-<p data-interim role="note" class={cn('rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 font-light leading-relaxed', className)}>{texts('forms', lang).unavailable}</p>
+<p data-interim role="note" class={cn('rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 font-light leading-relaxed', className)}>
+  {parts.map((part) => (LINKS[part] ? <a href={LINKS[part]} class="underline underline-offset-2 whitespace-nowrap hover:text-slate-900">{part}</a> : part))}
+</p>

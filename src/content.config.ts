@@ -111,8 +111,15 @@ const presse = defineCollection({
     media: z.string(),
     date_publication: isoDate,
     affaire: z.string(),
-    // The press page shows the link only when there is one, as on the live site.
-    url: z.string().url().or(z.literal('')).nullable().optional(),
+    // The press page shows the link only when there is one, as on the live site. Only web addresses are
+    // accepted: a "javascript:" address would run in the page.
+    url: z
+      .string()
+      .url()
+      .refine((url) => /^https?:\/\//i.test(url), 'The press link must start with http:// or https://')
+      .or(z.literal(''))
+      .nullable()
+      .optional(),
     langue: z.string(),
     vedette: z.boolean(),
     base44_id: z.string(),

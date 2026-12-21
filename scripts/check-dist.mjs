@@ -1,21 +1,23 @@
 // Checks the built site (dist). Run after every build: npm run build does it.
 //
-// 1. Every address of the sitemap of the live site (data/live-site/sitemap-addresses.txt) has its page,
-//    and so has every address of the route table in every language. No other page is written.
+// 1. Every address of the former sitemap of the site (formerSitemapFile in src/config/site.ts) has its
+//    page, and so has every address of the route table in every language. No other page is written.
 // 2. The wording that the firm has excluded appears nowhere.
 // 3. Nothing is loaded from the former platform: no Base44, Supabase or Unsplash address.
 // 4. Every page has a title, a description, one main heading, its own canonical address and
 //    language links that answer each other.
 // 5. Every internal link leads to a page, a file or a known redirect.
-// 6. A build that is not the production build is closed to search engines.
-// 7. The sitemap lists every page once, in the order of the live sitemap for French.
-// 8. vercel.json is up to date with the content.
+// 6. A build that is not the production build is closed to search engines. The build must be closed or
+//    open as this check's own environment says (SITE_INDEXING): Astro also reads .env files, which plain
+//    node does not, so a .env file that opened a build makes this check fail.
+// 7. The sitemap lists every page once, in the order of the former sitemap for the first language.
+// 8. The host configuration (vercel.json for desaeger.be) is up to date with the content.
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { DIST, ROOT, expectedAddresses, redirects, rewrites } from './lib/site-data.mjs';
+import { DIST, ROOT, expectedAddresses, readFiches, redirects, rewrites } from './lib/site-data.mjs';
 import { HOST_CONFIG_FILE, hostConfigText } from './host-config.mjs';
-import { site } from '../src/config/site.ts';
+import { indexingOpen, site } from '../src/config/site.ts';
 
 // Words the firm does not want on the site, in the three languages. Matching ignores case.
 const EXCLUDED_WORDING = [
@@ -64,11 +66,14 @@ const expected = expectedAddresses();
 const expectedFiles = new Map(expected.map((entry) => [fileOf(entry.path), entry]));
 for (const [file, entry] of expectedFiles) if (!fileSet.has(file)) fail(`Missing page: ${entry.path} (${file})`);
 
-const liveList = fs
-  .readFileSync(path.join(ROOT, 'data', 'live-site', 'sitemap-addresses.txt'), 'utf8')
-  .split('\n')
-  .filter(Boolean)
-  .map((address) => new URL(address).pathname);
+// A site that replaces a former one keeps every address of the former sitemap. A new site has no such list.
+const liveList = site.formerSitemapFile
+  ? fs
+      .readFileSync(path.join(ROOT, site.formerSitemapFile), 'utf8')
+      .split('\n')
+      .filter(Boolean)
+      .map((address) => new URL(address).pathname)
+  : [];
 for (const address of liveList) if (!fileSet.has(fileOf(address))) fail(`An address of the live sitemap has no page: ${address}`);
 
 const htmlFiles = [...fileSet].filter((file) => file.endsWith('.html')).sort();
@@ -86,6 +91,13 @@ for (const file of files) {
 
 // 4 to 6. Head, links and indexing of every page
 const closed = /^Disallow: \/$/m.test(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'));
+if (closed === indexingOpen) {
+  fail(
+    indexingOpen
+      ? 'The build is closed to search engines, but SITE_INDEXING=open is set for this check.'
+      : 'The build is open to search engines, but SITE_INDEXING=open is not set for this check. A .env file may have opened it. To check a production build on its own, run: SITE_INDEXING=open npm run check:dist',
+  );
+}
 const redirectSources = redirects().map((rule) => new RegExp('^' + rule.source.replace(/:[a-z]+/g, '[^/]+') + '$'));
 const rewriteSources = new Set(rewrites().map((rule) => rule.source));
 const known = (pathname) =>
@@ -149,7 +161,11 @@ for (const page of pages.values()) {
 // 7. Sitemap
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => decode(match[1]));
-const published = expected.filter((entry) => entry.kind !== 'retired').map((entry) => `${site.origin}${entry.path}`);
+// A theme without a published fiche keeps its page, closed to search engines, and is not listed.
+const themesWithFiches = new Set(readFiches().published.map((fiche) => fiche.categorie));
+const published = expected
+  .filter((entry) => entry.kind !== 'retired' && (entry.kind !== 'dossier' || themesWithFiches.has(entry.theme)))
+  .map((entry) => `${site.origin}${entry.path}`);
 if (new Set(locs).size !== locs.length) fail('sitemap.xml lists an address twice');
 for (const address of published) if (!locs.includes(address)) fail(`sitemap.xml lacks ${address}`);
 for (const loc of locs) if (!published.includes(loc)) fail(`sitemap.xml lists an address that is not a published page: ${loc}`);
@@ -160,7 +176,7 @@ if (JSON.stringify(locs.slice(0, liveOrder.length)) !== JSON.stringify(liveOrder
 
 // 8. Host configuration
 if (!fs.existsSync(HOST_CONFIG_FILE) || fs.readFileSync(HOST_CONFIG_FILE, 'utf8') !== hostConfigText()) {
-  fail('vercel.json is out of date. Run "npm run host-config".');
+  fail(`${site.hostConfigFile} is out of date. Run "npm run host-config".`);
 }
 
 if (errors.length) {
@@ -170,6 +186,6 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `Build check passed: ${htmlFiles.length} pages (${liveList.length} addresses of the live sitemap, ${site.langs.length} languages), ` +
+  `Build check passed: ${htmlFiles.length} pages (${liveList.length ? `${liveList.length} addresses of the live sitemap, ` : ''}${site.langs.length} languages), ` +
     `${locs.length} sitemap entries, ${closed ? 'closed to' : 'open to'} search engines.`,
 );

@@ -10,6 +10,7 @@
     "appointment": "Appointment",
     "contact": "Contact"
   },
+  "nav_label": "Main menu",
   "topbar_liege": "Liège: ",
   "topbar_paris": "Paris: ",
   "cta_appointment": "Book an appointment",

@@ -22,17 +22,20 @@ export interface FicheSets<T extends FicheRecord> {
 
 export function applyPublishingRule<T extends FicheRecord>(all: T[], juridictions: string[] = []): FicheSets<T> {
   const wanted = (fiche: T) => juridictions.length === 0 || juridictions.includes(fiche.juridiction);
-  const published = all
-    .filter((fiche) => fiche.retiree === false && fiche.statut !== 'archive' && wanted(fiche))
-    .sort((a, b) => a.id_origine - b.id_origine);
+  const isPublished = (fiche: T) => fiche.retiree === false && fiche.statut !== 'archive';
+  const published = all.filter((fiche) => isPublished(fiche) && wanted(fiche)).sort((a, b) => a.id_origine - b.id_origine);
   const retired = all.filter((fiche) => fiche.retiree === true && fiche.statut !== 'archive' && wanted(fiche));
-  const redirects = all
-    .filter((fiche) => fiche.statut === 'archive' && fiche.redirect_vers)
-    .map((fiche) => ({ from: fiche.slug, to: fiche.redirect_vers as string, id_origine: fiche.id_origine }));
 
+  // An archived fiche must name a published fiche. A site that leaves out the jurisdiction of that
+  // fiche leaves out the redirect too, since the former address has nowhere to lead there.
+  const publishedAnywhere = new Set(all.filter(isPublished).map((fiche) => fiche.slug));
   const slugs = new Set(published.map((fiche) => fiche.slug));
-  for (const { from, to } of redirects) {
-    if (!slugs.has(to)) throw new Error(`The fiche "${from}" redirects to "${to}", which is not published.`);
+  const redirects: FicheSets<T>['redirects'] = [];
+  for (const fiche of all) {
+    if (fiche.statut !== 'archive' || !fiche.redirect_vers) continue;
+    const to = fiche.redirect_vers;
+    if (!publishedAnywhere.has(to)) throw new Error(`The fiche "${fiche.slug}" redirects to "${to}", which is not published.`);
+    if (slugs.has(to)) redirects.push({ from: fiche.slug, to, id_origine: fiche.id_origine });
   }
   const ids = new Set<number>();
   for (const fiche of all) {

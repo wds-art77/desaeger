@@ -8,7 +8,8 @@ interface Props {
   [key: string]: unknown;
 }
 
-const { class: className, type, ...rest } = Astro.props;
+// A field without a type is a text field; the type is written out, as the HTML guidelines advise.
+const { class: className, type = 'text', ...rest } = Astro.props;
 ---
 
 <input

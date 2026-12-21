@@ -43,6 +43,24 @@
     scroll-behavior: smooth;
   }
 
+  /* Keyboard focus in the page stops below the sticky menu bar: 65 px high below 640 px, 81 px from 640 px.
+     Only while the focus is in <main>: on the whole page, the browser would scroll to the top when the focus
+     returns to the bar, and would move the page when the menu opens near the top. */
+  html:has(main :focus) {
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (min-width: 640px) {
+    html:has(main :focus) {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  /* The fiche list takes the focus after a page link (src/views/Ressources.astro); the next Tab shows the focus on its first card. */
+  #article-list:focus {
+    outline: none;
+  }
+
   body {
     @apply bg-background text-foreground;
     overflow-x: hidden;

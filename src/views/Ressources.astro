@@ -67,7 +67,7 @@ const SELECT = 'flex-1 h-9 rounded-md border border-input bg-transparent px-3 te
           <div class="relative" data-needs-script>
             <label for="article-search" class="sr-only">{t.searchLabel}</label>
             <Icon name="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <Input id="article-search" type="search" aria-label={t.searchLabel} placeholder={t.search} value="" class="pl-9 font-light" />
+            <Input id="article-search" type="search" placeholder={t.search} value="" class="pl-9 font-light" />
           </div>
           <div class="flex flex-col sm:flex-row gap-3" data-needs-script>
             <select id="article-topic" aria-label={t.topicLabel} class={SELECT}>
@@ -83,7 +83,8 @@ const SELECT = 'flex-1 h-9 rounded-md border border-input bg-transparent px-3 te
             {t.dossiersLink}<Icon name="arrow-right" class="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
-        <div id="article-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* tabindex: a page link moves the keyboard focus to the new page of the list (see the script). */}
+        <div id="article-list" tabindex="-1" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {
             cards.map((card) => (
               <a
@@ -126,8 +127,11 @@ const SELECT = 'flex-1 h-9 rounded-md border border-input bg-transparent px-3 te
             const country = byId('article-country');
             const empty = byId('article-empty');
             const nav = byId('article-pages');
-            const cards = [...byId('article-list').children];
+            const list = byId('article-list');
+            const cards = [...list.children];
             const { path, prev, next } = nav.dataset;
+            // The language links of the top bar, with the address of the first page of the list.
+            const langLinks = [...document.querySelectorAll('a[hreflang]')].map((a) => [a, a.getAttribute('href')]);
 
             // Same rule as the live site: lower case, no accents, one kind of apostrophe, single spaces.
             const norm = (text) =>
@@ -198,6 +202,11 @@ const SELECT = 'flex-1 h-9 rounded-md border border-input bg-transparent px-3 te
               }
               nav.replaceChildren(...links);
               show(nav, links.length > 0);
+
+              // Without a search or a filter, the language links lead to the same page of the list: every
+              // language lists the fiches in the same order. With one, they lead to the first page.
+              const plain = !query && topic.value === 'all' && country.value === 'all';
+              for (const [a, href] of langLinks) a.setAttribute('href', plain && page > 1 ? `${href}?page=${page}` : href);
             }
 
             // A new search or filter starts again at page 1 and takes the page out of the address, as on the live site.
@@ -219,7 +228,13 @@ const SELECT = 'flex-1 h-9 rounded-md border border-input bg-transparent px-3 te
               const same = url === location.pathname + location.search + location.hash;
               history[same ? 'replaceState' : 'pushState'](null, '', url);
               render();
-              byId('fiches').scrollIntoView();
+              // Back to the top of the list, below the menu bar: the scroll margin of the section (scroll-mt-24).
+              const section = byId('fiches');
+              const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+              window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - margin });
+              // The link that had the keyboard focus is gone: the focus moves to the new page of the list,
+              // so that the next Tab reaches its first card.
+              list.focus({ preventScroll: true });
             });
             window.addEventListener('popstate', render);
             // When a visitor comes back to the page, the browser may put the search text and the filters back.

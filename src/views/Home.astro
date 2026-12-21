@@ -69,8 +69,9 @@ const seo = {
 // The hero takes the full width of the screen (1440 px in the captures). The other image is widest, about
 // 720 px, on screens just under 768 px wide, where it takes the full width. Both files are smaller than
 // twice these widths; Astro does not enlarge, so each file is served at its full size.
-const hero = await getImage({ src: heroFile, width: 2880, format: 'webp', quality: 80 });
-const justice = await getImage({ src: justiceFile, width: 1440, format: 'webp', quality: 80 });
+// JPEG as on the live site: Safari before macOS 11 does not show WebP.
+const hero = await getImage({ src: heroFile, width: 2880, format: 'jpg', quality: 80 });
+const justice = await getImage({ src: justiceFile, width: 1440, format: 'jpg', quality: 80 });
 
 // Icons of the four service cards, in the order of the texts.
 const SERVICE_ICONS: IconName[] = ['shield', 'scale', 'users', 'award'];

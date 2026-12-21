@@ -40,8 +40,10 @@ export function expectedAddresses() {
  * Redirects served by the host.
  *
  * 1. The capitalised addresses of the menu of the live site, to the sitemap address.
- * 2. The archived fiches, to the fiche named in redirect_vers.
- * 3. The former addresses /Article?id=<number>, to the fiche with that id_origine.
+ * 2. In the other languages, the address of a page written as in the first language
+ *    (/nl/Ressources), to the address of that language (/nl/ressources).
+ * 3. The archived fiches, in every language, to the fiche named in redirect_vers.
+ * 4. The former addresses /Article?id=<number>, to the fiche with that id_origine.
  */
 export function redirects() {
   const { published, retired, redirects: archived } = readFiches();
@@ -52,7 +54,15 @@ export function redirects() {
   }
   list.push({ source: '/Ressources/:slug', destination: '/ressources/:slug' });
   list.push({ source: '/Dossiers/:theme', destination: '/dossiers/:theme' });
-  for (const { from, to } of archived) list.push({ source: fichePath(from, lang), destination: fichePath(to, lang) });
+  for (const other of site.langs.slice(1)) {
+    for (const id of PAGE_IDS) {
+      const asFirst = `/${other}${PAGES[id].path === '/' ? '' : PAGES[id].path}`;
+      if (asFirst !== pagePath(id, other)) list.push({ source: asFirst, destination: pagePath(id, other) });
+    }
+  }
+  for (const each of site.langs) {
+    for (const { from, to } of archived) list.push({ source: fichePath(from, each), destination: fichePath(to, each) });
+  }
   const byId = new Map();
   for (const fiche of [...published, ...retired]) byId.set(fiche.id_origine, fichePath(fiche.slug, lang));
   for (const { to, id_origine } of archived) byId.set(id_origine, fichePath(to, lang));
